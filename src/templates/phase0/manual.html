@@ -1,6 +1,7 @@
 {% extends "_layout.html" %}
 {% import "_macros.html" as m %}
 {% block title %}{{ kit_name }} — マニュアル | Atsume THE HELP{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/manual-layouts.css">{% endblock %}
 {% block body %}
 {% call m::portal_nav("manual") %}
 <main class="shell manual-shell" style="padding:32px 56px" id="manual-root" data-view="step">

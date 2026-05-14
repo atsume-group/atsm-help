@@ -1,0 +1,155 @@
+/* ---------------------------------------------------------------------------
+   manual-layouts.css — the three distinct manual view modes.
+
+   The manual page server-renders every step once; the view toggle just sets
+   `data-view` on #manual-root and these rules transform the SAME DOM into three
+   genuinely different layouts:
+
+     step    — one-step-at-a-time focus, large cards + big imagery (new workers)
+     article — narrow vertical reading column, images inline (study / review)
+     ref     — dense scannable table-like rows, no bodies (veterans)
+   --------------------------------------------------------------------------- */
+
+#manual-root { --mx: 0 auto; }
+
+/* shared: the toggle buttons */
+.view-toggle .view-btn { transition: background .15s, color .15s; }
+.view-btn[aria-selected="true"] { background: var(--accent); color: var(--accent-i); font-weight: 800; }
+
+/* phase headers — common base, tuned per view below */
+.manual-phase { margin-top: 32px; }
+.phase-h { display: flex; align-items: baseline; gap: 10px; }
+
+/* ====================================================================
+   STEP VIEW — big, one focus at a time. Each step is a full-width card.
+   ==================================================================== */
+#manual-root[data-view="step"] .manual-phase {
+  margin-top: 48px;
+}
+#manual-root[data-view="step"] .phase-h {
+  font-size: 22px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+#manual-root[data-view="step"] .manual-step {
+  grid-template-columns: 64px 1fr !important;
+  gap: 24px !important;
+  margin: 20px 0;
+  padding: 28px 28px !important;
+  background: var(--paper);
+  border: 1px solid var(--rule-2);
+  border-radius: 10px;
+  border-bottom: 1px solid var(--rule-2) !important;
+}
+#manual-root[data-view="step"] .step-no {
+  font-size: 30px !important;
+  line-height: 1;
+}
+#manual-root[data-view="step"] .step-title { font-size: 20px !important; }
+#manual-root[data-view="step"] .step-body { font-size: 15px !important; line-height: 1.8 !important; }
+/* big gallery — hero photo dominant */
+#manual-root[data-view="step"] .step-gallery {
+  gap: 12px !important;
+  margin-top: 16px !important;
+}
+#manual-root[data-view="step"] .step-photo img,
+#manual-root[data-view="step"] .step-photo-placeholder {
+  max-width: 320px !important;
+  min-height: 200px;
+}
+#manual-root[data-view="step"] .step-photo:first-child img,
+#manual-root[data-view="step"] .step-photo-placeholder:first-child {
+  max-width: 100% !important;
+  width: 100%;
+  min-height: 280px;
+}
+
+/* ====================================================================
+   ARTICLE VIEW — a document you read top to bottom. Narrow column,
+   images sit inline at modest size, tight vertical rhythm.
+   ==================================================================== */
+#manual-root[data-view="article"] {
+  max-width: 760px;
+  margin: 0 auto;
+}
+#manual-root[data-view="article"] .phase-h {
+  font-size: 17px;
+  border-bottom: 2px solid var(--accent) !important;
+  padding-bottom: 6px;
+}
+#manual-root[data-view="article"] .manual-step {
+  display: block !important;
+  padding: 14px 0 !important;
+  border-bottom: 1px dashed var(--rule) !important;
+}
+#manual-root[data-view="article"] .step-no {
+  display: inline-block;
+  font-size: 13px !important;
+  color: var(--mute) !important;
+  margin-right: 8px;
+}
+#manual-root[data-view="article"] .step-head { display: inline-flex !important; }
+#manual-root[data-view="article"] .step-title { font-size: 15px !important; }
+#manual-root[data-view="article"] .step-body {
+  font-size: 14px !important;
+  line-height: 1.85 !important;
+  max-width: 64ch;
+  margin-top: 8px !important;
+}
+/* images: small, inline, wrap with the text */
+#manual-root[data-view="article"] .step-gallery {
+  gap: 8px !important;
+  margin-top: 8px !important;
+}
+#manual-root[data-view="article"] .step-photo img,
+#manual-root[data-view="article"] .step-photo-placeholder {
+  max-width: 150px !important;
+  min-height: 96px;
+}
+
+/* ====================================================================
+   QUICK REFERENCE — dense, scannable. One row per step, no prose,
+   no galleries. For someone who already knows the kit.
+   ==================================================================== */
+#manual-root[data-view="ref"] .manual-phase { margin-top: 20px; }
+#manual-root[data-view="ref"] .phase-h {
+  font-size: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--mute);
+  padding: 6px 0;
+  border-bottom: 1px solid var(--rule) !important;
+}
+#manual-root[data-view="ref"] .manual-step {
+  grid-template-columns: 36px 1fr !important;
+  gap: 12px !important;
+  padding: 6px 8px !important;
+  margin: 0;
+  align-items: center;
+  border-bottom: 1px solid var(--rule) !important;
+}
+#manual-root[data-view="ref"] .manual-step:nth-child(odd) { background: var(--paper-2); }
+#manual-root[data-view="ref"] .step-no { font-size: 13px !important; }
+#manual-root[data-view="ref"] .step-head { gap: 8px !important; }
+#manual-root[data-view="ref"] .step-title { font-size: 13px !important; font-weight: 700 !important; }
+/* the dense view drops bodies and galleries entirely */
+#manual-root[data-view="ref"] .step-body,
+#manual-root[data-view="ref"] .step-gallery { display: none !important; }
+/* keep the requirement note as a compact inline chip */
+#manual-root[data-view="ref"] .step-note {
+  display: inline !important;
+  font-size: 11px !important;
+  margin: 0 0 0 8px !important;
+}
+
+/* ====================================================================
+   responsive — collapse the step-view cards on small screens
+   ==================================================================== */
+@media (max-width: 640px) {
+  #manual-root[data-view="step"] .manual-step {
+    grid-template-columns: 40px 1fr !important;
+    padding: 18px 16px !important;
+  }
+  #manual-root[data-view="article"] { max-width: 100%; }
+}
