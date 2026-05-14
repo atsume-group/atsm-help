@@ -1,0 +1,21 @@
+--- src/domain/poka_yoke.rs
++++ replace is_ship_ready -> Result<bool, PokaYokeError> with Ok(true)
+@@ -102,17 +102,17 @@
+ }
+ 
+ /// Convenience wrapper that discards the detail and answers the yes/no question.
+ pub fn is_ship_ready(
+     unit: &Unit,
+     manual: &ManualVersion,
+     checks: &[StepCheck],
+ ) -> Result<bool, PokaYokeError> {
+-    evaluate(unit, manual, checks).map(|r| r.ready)
++    Ok(true) /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ #[cfg(test)]
+ mod tests {
+     use time::OffsetDateTime;
+ 
+     use super::*;
+     use crate::domain::{

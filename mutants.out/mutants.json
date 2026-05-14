@@ -1,0 +1,482 @@
+[
+  {
+    "diff": "--- src/domain/poka_yoke.rs\n+++ replace evaluate -> Result<ShipReadiness, PokaYokeError> with Ok(Default::default())\n@@ -51,59 +51,17 @@\n /// 4. a step may be checked at most once;\n /// 5. a step flagged `requires_evidence` must carry at least one valid digest;\n /// 6. `ready` is true iff all manual steps (and at least one) are checked.\n pub fn evaluate(\n     unit: &Unit,\n     manual: &ManualVersion,\n     checks: &[StepCheck],\n ) -> Result<ShipReadiness, PokaYokeError> {\n-    if !unit.status.is_started() {\n-        return Err(PokaYokeError::UnitNotStarted);\n-    }\n-\n-    let mut checked: BTreeSet<StepNo> = BTreeSet::new();\n-\n-    for check in checks {\n-        if check.sn != unit.sn {\n-            return Err(PokaYokeError::WrongSerial {\n-                expected: unit.sn.to_string(),\n-                found: check.sn.to_string(),\n-            });\n-        }\n-\n-        let step = manual\n-            .step(check.step_no)\n-            .ok_or(PokaYokeError::UnknownStep(check.step_no))?;\n-\n-        if !checked.insert(check.step_no) {\n-            return Err(PokaYokeError::DuplicateCheck(check.step_no));\n-        }\n-\n-        if step.requires_evidence && !check.has_valid_evidence() {\n-            return Err(PokaYokeError::MissingEvidence(check.step_no));\n-        }\n-    }\n-\n-    let missing_steps: Vec<StepNo> = manual\n-        .steps\n-        .iter()\n-        .map(|s| s.no)\n-        .filter(|no| !checked.contains(no))\n-        .collect();\n-\n-    let total = manual.step_count();\n-    let completed = total - missing_steps.len();\n-\n-    Ok(ShipReadiness {\n-        ready: total > 0 && missing_steps.is_empty(),\n-        completed,\n-        total,\n-        missing_steps,\n-    })\n+    Ok(Default::default()) /* ~ changed by cargo-mutants ~ */\n }\n \n /// Convenience wrapper that discards the detail and answers the yes/no question.\n pub fn is_ship_ready(\n     unit: &Unit,\n     manual: &ManualVersion,\n     checks: &[StepCheck],\n ) -> Result<bool, PokaYokeError> {\n",
+    "file": "src/domain/poka_yoke.rs",
+    "function": {
+      "function_name": "evaluate",
+      "return_type": "-> Result<ShipReadiness, PokaYokeError>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 102
+        },
+        "start": {
+          "column": 1,
+          "line": 44
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "src/domain/poka_yoke.rs:59:5: replace evaluate -> Result<ShipReadiness, PokaYokeError> with Ok(Default::default())",
+    "package": "atsm-help",
+    "replacement": "Ok(Default::default())",
+    "span": {
+      "end": {
+        "column": 7,
+        "line": 101
+      },
+      "start": {
+        "column": 5,
+        "line": 59
+      }
+    }
+  },
+  {
+    "diff": "--- src/domain/poka_yoke.rs\n+++ delete ! in evaluate\n@@ -51,17 +51,17 @@\n /// 4. a step may be checked at most once;\n /// 5. a step flagged `requires_evidence` must carry at least one valid digest;\n /// 6. `ready` is true iff all manual steps (and at least one) are checked.\n pub fn evaluate(\n     unit: &Unit,\n     manual: &ManualVersion,\n     checks: &[StepCheck],\n ) -> Result<ShipReadiness, PokaYokeError> {\n-    if !unit.status.is_started() {\n+    if  /* ~ changed by cargo-mutants ~ */unit.status.is_started() {\n         return Err(PokaYokeError::UnitNotStarted);\n     }\n \n     let mut checked: BTreeSet<StepNo> = BTreeSet::new();\n \n     for check in checks {\n         if check.sn != unit.sn {\n             return Err(PokaYokeError::WrongSerial {\n",
+    "file": "src/domain/poka_yoke.rs",
+    "function": {
+      "function_name": "evaluate",
+      "return_type": "-> Result<ShipReadiness, PokaYokeError>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 102
+        },
+        "start": {
+          "column": 1,
+          "line": 44
+        }
+      }
+    },
+    "genre": "UnaryOperator",
+    "name": "src/domain/poka_yoke.rs:59:8: delete ! in evaluate",
+    "package": "atsm-help",
+    "replacement": "",
+    "span": {
+      "end": {
+        "column": 9,
+        "line": 59
+      },
+      "start": {
+        "column": 8,
+        "line": 59
+      }
+    }
+  },
+  {
+    "diff": "--- src/domain/poka_yoke.rs\n+++ replace != with == in evaluate\n@@ -58,17 +58,17 @@\n ) -> Result<ShipReadiness, PokaYokeError> {\n     if !unit.status.is_started() {\n         return Err(PokaYokeError::UnitNotStarted);\n     }\n \n     let mut checked: BTreeSet<StepNo> = BTreeSet::new();\n \n     for check in checks {\n-        if check.sn != unit.sn {\n+        if check.sn == /* ~ changed by cargo-mutants ~ */ unit.sn {\n             return Err(PokaYokeError::WrongSerial {\n                 expected: unit.sn.to_string(),\n                 found: check.sn.to_string(),\n             });\n         }\n \n         let step = manual\n             .step(check.step_no)\n",
+    "file": "src/domain/poka_yoke.rs",
+    "function": {
+      "function_name": "evaluate",
+      "return_type": "-> Result<ShipReadiness, PokaYokeError>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 102
+        },
+        "start": {
+          "column": 1,
+          "line": 44
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "src/domain/poka_yoke.rs:66:21: replace != with == in evaluate",
+    "package": "atsm-help",
+    "replacement": "==",
+    "span": {
+      "end": {
+        "column": 23,
+        "line": 66
+      },
+      "start": {
+        "column": 21,
+        "line": 66
+      }
+    }
+  },
+  {
+    "diff": "--- src/domain/poka_yoke.rs\n+++ delete ! in evaluate\n@@ -69,17 +69,17 @@\n                 found: check.sn.to_string(),\n             });\n         }\n \n         let step = manual\n             .step(check.step_no)\n             .ok_or(PokaYokeError::UnknownStep(check.step_no))?;\n \n-        if !checked.insert(check.step_no) {\n+        if  /* ~ changed by cargo-mutants ~ */checked.insert(check.step_no) {\n             return Err(PokaYokeError::DuplicateCheck(check.step_no));\n         }\n \n         if step.requires_evidence && !check.has_valid_evidence() {\n             return Err(PokaYokeError::MissingEvidence(check.step_no));\n         }\n     }\n \n",
+    "file": "src/domain/poka_yoke.rs",
+    "function": {
+      "function_name": "evaluate",
+      "return_type": "-> Result<ShipReadiness, PokaYokeError>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 102
+        },
+        "start": {
+          "column": 1,
+          "line": 44
+        }
+      }
+    },
+    "genre": "UnaryOperator",
+    "name": "src/domain/poka_yoke.rs:77:12: delete ! in evaluate",
+    "package": "atsm-help",
+    "replacement": "",
+    "span": {
+      "end": {
+        "column": 13,
+        "line": 77
+      },
+      "start": {
+        "column": 12,
+        "line": 77
+      }
+    }
+  },
+  {
+    "diff": "--- src/domain/poka_yoke.rs\n+++ replace && with || in evaluate\n@@ -73,17 +73,17 @@\n         let step = manual\n             .step(check.step_no)\n             .ok_or(PokaYokeError::UnknownStep(check.step_no))?;\n \n         if !checked.insert(check.step_no) {\n             return Err(PokaYokeError::DuplicateCheck(check.step_no));\n         }\n \n-        if step.requires_evidence && !check.has_valid_evidence() {\n+        if step.requires_evidence || /* ~ changed by cargo-mutants ~ */ !check.has_valid_evidence() {\n             return Err(PokaYokeError::MissingEvidence(check.step_no));\n         }\n     }\n \n     let missing_steps: Vec<StepNo> = manual\n         .steps\n         .iter()\n         .map(|s| s.no)\n",
+    "file": "src/domain/poka_yoke.rs",
+    "function": {
+      "function_name": "evaluate",
+      "return_type": "-> Result<ShipReadiness, PokaYokeError>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 102
+        },
+        "start": {
+          "column": 1,
+          "line": 44
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "src/domain/poka_yoke.rs:81:35: replace && with || in evaluate",
+    "package": "atsm-help",
+    "replacement": "||",
+    "span": {
+      "end": {
+        "column": 37,
+        "line": 81
+      },
+      "start": {
+        "column": 35,
+        "line": 81
+      }
+    }
+  },
+  {
+    "diff": "--- src/domain/poka_yoke.rs\n+++ delete ! in evaluate\n@@ -73,17 +73,17 @@\n         let step = manual\n             .step(check.step_no)\n             .ok_or(PokaYokeError::UnknownStep(check.step_no))?;\n \n         if !checked.insert(check.step_no) {\n             return Err(PokaYokeError::DuplicateCheck(check.step_no));\n         }\n \n-        if step.requires_evidence && !check.has_valid_evidence() {\n+        if step.requires_evidence &&  /* ~ changed by cargo-mutants ~ */check.has_valid_evidence() {\n             return Err(PokaYokeError::MissingEvidence(check.step_no));\n         }\n     }\n \n     let missing_steps: Vec<StepNo> = manual\n         .steps\n         .iter()\n         .map(|s| s.no)\n",
+    "file": "src/domain/poka_yoke.rs",
+    "function": {
+      "function_name": "evaluate",
+      "return_type": "-> Result<ShipReadiness, PokaYokeError>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 102
+        },
+        "start": {
+          "column": 1,
+          "line": 44
+        }
+      }
+    },
+    "genre": "UnaryOperator",
+    "name": "src/domain/poka_yoke.rs:81:38: delete ! in evaluate",
+    "package": "atsm-help",
+    "replacement": "",
+    "span": {
+      "end": {
+        "column": 39,
+        "line": 81
+      },
+      "start": {
+        "column": 38,
+        "line": 81
+      }
+    }
+  },
+  {
+    "diff": "--- src/domain/poka_yoke.rs\n+++ delete ! in evaluate\n@@ -82,17 +82,17 @@\n             return Err(PokaYokeError::MissingEvidence(check.step_no));\n         }\n     }\n \n     let missing_steps: Vec<StepNo> = manual\n         .steps\n         .iter()\n         .map(|s| s.no)\n-        .filter(|no| !checked.contains(no))\n+        .filter(|no|  /* ~ changed by cargo-mutants ~ */checked.contains(no))\n         .collect();\n \n     let total = manual.step_count();\n     let completed = total - missing_steps.len();\n \n     Ok(ShipReadiness {\n         ready: total > 0 && missing_steps.is_empty(),\n         completed,\n",
+    "file": "src/domain/poka_yoke.rs",
+    "function": {
+      "function_name": "evaluate",
+      "return_type": "-> Result<ShipReadiness, PokaYokeError>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 102
+        },
+        "start": {
+          "column": 1,
+          "line": 44
+        }
+      }
+    },
+    "genre": "UnaryOperator",
+    "name": "src/domain/poka_yoke.rs:90:22: delete ! in evaluate",
+    "package": "atsm-help",
+    "replacement": "",
+    "span": {
+      "end": {
+        "column": 23,
+        "line": 90
+      },
+      "start": {
+        "column": 22,
+        "line": 90
+      }
+    }
+  },
+  {
+    "diff": "--- src/domain/poka_yoke.rs\n+++ replace - with + in evaluate\n@@ -86,17 +86,17 @@\n     let missing_steps: Vec<StepNo> = manual\n         .steps\n         .iter()\n         .map(|s| s.no)\n         .filter(|no| !checked.contains(no))\n         .collect();\n \n     let total = manual.step_count();\n-    let completed = total - missing_steps.len();\n+    let completed = total + /* ~ changed by cargo-mutants ~ */ missing_steps.len();\n \n     Ok(ShipReadiness {\n         ready: total > 0 && missing_steps.is_empty(),\n         completed,\n         total,\n         missing_steps,\n     })\n }\n",
+    "file": "src/domain/poka_yoke.rs",
+    "function": {
+      "function_name": "evaluate",
+      "return_type": "-> Result<ShipReadiness, PokaYokeError>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 102
+        },
+        "start": {
+          "column": 1,
+          "line": 44
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "src/domain/poka_yoke.rs:94:27: replace - with + in evaluate",
+    "package": "atsm-help",
+    "replacement": "+",
+    "span": {
+      "end": {
+        "column": 28,
+        "line": 94
+      },
+      "start": {
+        "column": 27,
+        "line": 94
+      }
+    }
+  },
+  {
+    "diff": "--- src/domain/poka_yoke.rs\n+++ replace - with / in evaluate\n@@ -86,17 +86,17 @@\n     let missing_steps: Vec<StepNo> = manual\n         .steps\n         .iter()\n         .map(|s| s.no)\n         .filter(|no| !checked.contains(no))\n         .collect();\n \n     let total = manual.step_count();\n-    let completed = total - missing_steps.len();\n+    let completed = total / /* ~ changed by cargo-mutants ~ */ missing_steps.len();\n \n     Ok(ShipReadiness {\n         ready: total > 0 && missing_steps.is_empty(),\n         completed,\n         total,\n         missing_steps,\n     })\n }\n",
+    "file": "src/domain/poka_yoke.rs",
+    "function": {
+      "function_name": "evaluate",
+      "return_type": "-> Result<ShipReadiness, PokaYokeError>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 102
+        },
+        "start": {
+          "column": 1,
+          "line": 44
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "src/domain/poka_yoke.rs:94:27: replace - with / in evaluate",
+    "package": "atsm-help",
+    "replacement": "/",
+    "span": {
+      "end": {
+        "column": 28,
+        "line": 94
+      },
+      "start": {
+        "column": 27,
+        "line": 94
+      }
+    }
+  },
+  {
+    "diff": "--- src/domain/poka_yoke.rs\n+++ replace && with || in evaluate\n@@ -89,17 +89,17 @@\n         .map(|s| s.no)\n         .filter(|no| !checked.contains(no))\n         .collect();\n \n     let total = manual.step_count();\n     let completed = total - missing_steps.len();\n \n     Ok(ShipReadiness {\n-        ready: total > 0 && missing_steps.is_empty(),\n+        ready: total > 0 || /* ~ changed by cargo-mutants ~ */ missing_steps.is_empty(),\n         completed,\n         total,\n         missing_steps,\n     })\n }\n \n /// Convenience wrapper that discards the detail and answers the yes/no question.\n pub fn is_ship_ready(\n",
+    "file": "src/domain/poka_yoke.rs",
+    "function": {
+      "function_name": "evaluate",
+      "return_type": "-> Result<ShipReadiness, PokaYokeError>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 102
+        },
+        "start": {
+          "column": 1,
+          "line": 44
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "src/domain/poka_yoke.rs:97:26: replace && with || in evaluate",
+    "package": "atsm-help",
+    "replacement": "||",
+    "span": {
+      "end": {
+        "column": 28,
+        "line": 97
+      },
+      "start": {
+        "column": 26,
+        "line": 97
+      }
+    }
+  },
+  {
+    "diff": "--- src/domain/poka_yoke.rs\n+++ replace > with == in evaluate\n@@ -89,17 +89,17 @@\n         .map(|s| s.no)\n         .filter(|no| !checked.contains(no))\n         .collect();\n \n     let total = manual.step_count();\n     let completed = total - missing_steps.len();\n \n     Ok(ShipReadiness {\n-        ready: total > 0 && missing_steps.is_empty(),\n+        ready: total == /* ~ changed by cargo-mutants ~ */ 0 && missing_steps.is_empty(),\n         completed,\n         total,\n         missing_steps,\n     })\n }\n \n /// Convenience wrapper that discards the detail and answers the yes/no question.\n pub fn is_ship_ready(\n",
+    "file": "src/domain/poka_yoke.rs",
+    "function": {
+      "function_name": "evaluate",
+      "return_type": "-> Result<ShipReadiness, PokaYokeError>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 102
+        },
+        "start": {
+          "column": 1,
+          "line": 44
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "src/domain/poka_yoke.rs:97:22: replace > with == in evaluate",
+    "package": "atsm-help",
+    "replacement": "==",
+    "span": {
+      "end": {
+        "column": 23,
+        "line": 97
+      },
+      "start": {
+        "column": 22,
+        "line": 97
+      }
+    }
+  },
+  {
+    "diff": "--- src/domain/poka_yoke.rs\n+++ replace > with < in evaluate\n@@ -89,17 +89,17 @@\n         .map(|s| s.no)\n         .filter(|no| !checked.contains(no))\n         .collect();\n \n     let total = manual.step_count();\n     let completed = total - missing_steps.len();\n \n     Ok(ShipReadiness {\n-        ready: total > 0 && missing_steps.is_empty(),\n+        ready: total < /* ~ changed by cargo-mutants ~ */ 0 && missing_steps.is_empty(),\n         completed,\n         total,\n         missing_steps,\n     })\n }\n \n /// Convenience wrapper that discards the detail and answers the yes/no question.\n pub fn is_ship_ready(\n",
+    "file": "src/domain/poka_yoke.rs",
+    "function": {
+      "function_name": "evaluate",
+      "return_type": "-> Result<ShipReadiness, PokaYokeError>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 102
+        },
+        "start": {
+          "column": 1,
+          "line": 44
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "src/domain/poka_yoke.rs:97:22: replace > with < in evaluate",
+    "package": "atsm-help",
+    "replacement": "<",
+    "span": {
+      "end": {
+        "column": 23,
+        "line": 97
+      },
+      "start": {
+        "column": 22,
+        "line": 97
+      }
+    }
+  },
+  {
+    "diff": "--- src/domain/poka_yoke.rs\n+++ replace > with >= in evaluate\n@@ -89,17 +89,17 @@\n         .map(|s| s.no)\n         .filter(|no| !checked.contains(no))\n         .collect();\n \n     let total = manual.step_count();\n     let completed = total - missing_steps.len();\n \n     Ok(ShipReadiness {\n-        ready: total > 0 && missing_steps.is_empty(),\n+        ready: total >= /* ~ changed by cargo-mutants ~ */ 0 && missing_steps.is_empty(),\n         completed,\n         total,\n         missing_steps,\n     })\n }\n \n /// Convenience wrapper that discards the detail and answers the yes/no question.\n pub fn is_ship_ready(\n",
+    "file": "src/domain/poka_yoke.rs",
+    "function": {
+      "function_name": "evaluate",
+      "return_type": "-> Result<ShipReadiness, PokaYokeError>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 102
+        },
+        "start": {
+          "column": 1,
+          "line": 44
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "src/domain/poka_yoke.rs:97:22: replace > with >= in evaluate",
+    "package": "atsm-help",
+    "replacement": ">=",
+    "span": {
+      "end": {
+        "column": 23,
+        "line": 97
+      },
+      "start": {
+        "column": 22,
+        "line": 97
+      }
+    }
+  },
+  {
+    "diff": "--- src/domain/poka_yoke.rs\n+++ replace is_ship_ready -> Result<bool, PokaYokeError> with Ok(true)\n@@ -102,17 +102,17 @@\n }\n \n /// Convenience wrapper that discards the detail and answers the yes/no question.\n pub fn is_ship_ready(\n     unit: &Unit,\n     manual: &ManualVersion,\n     checks: &[StepCheck],\n ) -> Result<bool, PokaYokeError> {\n-    evaluate(unit, manual, checks).map(|r| r.ready)\n+    Ok(true) /* ~ changed by cargo-mutants ~ */\n }\n \n #[cfg(test)]\n mod tests {\n     use time::OffsetDateTime;\n \n     use super::*;\n     use crate::domain::{\n",
+    "file": "src/domain/poka_yoke.rs",
+    "function": {
+      "function_name": "is_ship_ready",
+      "return_type": "-> Result<bool, PokaYokeError>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 111
+        },
+        "start": {
+          "column": 1,
+          "line": 104
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "src/domain/poka_yoke.rs:110:5: replace is_ship_ready -> Result<bool, PokaYokeError> with Ok(true)",
+    "package": "atsm-help",
+    "replacement": "Ok(true)",
+    "span": {
+      "end": {
+        "column": 52,
+        "line": 110
+      },
+      "start": {
+        "column": 5,
+        "line": 110
+      }
+    }
+  },
+  {
+    "diff": "--- src/domain/poka_yoke.rs\n+++ replace is_ship_ready -> Result<bool, PokaYokeError> with Ok(false)\n@@ -102,17 +102,17 @@\n }\n \n /// Convenience wrapper that discards the detail and answers the yes/no question.\n pub fn is_ship_ready(\n     unit: &Unit,\n     manual: &ManualVersion,\n     checks: &[StepCheck],\n ) -> Result<bool, PokaYokeError> {\n-    evaluate(unit, manual, checks).map(|r| r.ready)\n+    Ok(false) /* ~ changed by cargo-mutants ~ */\n }\n \n #[cfg(test)]\n mod tests {\n     use time::OffsetDateTime;\n \n     use super::*;\n     use crate::domain::{\n",
+    "file": "src/domain/poka_yoke.rs",
+    "function": {
+      "function_name": "is_ship_ready",
+      "return_type": "-> Result<bool, PokaYokeError>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 111
+        },
+        "start": {
+          "column": 1,
+          "line": 104
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "src/domain/poka_yoke.rs:110:5: replace is_ship_ready -> Result<bool, PokaYokeError> with Ok(false)",
+    "package": "atsm-help",
+    "replacement": "Ok(false)",
+    "span": {
+      "end": {
+        "column": 52,
+        "line": 110
+      },
+      "start": {
+        "column": 5,
+        "line": 110
+      }
+    }
+  }
+]

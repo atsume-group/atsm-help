@@ -1,0 +1,21 @@
+--- src/domain/poka_yoke.rs
++++ delete ! in evaluate
+@@ -69,17 +69,17 @@
+                 found: check.sn.to_string(),
+             });
+         }
+ 
+         let step = manual
+             .step(check.step_no)
+             .ok_or(PokaYokeError::UnknownStep(check.step_no))?;
+ 
+-        if !checked.insert(check.step_no) {
++        if  /* ~ changed by cargo-mutants ~ */checked.insert(check.step_no) {
+             return Err(PokaYokeError::DuplicateCheck(check.step_no));
+         }
+ 
+         if step.requires_evidence && !check.has_valid_evidence() {
+             return Err(PokaYokeError::MissingEvidence(check.step_no));
+         }
+     }
+ 

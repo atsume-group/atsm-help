@@ -1,0 +1,21 @@
+--- src/domain/poka_yoke.rs
++++ replace - with / in evaluate
+@@ -86,17 +86,17 @@
+     let missing_steps: Vec<StepNo> = manual
+         .steps
+         .iter()
+         .map(|s| s.no)
+         .filter(|no| !checked.contains(no))
+         .collect();
+ 
+     let total = manual.step_count();
+-    let completed = total - missing_steps.len();
++    let completed = total / /* ~ changed by cargo-mutants ~ */ missing_steps.len();
+ 
+     Ok(ShipReadiness {
+         ready: total > 0 && missing_steps.is_empty(),
+         completed,
+         total,
+         missing_steps,
+     })
+ }

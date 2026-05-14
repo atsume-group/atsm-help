@@ -1,0 +1,63 @@
+--- src/domain/poka_yoke.rs
++++ replace evaluate -> Result<ShipReadiness, PokaYokeError> with Ok(Default::default())
+@@ -51,59 +51,17 @@
+ /// 4. a step may be checked at most once;
+ /// 5. a step flagged `requires_evidence` must carry at least one valid digest;
+ /// 6. `ready` is true iff all manual steps (and at least one) are checked.
+ pub fn evaluate(
+     unit: &Unit,
+     manual: &ManualVersion,
+     checks: &[StepCheck],
+ ) -> Result<ShipReadiness, PokaYokeError> {
+-    if !unit.status.is_started() {
+-        return Err(PokaYokeError::UnitNotStarted);
+-    }
+-
+-    let mut checked: BTreeSet<StepNo> = BTreeSet::new();
+-
+-    for check in checks {
+-        if check.sn != unit.sn {
+-            return Err(PokaYokeError::WrongSerial {
+-                expected: unit.sn.to_string(),
+-                found: check.sn.to_string(),
+-            });
+-        }
+-
+-        let step = manual
+-            .step(check.step_no)
+-            .ok_or(PokaYokeError::UnknownStep(check.step_no))?;
+-
+-        if !checked.insert(check.step_no) {
+-            return Err(PokaYokeError::DuplicateCheck(check.step_no));
+-        }
+-
+-        if step.requires_evidence && !check.has_valid_evidence() {
+-            return Err(PokaYokeError::MissingEvidence(check.step_no));
+-        }
+-    }
+-
+-    let missing_steps: Vec<StepNo> = manual
+-        .steps
+-        .iter()
+-        .map(|s| s.no)
+-        .filter(|no| !checked.contains(no))
+-        .collect();
+-
+-    let total = manual.step_count();
+-    let completed = total - missing_steps.len();
+-
+-    Ok(ShipReadiness {
+-        ready: total > 0 && missing_steps.is_empty(),
+-        completed,
+-        total,
+-        missing_steps,
+-    })
++    Ok(Default::default()) /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// Convenience wrapper that discards the detail and answers the yes/no question.
+ pub fn is_ship_ready(
+     unit: &Unit,
+     manual: &ManualVersion,
+     checks: &[StepCheck],
+ ) -> Result<bool, PokaYokeError> {

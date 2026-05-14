@@ -1,0 +1,644 @@
+
+*** src/domain/poka_yoke.rs:66:21: replace != with == in evaluate
+
+*** mutation diff:
+--- src/domain/poka_yoke.rs
++++ replace != with == in evaluate
+@@ -58,17 +58,17 @@
+ ) -> Result<ShipReadiness, PokaYokeError> {
+     if !unit.status.is_started() {
+         return Err(PokaYokeError::UnitNotStarted);
+     }
+ 
+     let mut checked: BTreeSet<StepNo> = BTreeSet::new();
+ 
+     for check in checks {
+-        if check.sn != unit.sn {
++        if check.sn == /* ~ changed by cargo-mutants ~ */ unit.sn {
+             return Err(PokaYokeError::WrongSerial {
+                 expected: unit.sn.to_string(),
+                 found: check.sn.to_string(),
+             });
+         }
+ 
+         let step = manual
+             .step(check.step_no)
+
+
+*** /Users/kentarohawata/.rustup/toolchains/stable-aarch64-apple-darwin/bin/cargo test --no-run --verbose --package=atsm-help@0.1.0
+       Fresh unicode-ident v1.0.24
+       Fresh cfg-if v1.0.4
+       Fresh version_check v0.9.5
+       Fresh typenum v1.20.0
+       Fresh pin-project-lite v0.2.17
+       Fresh itoa v1.0.18
+       Fresh futures-core v0.3.32
+       Fresh subtle v2.6.1
+       Fresh proc-macro2 v1.0.106
+       Fresh bytes v1.11.1
+       Fresh stable_deref_trait v1.2.1
+       Fresh futures-sink v0.3.32
+       Fresh once_cell v1.21.4
+       Fresh log v0.4.29
+       Fresh percent-encoding v2.3.2
+       Fresh quote v1.0.45
+       Fresh libc v0.2.186
+       Fresh tracing-core v0.1.36
+       Fresh slab v0.4.12
+       Fresh futures-io v0.3.32
+       Fresh futures-task v0.3.32
+       Fresh http v1.4.0
+       Fresh mime v0.3.17
+       Fresh writeable v0.6.3
+       Fresh find-msvc-tools v0.1.9
+       Fresh unicase v2.9.0
+       Fresh syn v2.0.117
+       Fresh getrandom v0.2.17
+       Fresh generic-array v0.14.7
+       Fresh errno v0.3.14
+       Fresh mio v1.2.0
+       Fresh socket2 v0.6.3
+       Fresh futures-util v0.3.32
+       Fresh cpufeatures v0.2.17
+       Fresh litemap v0.8.2
+       Fresh shlex v1.3.0
+       Fresh utf8_iter v1.0.4
+       Fresh serde_derive v1.0.228
+       Fresh rand_core v0.6.4
+       Fresh synstructure v0.13.2
+       Fresh zerovec-derive v0.11.3
+       Fresh displaydoc v0.2.5
+       Fresh tracing-attributes v0.1.31
+       Fresh tokio-macros v2.7.0
+       Fresh signal-hook-registry v1.4.8
+       Fresh block-buffer v0.10.4
+       Fresh cc v1.2.62
+       Fresh crypto-common v0.1.7
+       Fresh zerofrom-derive v0.1.7
+       Fresh yoke-derive v0.8.2
+       Fresh tracing v0.1.44
+       Fresh tokio v1.52.3
+       Fresh http-body v1.0.1
+       Fresh tower-service v0.3.3
+       Fresh zerofrom v0.1.8
+       Fresh smallvec v1.15.1
+       Fresh digest v0.10.7
+       Fresh zeroize v1.8.2
+       Fresh equivalent v1.0.2
+       Fresh autocfg v1.5.0
+       Fresh zerocopy v0.8.48
+       Fresh zmij v1.0.21
+       Fresh icu_properties_data v2.2.0
+       Fresh icu_normalizer_data v2.2.0
+       Fresh yoke v0.8.2
+       Fresh rustls-pki-types v1.14.1
+       Fresh form_urlencoded v1.2.2
+       Fresh powerfmt v0.2.0
+       Fresh num-conv v0.2.1
+       Fresh tower-layer v0.3.3
+       Fresh time-core v0.1.8
+       Fresh ppv-lite86 v0.2.21
+       Fresh zerovec v0.11.6
+       Fresh zerotrie v0.2.4
+       Fresh time-macros v0.2.27
+       Fresh deranged v0.5.8
+       Fresh serde_json v1.0.149
+       Fresh crossbeam-utils v0.8.21
+       Fresh inout v0.1.4
+       Fresh futures-channel v0.3.32
+       Fresh hashbrown v0.17.1
+       Fresh tinystr v0.8.3
+       Fresh potential_utf v0.1.5
+       Fresh scopeguard v1.2.0
+       Fresh untrusted v0.9.0
+       Fresh indexmap v2.14.0
+       Fresh cipher v0.4.4
+       Fresh serde_core v1.0.228
+       Fresh num-traits v0.2.19
+       Fresh parking_lot_core v0.9.12
+       Fresh time v0.3.47
+       Fresh icu_locale_core v2.2.0
+       Fresh icu_collections v2.2.0
+       Fresh lock_api v0.4.14
+       Fresh ring v0.17.14
+       Fresh httparse v1.10.1
+       Fresh rand_chacha v0.3.1
+       Fresh http-body-util v0.1.3
+       Fresh universal-hash v0.5.1
+       Fresh icu_provider v2.2.0
+       Fresh sync_wrapper v1.0.2
+       Fresh allocator-api2 v0.2.21
+       Fresh base64 v0.22.1
+       Fresh foldhash v0.1.5
+       Fresh memchr v2.8.0
+       Fresh httpdate v1.0.3
+       Fresh minimal-lexical v0.2.1
+       Fresh tinyvec_macros v0.1.1
+       Fresh opaque-debug v0.3.1
+       Fresh parking_lot v0.12.5
+       Fresh icu_properties v2.2.0
+       Fresh icu_normalizer v2.2.0
+       Fresh polyval v0.6.2
+       Fresh tinyvec v1.11.0
+       Fresh nom v7.1.3
+       Fresh hashbrown v0.15.5
+       Fresh rustls-webpki v0.103.13
+       Fresh serde v1.0.228
+       Fresh rustversion v1.0.22
+       Fresh rand v0.8.6
+       Fresh idna_adapter v1.2.2
+       Fresh getrandom v0.4.2
+       Fresh concurrent-queue v2.5.0
+       Fresh webpki-roots v1.0.7
+       Fresh async-trait v0.1.89
+       Fresh thiserror-impl v2.0.18
+       Fresh crc-catalog v2.5.0
+       Fresh atomic-waker v1.1.2
+       Fresh parking v2.2.1
+       Fresh hashlink v0.10.0
+       Fresh libm v0.2.16
+       Fresh ghash v0.5.1
+       Fresh idna v1.1.0
+       Fresh thiserror v2.0.18
+       Fresh crc v3.4.0
+       Fresh webpki-roots v0.26.11
+       Fresh event-listener v5.4.1
+       Fresh uuid v1.23.1
+       Fresh axum-core v0.4.5
+       Fresh hyper v1.9.0
+       Fresh rustls v0.23.40
+       Fresh unicode-normalization v0.1.25
+       Fresh askama_parser v0.2.1
+       Fresh basic-toml v0.1.10
+       Fresh url v2.5.8
+       Fresh futures-intrusive v0.5.0
+       Fresh ctr v0.9.2
+       Fresh aes v0.8.4
+       Fresh crossbeam-queue v0.3.12
+       Fresh hmac v0.12.1
+       Fresh sha2 v0.10.9
+       Fresh either v1.15.0
+       Fresh tokio-stream v0.1.18
+       Fresh aead v0.5.2
+       Fresh bitflags v2.11.1
+       Fresh regex-syntax v0.8.10
+       Fresh unicode-properties v0.1.4
+       Fresh unicode-bidi v0.3.18
+       Fresh ryu v1.0.23
+       Fresh hkdf v0.12.4
+       Fresh sqlx-core v0.8.6
+       Fresh aes-gcm v0.10.3
+       Fresh hyper-util v0.1.20
+       Fresh askama_derive v0.12.5
+       Fresh stringprep v0.1.5
+       Fresh regex-automata v0.4.14
+       Fresh serde_urlencoded v0.7.1
+       Fresh humansize v2.1.3
+       Fresh tower v0.5.3
+       Fresh atoi v2.0.0
+       Fresh md-5 v0.10.6
+       Fresh serde_spanned v0.6.9
+       Fresh toml_datetime v0.6.11
+       Fresh axum-macros v0.4.2
+       Fresh pin-project-internal v1.1.13
+       Fresh serde_path_to_error v0.1.20
+       Fresh encoding_rs v0.8.35
+       Fresh spin v0.9.8
+       Fresh lazy_static v1.5.0
+       Fresh home v0.5.12
+       Fresh matchit v0.7.3
+       Fresh hex v0.4.3
+       Fresh byteorder v1.5.0
+       Fresh whoami v1.6.1
+       Fresh askama_escape v0.10.3
+       Fresh winnow v0.7.15
+       Fresh toml_write v0.1.2
+       Fresh dotenvy v0.15.7
+       Fresh base64ct v1.8.3
+       Fresh multer v3.1.0
+       Fresh toml_edit v0.22.27
+       Fresh axum v0.7.9
+       Fresh askama v0.12.1
+       Fresh sqlx-postgres v0.8.6
+       Fresh sharded-slab v0.1.7
+       Fresh matchers v0.2.0
+       Fresh pin-project v1.1.13
+       Fresh mime_guess v2.0.5
+       Fresh cookie v0.18.1
+       Fresh password-hash v0.5.0
+       Fresh blake2 v0.10.6
+       Fresh tokio-util v0.7.18
+       Fresh tracing-serde v0.2.0
+       Fresh thiserror-impl v1.0.69
+       Fresh tracing-log v0.2.0
+       Fresh thread_local v1.1.9
+       Fresh nu-ansi-term v0.50.3
+       Fresh fastrand v2.4.1
+       Fresh http-range-header v0.4.2
+       Fresh toml v0.8.23
+       Fresh sqlx v0.8.6
+       Fresh askama_axum v0.4.0
+       Fresh tower-http v0.5.2
+       Fresh tracing-subscriber v0.3.23
+       Fresh axum-extra v0.9.6
+       Fresh thiserror v1.0.69
+       Fresh argon2 v0.5.3
+       Fresh tower v0.4.13
+       Fresh anyhow v1.0.102
+       Dirty atsm-help v0.1.0 (/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp): the file `src/domain/poka_yoke.rs` has changed (1778769157.612667057s, 2s after last build at 1778769155.195928210s)
+   Compiling atsm-help v0.1.0 (/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp)
+     Running `/Users/kentarohawata/.rustup/toolchains/stable-aarch64-apple-darwin/bin/rustc --crate-name atsm_help --edition=2021 src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C embed-bitcode=no -C debuginfo=2 -C split-debuginfo=unpacked --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=1050247dbbd72eac -C extra-filename=-bc2428adaafed450 --out-dir /private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps -C incremental=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/incremental -L dependency=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps --extern anyhow=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libanyhow-d967057818ef337f.rlib --extern argon2=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libargon2-f7d385111c087aef.rlib --extern askama=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libaskama-4f4a6d29a52f7815.rlib --extern askama_axum=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libaskama_axum-72fcc83d76a97323.rlib --extern async_trait=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libasync_trait-9826def43ed3fafb.dylib --extern axum=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libaxum-c01403e54ed11f95.rlib --extern axum_extra=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libaxum_extra-6cc65c19d6850133.rlib --extern hex=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libhex-a36e081a1c27dff6.rlib --extern hmac=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libhmac-5ff10884cccfe5a1.rlib --extern http_body_util=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libhttp_body_util-a63d1496b13958e9.rlib --extern rand=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/librand-a96300df67103996.rlib --extern serde=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libserde-0d3776f45db92b62.rlib --extern serde_json=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libserde_json-952c1194c65db4c0.rlib --extern sha2=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libsha2-967f6edd08387d23.rlib --extern sqlx=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libsqlx-1085808b54820e6a.rlib --extern thiserror=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libthiserror-ec629bfbd0de7d05.rlib --extern time=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libtime-3f6ba577f6888f9a.rlib --extern tokio=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libtokio-e18de5b10206fc1b.rlib --extern toml=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libtoml-c99676030d9b75e0.rlib --extern tower=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libtower-b42b3c934cc5476c.rlib --extern tower_http=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libtower_http-b218f5c061b2ddc9.rlib --extern tracing=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libtracing-9c815223b15c865a.rlib --extern tracing_subscriber=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libtracing_subscriber-fc97fe18f1d2e38e.rlib --extern uuid=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libuuid-5eb531a2a24d375e.rlib -L native=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/build/ring-368e104ed86e2a4b/out`
+     Running `/Users/kentarohawata/.rustup/toolchains/stable-aarch64-apple-darwin/bin/rustc --crate-name atsm_help --edition=2021 src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debuginfo=2 -C split-debuginfo=unpacked --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=cc25b656f265a034 -C extra-filename=-8331c5fc7984afed --out-dir /private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps -C incremental=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/incremental -L dependency=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps --extern anyhow=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libanyhow-d967057818ef337f.rmeta --extern argon2=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libargon2-f7d385111c087aef.rmeta --extern askama=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libaskama-4f4a6d29a52f7815.rmeta --extern askama_axum=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libaskama_axum-72fcc83d76a97323.rmeta --extern async_trait=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libasync_trait-9826def43ed3fafb.dylib --extern axum=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libaxum-c01403e54ed11f95.rmeta --extern axum_extra=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libaxum_extra-6cc65c19d6850133.rmeta --extern hex=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libhex-a36e081a1c27dff6.rmeta --extern hmac=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libhmac-5ff10884cccfe5a1.rmeta --extern rand=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/librand-a96300df67103996.rmeta --extern serde=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libserde-0d3776f45db92b62.rmeta --extern serde_json=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libserde_json-952c1194c65db4c0.rmeta --extern sha2=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libsha2-967f6edd08387d23.rmeta --extern sqlx=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libsqlx-1085808b54820e6a.rmeta --extern thiserror=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libthiserror-ec629bfbd0de7d05.rmeta --extern time=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libtime-3f6ba577f6888f9a.rmeta --extern tokio=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libtokio-e18de5b10206fc1b.rmeta --extern toml=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libtoml-c99676030d9b75e0.rmeta --extern tower=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libtower-b42b3c934cc5476c.rmeta --extern tower_http=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libtower_http-b218f5c061b2ddc9.rmeta --extern tracing=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libtracing-9c815223b15c865a.rmeta --extern tracing_subscriber=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libtracing_subscriber-fc97fe18f1d2e38e.rmeta --extern uuid=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libuuid-5eb531a2a24d375e.rmeta -L native=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/build/ring-368e104ed86e2a4b/out`
+     Running `/Users/kentarohawata/.rustup/toolchains/stable-aarch64-apple-darwin/bin/rustc --crate-name atsm_help --edition=2021 src/main.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C embed-bitcode=no -C debuginfo=2 -C split-debuginfo=unpacked --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=98fa10e5e5eaddf3 -C extra-filename=-f25d884c304bf254 --out-dir /private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps -C incremental=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/incremental -L dependency=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps --extern anyhow=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libanyhow-d967057818ef337f.rlib --extern argon2=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libargon2-f7d385111c087aef.rlib --extern askama=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libaskama-4f4a6d29a52f7815.rlib --extern askama_axum=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libaskama_axum-72fcc83d76a97323.rlib --extern async_trait=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libasync_trait-9826def43ed3fafb.dylib --extern atsm_help=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libatsm_help-8331c5fc7984afed.rlib --extern axum=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libaxum-c01403e54ed11f95.rlib --extern axum_extra=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libaxum_extra-6cc65c19d6850133.rlib --extern hex=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libhex-a36e081a1c27dff6.rlib --extern hmac=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libhmac-5ff10884cccfe5a1.rlib --extern http_body_util=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libhttp_body_util-a63d1496b13958e9.rlib --extern rand=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/librand-a96300df67103996.rlib --extern serde=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libserde-0d3776f45db92b62.rlib --extern serde_json=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libserde_json-952c1194c65db4c0.rlib --extern sha2=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libsha2-967f6edd08387d23.rlib --extern sqlx=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libsqlx-1085808b54820e6a.rlib --extern thiserror=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libthiserror-ec629bfbd0de7d05.rlib --extern time=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libtime-3f6ba577f6888f9a.rlib --extern tokio=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libtokio-e18de5b10206fc1b.rlib --extern toml=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libtoml-c99676030d9b75e0.rlib --extern tower=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libtower-b42b3c934cc5476c.rlib --extern tower_http=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libtower_http-b218f5c061b2ddc9.rlib --extern tracing=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libtracing-9c815223b15c865a.rlib --extern tracing_subscriber=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libtracing_subscriber-fc97fe18f1d2e38e.rlib --extern uuid=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libuuid-5eb531a2a24d375e.rlib -L native=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/build/ring-368e104ed86e2a4b/out`
+     Running `/Users/kentarohawata/.rustup/toolchains/stable-aarch64-apple-darwin/bin/rustc --crate-name poka_yoke_integration --edition=2021 tests/poka_yoke_integration.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C embed-bitcode=no -C debuginfo=2 -C split-debuginfo=unpacked --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=1b7ab8f9d29cd70e -C extra-filename=-738bdde625f3cc54 --out-dir /private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps -C incremental=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/incremental -L dependency=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps --extern anyhow=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libanyhow-d967057818ef337f.rlib --extern argon2=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libargon2-f7d385111c087aef.rlib --extern askama=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libaskama-4f4a6d29a52f7815.rlib --extern askama_axum=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libaskama_axum-72fcc83d76a97323.rlib --extern async_trait=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libasync_trait-9826def43ed3fafb.dylib --extern atsm_help=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libatsm_help-8331c5fc7984afed.rlib --extern axum=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libaxum-c01403e54ed11f95.rlib --extern axum_extra=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libaxum_extra-6cc65c19d6850133.rlib --extern hex=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libhex-a36e081a1c27dff6.rlib --extern hmac=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libhmac-5ff10884cccfe5a1.rlib --extern http_body_util=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libhttp_body_util-a63d1496b13958e9.rlib --extern rand=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/librand-a96300df67103996.rlib --extern serde=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libserde-0d3776f45db92b62.rlib --extern serde_json=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libserde_json-952c1194c65db4c0.rlib --extern sha2=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libsha2-967f6edd08387d23.rlib --extern sqlx=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libsqlx-1085808b54820e6a.rlib --extern thiserror=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libthiserror-ec629bfbd0de7d05.rlib --extern time=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libtime-3f6ba577f6888f9a.rlib --extern tokio=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libtokio-e18de5b10206fc1b.rlib --extern toml=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libtoml-c99676030d9b75e0.rlib --extern tower=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libtower-b42b3c934cc5476c.rlib --extern tower_http=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libtower_http-b218f5c061b2ddc9.rlib --extern tracing=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libtracing-9c815223b15c865a.rlib --extern tracing_subscriber=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libtracing_subscriber-fc97fe18f1d2e38e.rlib --extern uuid=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libuuid-5eb531a2a24d375e.rlib -L native=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/build/ring-368e104ed86e2a4b/out`
+     Running `/Users/kentarohawata/.rustup/toolchains/stable-aarch64-apple-darwin/bin/rustc --crate-name webhook_signature --edition=2021 tests/webhook_signature.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C embed-bitcode=no -C debuginfo=2 -C split-debuginfo=unpacked --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=ab2e20c37c1a8b0c -C extra-filename=-5256de2b63b6c128 --out-dir /private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps -C incremental=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/incremental -L dependency=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps --extern anyhow=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libanyhow-d967057818ef337f.rlib --extern argon2=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libargon2-f7d385111c087aef.rlib --extern askama=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libaskama-4f4a6d29a52f7815.rlib --extern askama_axum=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libaskama_axum-72fcc83d76a97323.rlib --extern async_trait=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libasync_trait-9826def43ed3fafb.dylib --extern atsm_help=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libatsm_help-8331c5fc7984afed.rlib --extern axum=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libaxum-c01403e54ed11f95.rlib --extern axum_extra=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libaxum_extra-6cc65c19d6850133.rlib --extern hex=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libhex-a36e081a1c27dff6.rlib --extern hmac=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libhmac-5ff10884cccfe5a1.rlib --extern http_body_util=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libhttp_body_util-a63d1496b13958e9.rlib --extern rand=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/librand-a96300df67103996.rlib --extern serde=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libserde-0d3776f45db92b62.rlib --extern serde_json=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libserde_json-952c1194c65db4c0.rlib --extern sha2=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libsha2-967f6edd08387d23.rlib --extern sqlx=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libsqlx-1085808b54820e6a.rlib --extern thiserror=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libthiserror-ec629bfbd0de7d05.rlib --extern time=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libtime-3f6ba577f6888f9a.rlib --extern tokio=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libtokio-e18de5b10206fc1b.rlib --extern toml=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libtoml-c99676030d9b75e0.rlib --extern tower=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libtower-b42b3c934cc5476c.rlib --extern tower_http=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libtower_http-b218f5c061b2ddc9.rlib --extern tracing=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libtracing-9c815223b15c865a.rlib --extern tracing_subscriber=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libtracing_subscriber-fc97fe18f1d2e38e.rlib --extern uuid=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libuuid-5eb531a2a24d375e.rlib -L native=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/build/ring-368e104ed86e2a4b/out`
+     Running `/Users/kentarohawata/.rustup/toolchains/stable-aarch64-apple-darwin/bin/rustc --crate-name phase0_view --edition=2021 tests/phase0_view.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C embed-bitcode=no -C debuginfo=2 -C split-debuginfo=unpacked --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=9ff1405deff0254e -C extra-filename=-d40683f6adf2f144 --out-dir /private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps -C incremental=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/incremental -L dependency=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps --extern anyhow=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libanyhow-d967057818ef337f.rlib --extern argon2=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libargon2-f7d385111c087aef.rlib --extern askama=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libaskama-4f4a6d29a52f7815.rlib --extern askama_axum=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libaskama_axum-72fcc83d76a97323.rlib --extern async_trait=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libasync_trait-9826def43ed3fafb.dylib --extern atsm_help=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libatsm_help-8331c5fc7984afed.rlib --extern axum=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libaxum-c01403e54ed11f95.rlib --extern axum_extra=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libaxum_extra-6cc65c19d6850133.rlib --extern hex=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libhex-a36e081a1c27dff6.rlib --extern hmac=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libhmac-5ff10884cccfe5a1.rlib --extern http_body_util=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libhttp_body_util-a63d1496b13958e9.rlib --extern rand=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/librand-a96300df67103996.rlib --extern serde=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libserde-0d3776f45db92b62.rlib --extern serde_json=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libserde_json-952c1194c65db4c0.rlib --extern sha2=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libsha2-967f6edd08387d23.rlib --extern sqlx=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libsqlx-1085808b54820e6a.rlib --extern thiserror=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libthiserror-ec629bfbd0de7d05.rlib --extern time=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libtime-3f6ba577f6888f9a.rlib --extern tokio=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libtokio-e18de5b10206fc1b.rlib --extern toml=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libtoml-c99676030d9b75e0.rlib --extern tower=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libtower-b42b3c934cc5476c.rlib --extern tower_http=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libtower_http-b218f5c061b2ddc9.rlib --extern tracing=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libtracing-9c815223b15c865a.rlib --extern tracing_subscriber=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libtracing_subscriber-fc97fe18f1d2e38e.rlib --extern uuid=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libuuid-5eb531a2a24d375e.rlib -L native=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/build/ring-368e104ed86e2a4b/out`
+     Running `/Users/kentarohawata/.rustup/toolchains/stable-aarch64-apple-darwin/bin/rustc --crate-name atsm_help --edition=2021 src/main.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type bin --emit=dep-info,link -C embed-bitcode=no -C debuginfo=2 -C split-debuginfo=unpacked --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=00c07e1bdd935e3d -C extra-filename=-d426b1f9925e40c9 --out-dir /private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps -C incremental=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/incremental -L dependency=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps --extern anyhow=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libanyhow-d967057818ef337f.rlib --extern argon2=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libargon2-f7d385111c087aef.rlib --extern askama=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libaskama-4f4a6d29a52f7815.rlib --extern askama_axum=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libaskama_axum-72fcc83d76a97323.rlib --extern async_trait=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libasync_trait-9826def43ed3fafb.dylib --extern atsm_help=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libatsm_help-8331c5fc7984afed.rlib --extern axum=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libaxum-c01403e54ed11f95.rlib --extern axum_extra=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libaxum_extra-6cc65c19d6850133.rlib --extern hex=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libhex-a36e081a1c27dff6.rlib --extern hmac=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libhmac-5ff10884cccfe5a1.rlib --extern rand=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/librand-a96300df67103996.rlib --extern serde=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libserde-0d3776f45db92b62.rlib --extern serde_json=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libserde_json-952c1194c65db4c0.rlib --extern sha2=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libsha2-967f6edd08387d23.rlib --extern sqlx=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libsqlx-1085808b54820e6a.rlib --extern thiserror=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libthiserror-ec629bfbd0de7d05.rlib --extern time=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libtime-3f6ba577f6888f9a.rlib --extern tokio=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libtokio-e18de5b10206fc1b.rlib --extern toml=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libtoml-c99676030d9b75e0.rlib --extern tower=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libtower-b42b3c934cc5476c.rlib --extern tower_http=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libtower_http-b218f5c061b2ddc9.rlib --extern tracing=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libtracing-9c815223b15c865a.rlib --extern tracing_subscriber=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libtracing_subscriber-fc97fe18f1d2e38e.rlib --extern uuid=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/libuuid-5eb531a2a24d375e.rlib -L native=/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/build/ring-368e104ed86e2a4b/out`
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.03s
+  Executable `/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/atsm_help-bc2428adaafed450`
+  Executable `/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/atsm_help-f25d884c304bf254`
+  Executable `/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/phase0_view-d40683f6adf2f144`
+  Executable `/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/poka_yoke_integration-738bdde625f3cc54`
+  Executable `/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/webhook_signature-5256de2b63b6c128`
+
+*** result: Success
+
+*** /Users/kentarohawata/.rustup/toolchains/stable-aarch64-apple-darwin/bin/cargo test --verbose --package=atsm-help@0.1.0
+       Fresh unicode-ident v1.0.24
+       Fresh cfg-if v1.0.4
+       Fresh version_check v0.9.5
+       Fresh typenum v1.20.0
+       Fresh pin-project-lite v0.2.17
+       Fresh itoa v1.0.18
+       Fresh futures-core v0.3.32
+       Fresh bytes v1.11.1
+       Fresh proc-macro2 v1.0.106
+       Fresh subtle v2.6.1
+       Fresh stable_deref_trait v1.2.1
+       Fresh futures-sink v0.3.32
+       Fresh once_cell v1.21.4
+       Fresh log v0.4.29
+       Fresh percent-encoding v2.3.2
+       Fresh quote v1.0.45
+       Fresh libc v0.2.186
+       Fresh tracing-core v0.1.36
+       Fresh futures-io v0.3.32
+       Fresh slab v0.4.12
+       Fresh futures-task v0.3.32
+       Fresh http v1.4.0
+       Fresh find-msvc-tools v0.1.9
+       Fresh unicase v2.9.0
+       Fresh writeable v0.6.3
+       Fresh litemap v0.8.2
+       Fresh syn v2.0.117
+       Fresh getrandom v0.2.17
+       Fresh generic-array v0.14.7
+       Fresh errno v0.3.14
+       Fresh mio v1.2.0
+       Fresh socket2 v0.6.3
+       Fresh futures-util v0.3.32
+       Fresh cpufeatures v0.2.17
+       Fresh shlex v1.3.0
+       Fresh mime v0.3.17
+       Fresh serde_derive v1.0.228
+       Fresh rand_core v0.6.4
+       Fresh synstructure v0.13.2
+       Fresh zerovec-derive v0.11.3
+       Fresh displaydoc v0.2.5
+       Fresh tracing-attributes v0.1.31
+       Fresh tokio-macros v2.7.0
+       Fresh signal-hook-registry v1.4.8
+       Fresh block-buffer v0.10.4
+       Fresh cc v1.2.62
+       Fresh utf8_iter v1.0.4
+       Fresh crypto-common v0.1.7
+       Fresh zerofrom-derive v0.1.7
+       Fresh yoke-derive v0.8.2
+       Fresh tokio v1.52.3
+       Fresh tracing v0.1.44
+       Fresh http-body v1.0.1
+       Fresh autocfg v1.5.0
+       Fresh zerofrom v0.1.8
+       Fresh smallvec v1.15.1
+       Fresh digest v0.10.7
+       Fresh zeroize v1.8.2
+       Fresh tower-service v0.3.3
+       Fresh equivalent v1.0.2
+       Fresh zerocopy v0.8.48
+       Fresh icu_normalizer_data v2.2.0
+       Fresh zmij v1.0.21
+       Fresh yoke v0.8.2
+       Fresh rustls-pki-types v1.14.1
+       Fresh icu_properties_data v2.2.0
+       Fresh form_urlencoded v1.2.2
+       Fresh powerfmt v0.2.0
+       Fresh tower-layer v0.3.3
+       Fresh time-core v0.1.8
+       Fresh num-conv v0.2.1
+       Fresh ppv-lite86 v0.2.21
+       Fresh zerovec v0.11.6
+       Fresh zerotrie v0.2.4
+       Fresh serde_json v1.0.149
+       Fresh time-macros v0.2.27
+       Fresh deranged v0.5.8
+       Fresh crossbeam-utils v0.8.21
+       Fresh inout v0.1.4
+       Fresh futures-channel v0.3.32
+       Fresh tinystr v0.8.3
+       Fresh potential_utf v0.1.5
+       Fresh hashbrown v0.17.1
+       Fresh scopeguard v1.2.0
+       Fresh untrusted v0.9.0
+       Fresh time v0.3.47
+       Fresh parking_lot_core v0.9.12
+       Fresh httparse v1.10.1
+       Fresh serde_core v1.0.228
+       Fresh cipher v0.4.4
+       Fresh icu_locale_core v2.2.0
+       Fresh icu_collections v2.2.0
+       Fresh lock_api v0.4.14
+       Fresh indexmap v2.14.0
+       Fresh ring v0.17.14
+       Fresh num-traits v0.2.19
+       Fresh rand_chacha v0.3.1
+       Fresh universal-hash v0.5.1
+       Fresh http-body-util v0.1.3
+       Fresh icu_provider v2.2.0
+       Fresh tinyvec_macros v0.1.1
+       Fresh allocator-api2 v0.2.21
+       Fresh base64 v0.22.1
+       Fresh opaque-debug v0.3.1
+       Fresh minimal-lexical v0.2.1
+       Fresh httpdate v1.0.3
+       Fresh memchr v2.8.0
+       Fresh sync_wrapper v1.0.2
+       Fresh foldhash v0.1.5
+       Fresh serde v1.0.228
+       Fresh icu_properties v2.2.0
+       Fresh icu_normalizer v2.2.0
+       Fresh polyval v0.6.2
+       Fresh nom v7.1.3
+       Fresh tinyvec v1.11.0
+       Fresh hashbrown v0.15.5
+       Fresh rustls-webpki v0.103.13
+       Fresh getrandom v0.4.2
+       Fresh rand v0.8.6
+       Fresh parking_lot v0.12.5
+       Fresh idna_adapter v1.2.2
+       Fresh rustversion v1.0.22
+       Fresh concurrent-queue v2.5.0
+       Fresh webpki-roots v1.0.7
+       Fresh async-trait v0.1.89
+       Fresh thiserror-impl v2.0.18
+       Fresh atomic-waker v1.1.2
+       Fresh crc-catalog v2.5.0
+       Fresh parking v2.2.1
+       Fresh uuid v1.23.1
+       Fresh unicode-normalization v0.1.25
+       Fresh libm v0.2.16
+       Fresh idna v1.1.0
+       Fresh thiserror v2.0.18
+       Fresh event-listener v5.4.1
+       Fresh hyper v1.9.0
+       Fresh axum-core v0.4.5
+       Fresh webpki-roots v0.26.11
+       Fresh crc v3.4.0
+       Fresh rustls v0.23.40
+       Fresh ghash v0.5.1
+       Fresh askama_parser v0.2.1
+       Fresh hashlink v0.10.0
+       Fresh futures-intrusive v0.5.0
+       Fresh url v2.5.8
+       Fresh basic-toml v0.1.10
+       Fresh aes v0.8.4
+       Fresh ctr v0.9.2
+       Fresh crossbeam-queue v0.3.12
+       Fresh sha2 v0.10.9
+       Fresh hmac v0.12.1
+       Fresh aead v0.5.2
+       Fresh either v1.15.0
+       Fresh tokio-stream v0.1.18
+       Fresh bitflags v2.11.1
+       Fresh regex-syntax v0.8.10
+       Fresh ryu v1.0.23
+       Fresh unicode-properties v0.1.4
+       Fresh unicode-bidi v0.3.18
+       Fresh askama_derive v0.12.5
+       Fresh hkdf v0.12.4
+       Fresh sqlx-core v0.8.6
+       Fresh aes-gcm v0.10.3
+       Fresh hyper-util v0.1.20
+       Fresh serde_urlencoded v0.7.1
+       Fresh stringprep v0.1.5
+       Fresh regex-automata v0.4.14
+       Fresh humansize v2.1.3
+       Fresh tower v0.5.3
+       Fresh atoi v2.0.0
+       Fresh md-5 v0.10.6
+       Fresh toml_datetime v0.6.11
+       Fresh serde_spanned v0.6.9
+       Fresh axum-macros v0.4.2
+       Fresh pin-project-internal v1.1.13
+       Fresh serde_path_to_error v0.1.20
+       Fresh encoding_rs v0.8.35
+       Fresh toml_write v0.1.2
+       Fresh hex v0.4.3
+       Fresh matchit v0.7.3
+       Fresh base64ct v1.8.3
+       Fresh lazy_static v1.5.0
+       Fresh dotenvy v0.15.7
+       Fresh home v0.5.12
+       Fresh askama_escape v0.10.3
+       Fresh whoami v1.6.1
+       Fresh winnow v0.7.15
+       Fresh byteorder v1.5.0
+       Fresh spin v0.9.8
+       Fresh sqlx-postgres v0.8.6
+       Fresh sharded-slab v0.1.7
+       Fresh askama v0.12.1
+       Fresh axum v0.7.9
+       Fresh toml_edit v0.22.27
+       Fresh password-hash v0.5.0
+       Fresh matchers v0.2.0
+       Fresh pin-project v1.1.13
+       Fresh cookie v0.18.1
+       Fresh mime_guess v2.0.5
+       Fresh multer v3.1.0
+       Fresh blake2 v0.10.6
+       Fresh tokio-util v0.7.18
+       Fresh tracing-serde v0.2.0
+       Fresh thiserror-impl v1.0.69
+       Fresh tracing-log v0.2.0
+       Fresh thread_local v1.1.9
+       Fresh fastrand v2.4.1
+       Fresh nu-ansi-term v0.50.3
+       Fresh http-range-header v0.4.2
+       Fresh sqlx v0.8.6
+       Fresh tower v0.4.13
+       Fresh anyhow v1.0.102
+       Fresh thiserror v1.0.69
+       Fresh axum-extra v0.9.6
+       Fresh argon2 v0.5.3
+       Fresh tower-http v0.5.2
+       Fresh tracing-subscriber v0.3.23
+       Fresh toml v0.8.23
+       Fresh askama_axum v0.4.0
+       Fresh atsm-help v0.1.0 (/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s
+     Running `/private/var/folders/hs/wfn4tkp57257gcfwjgw9xr840000gn/T/cargo-mutants-kitting-system-Oj0373.tmp/target/debug/deps/atsm_help-bc2428adaafed450`
+
+running 56 tests
+test domain::ids::tests::step_no_rejects_zero ... ok
+test domain::clock::tests::fixed_clock_does_not_move ... ok
+test domain::ids::tests::rejects_empty_serial ... ok
+test domain::ids::tests::rejects_overlong_kit_id ... ok
+test application::list_floor::tests::phase1_skeleton_reports_not_implemented ... ok
+test application::record_check::tests::phase1_skeleton_reports_not_implemented ... ok
+test application::view_manual::tests::lists_kits ... ok
+test application::view_manual::tests::resolves_specific_ref ... ok
+test application::view_manual::tests::resolves_published_when_ref_omitted ... ok
+test application::complete_unit::tests::phase1_skeleton_reports_not_implemented ... ok
+test application::start_unit::tests::phase1_skeleton_reports_not_implemented ... ok
+test application::view_manual::tests::missing_manual_maps_to_not_found ... ok
+test domain::ids::tests::tenant_id_round_trips ... ok
+test domain::ids::tests::trims_and_accepts_serial ... ok
+test domain::poka_yoke::tests::empty_manual_is_never_ready ... ok
+test domain::poka_yoke::tests::non_evidence_step_passes_without_evidence ... FAILED
+test domain::poka_yoke::tests::ship_ready_blocked_when_27_of_28 ... FAILED
+test domain::poka_yoke::tests::evidence_with_invalid_digest_is_rejected ... FAILED
+test domain::poka_yoke::tests::ship_ready_rejects_check_before_unit_started ... ok
+test domain::poka_yoke::tests::already_shipped_unit_still_evaluates ... FAILED
+test domain::poka_yoke::tests::is_ship_ready_convenience_matches_evaluate ... FAILED
+test domain::poka_yoke::tests::ship_ready_records_evidence_sha256 ... FAILED
+test domain::poka_yoke::tests::ship_ready_rejects_check_for_wrong_sn ... FAILED
+test domain::poka_yoke::tests::missing_steps_are_reported_in_order ... FAILED
+test domain::poka_yoke::tests::ship_ready_rejects_duplicate_check ... FAILED
+test domain::poka_yoke::tests::ship_ready_rejects_unknown_step ... FAILED
+test domain::poka_yoke::tests::ship_ready_true_when_all_28 ... FAILED
+test domain::poka_yoke::tests::step_requiring_evidence_without_evidence_is_error ... FAILED
+test domain::poka_yoke::tests::zero_checks_is_not_ready ... ok
+test domain::unit::tests::only_registered_counts_as_not_started ... ok
+test domain::unit::tests::registered_unit_is_not_started ... ok
+test domain::worker::tests::new_worker_is_active ... ok
+test infrastructure::auth::qr_token::tests::expired_token_rejected ... ok
+test infrastructure::auth::qr_token::tests::issued_token_verifies ... ok
+test infrastructure::auth::qr_token::tests::tampered_token_rejected ... ok
+test infrastructure::auth::qr_token::tests::wrong_secret_rejected ... ok
+test infrastructure::auth::session::tests::expiry_is_enforced ... ok
+test infrastructure::auth::session::tests::session_round_trips_through_cookie_value ... ok
+test infrastructure::auth::throttle::tests::allows_until_five_failures ... ok
+test infrastructure::auth::throttle::tests::lock_expires_after_fifteen_minutes ... ok
+test infrastructure::auth::throttle::tests::success_clears_failures ... ok
+test infrastructure::content::git_loader::tests::local_source_sync_is_a_noop ... ok
+test infrastructure::content::webhook_verify::tests::accepts_a_valid_signature ... ok
+test infrastructure::content::webhook_verify::tests::rejects_when_no_secret_configured ... ok
+test infrastructure::content::webhook_verify::tests::rejects_a_tampered_payload ... ok
+test infrastructure::content::webhook_verify::tests::rejects_missing_prefix ... ok
+test infrastructure::content::manifest::tests::rejects_non_contiguous_step_numbers ... ok
+test infrastructure::content::manifest::tests::rejects_unknown_phase_slug ... ok
+test infrastructure::content::manifest::tests::rejects_photo_without_alt ... ok
+test infrastructure::photo_store::tests::sha256_matches_known_vector ... ok
+test infrastructure::content::manifest::tests::parses_a_well_formed_manifest ... ok
+test infrastructure::content::webhook_verify::tests::rejects_wrong_secret ... ok
+test infrastructure::repository::manual_repo::tests::serves_kit_a1_from_the_manuals_repo ... ok
+test infrastructure::auth::pin::tests::hash_is_argon2id_and_salted ... ok
+test infrastructure::auth::pin::tests::hash_then_verify_round_trips ... ok
+test infrastructure::auth::pin::tests::pepper_changes_the_outcome ... ok
+
+failures:
+
+---- domain::poka_yoke::tests::non_evidence_step_passes_without_evidence stdout ----
+
+thread 'domain::poka_yoke::tests::non_evidence_step_passes_without_evidence' (1663897) panicked at src/domain/poka_yoke.rs:358:10:
+called `Result::unwrap()` on an `Err` value: WrongSerial { expected: "SN-001", found: "SN-001" }
+
+---- domain::poka_yoke::tests::ship_ready_blocked_when_27_of_28 stdout ----
+
+thread 'domain::poka_yoke::tests::ship_ready_blocked_when_27_of_28' (1663898) panicked at src/domain/poka_yoke.rs:224:10:
+called `Result::unwrap()` on an `Err` value: WrongSerial { expected: "SN-001", found: "SN-001" }
+
+---- domain::poka_yoke::tests::evidence_with_invalid_digest_is_rejected stdout ----
+
+thread 'domain::poka_yoke::tests::evidence_with_invalid_digest_is_rejected' (1663894) panicked at src/domain/poka_yoke.rs:346:9:
+assertion `left == right` failed
+  left: WrongSerial { expected: "SN-001", found: "SN-001" }
+ right: MissingEvidence(StepNo(16))
+
+---- domain::poka_yoke::tests::already_shipped_unit_still_evaluates stdout ----
+
+thread 'domain::poka_yoke::tests::already_shipped_unit_still_evaluates' (1663892) panicked at src/domain/poka_yoke.rs:390:88:
+called `Result::unwrap()` on an `Err` value: WrongSerial { expected: "SN-001", found: "SN-001" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- domain::poka_yoke::tests::is_ship_ready_convenience_matches_evaluate stdout ----
+
+thread 'domain::poka_yoke::tests::is_ship_ready_convenience_matches_evaluate' (1663895) panicked at src/domain/poka_yoke.rs:249:9:
+assertion `left == right` failed
+  left: Err(WrongSerial { expected: "SN-001", found: "SN-001" })
+ right: Ok(true)
+
+---- domain::poka_yoke::tests::ship_ready_records_evidence_sha256 stdout ----
+
+thread 'domain::poka_yoke::tests::ship_ready_records_evidence_sha256' (1663899) panicked at src/domain/poka_yoke.rs:326:9:
+assertion `left == right` failed
+  left: Err(WrongSerial { expected: "SN-001", found: "SN-001" })
+ right: Ok(true)
+
+---- domain::poka_yoke::tests::ship_ready_rejects_check_for_wrong_sn stdout ----
+
+thread 'domain::poka_yoke::tests::ship_ready_rejects_check_for_wrong_sn' (1663901) panicked at src/domain/poka_yoke.rs:282:9:
+assertion `left == right` failed
+  left: WrongSerial { expected: "SN-001", found: "SN-001" }
+ right: WrongSerial { expected: "SN-001", found: "SN-999" }
+
+---- domain::poka_yoke::tests::missing_steps_are_reported_in_order stdout ----
+
+thread 'domain::poka_yoke::tests::missing_steps_are_reported_in_order' (1663896) panicked at src/domain/poka_yoke.rs:373:10:
+called `Result::unwrap()` on an `Err` value: WrongSerial { expected: "SN-001", found: "SN-001" }
+
+---- domain::poka_yoke::tests::ship_ready_rejects_duplicate_check stdout ----
+
+thread 'domain::poka_yoke::tests::ship_ready_rejects_duplicate_check' (1663902) panicked at src/domain/poka_yoke.rs:269:9:
+assertion `left == right` failed
+  left: WrongSerial { expected: "SN-001", found: "SN-001" }
+ right: DuplicateCheck(StepNo(14))
+
+---- domain::poka_yoke::tests::ship_ready_rejects_unknown_step stdout ----
+
+thread 'domain::poka_yoke::tests::ship_ready_rejects_unknown_step' (1663903) panicked at src/domain/poka_yoke.rs:301:9:
+assertion `left == right` failed
+  left: WrongSerial { expected: "SN-001", found: "SN-001" }
+ right: UnknownStep(StepNo(99))
+
+---- domain::poka_yoke::tests::ship_ready_true_when_all_28 stdout ----
+
+thread 'domain::poka_yoke::tests::ship_ready_true_when_all_28' (1663904) panicked at src/domain/poka_yoke.rs:239:10:
+called `Result::unwrap()` on an `Err` value: WrongSerial { expected: "SN-001", found: "SN-001" }
+
+---- domain::poka_yoke::tests::step_requiring_evidence_without_evidence_is_error stdout ----
+
+thread 'domain::poka_yoke::tests::step_requiring_evidence_without_evidence_is_error' (1663905) panicked at src/domain/poka_yoke.rs:315:9:
+assertion `left == right` failed
+  left: WrongSerial { expected: "SN-001", found: "SN-001" }
+ right: MissingEvidence(StepNo(16))
+
+
+failures:
+    domain::poka_yoke::tests::already_shipped_unit_still_evaluates
+    domain::poka_yoke::tests::evidence_with_invalid_digest_is_rejected
+    domain::poka_yoke::tests::is_ship_ready_convenience_matches_evaluate
+    domain::poka_yoke::tests::missing_steps_are_reported_in_order
+    domain::poka_yoke::tests::non_evidence_step_passes_without_evidence
+    domain::poka_yoke::tests::ship_ready_blocked_when_27_of_28
+    domain::poka_yoke::tests::ship_ready_records_evidence_sha256
+    domain::poka_yoke::tests::ship_ready_rejects_check_for_wrong_sn
+    domain::poka_yoke::tests::ship_ready_rejects_duplicate_check
+    domain::poka_yoke::tests::ship_ready_rejects_unknown_step
+    domain::poka_yoke::tests::ship_ready_true_when_all_28
+    domain::poka_yoke::tests::step_requiring_evidence_without_evidence_is_error
+
+test result: FAILED. 44 passed; 12 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.95s
+
+error: test failed, to rerun pass `-p atsm-help --lib`
+
+*** result: Failure(101)

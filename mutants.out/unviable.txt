@@ -1,0 +1,1 @@
+src/domain/poka_yoke.rs:59:5: replace evaluate -> Result<ShipReadiness, PokaYokeError> with Ok(Default::default())

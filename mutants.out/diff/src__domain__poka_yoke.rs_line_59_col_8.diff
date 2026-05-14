@@ -1,0 +1,21 @@
+--- src/domain/poka_yoke.rs
++++ delete ! in evaluate
+@@ -51,17 +51,17 @@
+ /// 4. a step may be checked at most once;
+ /// 5. a step flagged `requires_evidence` must carry at least one valid digest;
+ /// 6. `ready` is true iff all manual steps (and at least one) are checked.
+ pub fn evaluate(
+     unit: &Unit,
+     manual: &ManualVersion,
+     checks: &[StepCheck],
+ ) -> Result<ShipReadiness, PokaYokeError> {
+-    if !unit.status.is_started() {
++    if  /* ~ changed by cargo-mutants ~ */unit.status.is_started() {
+         return Err(PokaYokeError::UnitNotStarted);
+     }
+ 
+     let mut checked: BTreeSet<StepNo> = BTreeSet::new();
+ 
+     for check in checks {
+         if check.sn != unit.sn {
+             return Err(PokaYokeError::WrongSerial {

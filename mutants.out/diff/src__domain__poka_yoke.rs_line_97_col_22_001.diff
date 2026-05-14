@@ -1,0 +1,21 @@
+--- src/domain/poka_yoke.rs
++++ replace > with < in evaluate
+@@ -89,17 +89,17 @@
+         .map(|s| s.no)
+         .filter(|no| !checked.contains(no))
+         .collect();
+ 
+     let total = manual.step_count();
+     let completed = total - missing_steps.len();
+ 
+     Ok(ShipReadiness {
+-        ready: total > 0 && missing_steps.is_empty(),
++        ready: total < /* ~ changed by cargo-mutants ~ */ 0 && missing_steps.is_empty(),
+         completed,
+         total,
+         missing_steps,
+     })
+ }
+ 
+ /// Convenience wrapper that discards the detail and answers the yes/no question.
+ pub fn is_ship_ready(

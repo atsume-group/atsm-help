@@ -1,0 +1,1008 @@
+{
+  "outcomes": [
+    {
+      "scenario": "Baseline",
+      "summary": "Success",
+      "log_path": "log/baseline.log",
+      "diff_path": null,
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 16.955841375,
+          "process_status": "Success",
+          "argv": [
+            "/Users/kentarohawata/.rustup/toolchains/stable-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=atsm-help@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 3.077838041,
+          "process_status": "Success",
+          "argv": [
+            "/Users/kentarohawata/.rustup/toolchains/stable-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=atsm-help@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "src/domain/poka_yoke.rs:59:5: replace evaluate -> Result<ShipReadiness, PokaYokeError> with Ok(Default::default())",
+          "package": "atsm-help",
+          "file": "src/domain/poka_yoke.rs",
+          "function": {
+            "function_name": "evaluate",
+            "return_type": "-> Result<ShipReadiness, PokaYokeError>",
+            "span": {
+              "start": {
+                "line": 44,
+                "column": 1
+              },
+              "end": {
+                "line": 102,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 59,
+              "column": 5
+            },
+            "end": {
+              "line": 101,
+              "column": 7
+            }
+          },
+          "replacement": "Ok(Default::default())",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "Unviable",
+      "log_path": "log/src__domain__poka_yoke.rs_line_59_col_5.log",
+      "diff_path": "diff/src__domain__poka_yoke.rs_line_59_col_5.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.412504292,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/Users/kentarohawata/.rustup/toolchains/stable-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=atsm-help@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "src/domain/poka_yoke.rs:59:8: delete ! in evaluate",
+          "package": "atsm-help",
+          "file": "src/domain/poka_yoke.rs",
+          "function": {
+            "function_name": "evaluate",
+            "return_type": "-> Result<ShipReadiness, PokaYokeError>",
+            "span": {
+              "start": {
+                "line": 44,
+                "column": 1
+              },
+              "end": {
+                "line": 102,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 59,
+              "column": 8
+            },
+            "end": {
+              "line": 59,
+              "column": 9
+            }
+          },
+          "replacement": "",
+          "genre": "UnaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/src__domain__poka_yoke.rs_line_59_col_8.log",
+      "diff_path": "diff/src__domain__poka_yoke.rs_line_59_col_8.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.057702417,
+          "process_status": "Success",
+          "argv": [
+            "/Users/kentarohawata/.rustup/toolchains/stable-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=atsm-help@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.445725125,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/Users/kentarohawata/.rustup/toolchains/stable-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=atsm-help@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "src/domain/poka_yoke.rs:66:21: replace != with == in evaluate",
+          "package": "atsm-help",
+          "file": "src/domain/poka_yoke.rs",
+          "function": {
+            "function_name": "evaluate",
+            "return_type": "-> Result<ShipReadiness, PokaYokeError>",
+            "span": {
+              "start": {
+                "line": 44,
+                "column": 1
+              },
+              "end": {
+                "line": 102,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 66,
+              "column": 21
+            },
+            "end": {
+              "line": 66,
+              "column": 23
+            }
+          },
+          "replacement": "==",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/src__domain__poka_yoke.rs_line_66_col_21.log",
+      "diff_path": "diff/src__domain__poka_yoke.rs_line_66_col_21.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.077375542,
+          "process_status": "Success",
+          "argv": [
+            "/Users/kentarohawata/.rustup/toolchains/stable-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=atsm-help@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.496039292,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/Users/kentarohawata/.rustup/toolchains/stable-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=atsm-help@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "src/domain/poka_yoke.rs:77:12: delete ! in evaluate",
+          "package": "atsm-help",
+          "file": "src/domain/poka_yoke.rs",
+          "function": {
+            "function_name": "evaluate",
+            "return_type": "-> Result<ShipReadiness, PokaYokeError>",
+            "span": {
+              "start": {
+                "line": 44,
+                "column": 1
+              },
+              "end": {
+                "line": 102,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 77,
+              "column": 12
+            },
+            "end": {
+              "line": 77,
+              "column": 13
+            }
+          },
+          "replacement": "",
+          "genre": "UnaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/src__domain__poka_yoke.rs_line_77_col_12.log",
+      "diff_path": "diff/src__domain__poka_yoke.rs_line_77_col_12.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.048766125,
+          "process_status": "Success",
+          "argv": [
+            "/Users/kentarohawata/.rustup/toolchains/stable-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=atsm-help@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.387808958,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/Users/kentarohawata/.rustup/toolchains/stable-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=atsm-help@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "src/domain/poka_yoke.rs:81:35: replace && with || in evaluate",
+          "package": "atsm-help",
+          "file": "src/domain/poka_yoke.rs",
+          "function": {
+            "function_name": "evaluate",
+            "return_type": "-> Result<ShipReadiness, PokaYokeError>",
+            "span": {
+              "start": {
+                "line": 44,
+                "column": 1
+              },
+              "end": {
+                "line": 102,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 81,
+              "column": 35
+            },
+            "end": {
+              "line": 81,
+              "column": 37
+            }
+          },
+          "replacement": "||",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/src__domain__poka_yoke.rs_line_81_col_35.log",
+      "diff_path": "diff/src__domain__poka_yoke.rs_line_81_col_35.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.067665542,
+          "process_status": "Success",
+          "argv": [
+            "/Users/kentarohawata/.rustup/toolchains/stable-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=atsm-help@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.467683875,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/Users/kentarohawata/.rustup/toolchains/stable-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=atsm-help@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "src/domain/poka_yoke.rs:81:38: delete ! in evaluate",
+          "package": "atsm-help",
+          "file": "src/domain/poka_yoke.rs",
+          "function": {
+            "function_name": "evaluate",
+            "return_type": "-> Result<ShipReadiness, PokaYokeError>",
+            "span": {
+              "start": {
+                "line": 44,
+                "column": 1
+              },
+              "end": {
+                "line": 102,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 81,
+              "column": 38
+            },
+            "end": {
+              "line": 81,
+              "column": 39
+            }
+          },
+          "replacement": "",
+          "genre": "UnaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/src__domain__poka_yoke.rs_line_81_col_38.log",
+      "diff_path": "diff/src__domain__poka_yoke.rs_line_81_col_38.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.075506417,
+          "process_status": "Success",
+          "argv": [
+            "/Users/kentarohawata/.rustup/toolchains/stable-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=atsm-help@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.4883054580000001,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/Users/kentarohawata/.rustup/toolchains/stable-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=atsm-help@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "src/domain/poka_yoke.rs:90:22: delete ! in evaluate",
+          "package": "atsm-help",
+          "file": "src/domain/poka_yoke.rs",
+          "function": {
+            "function_name": "evaluate",
+            "return_type": "-> Result<ShipReadiness, PokaYokeError>",
+            "span": {
+              "start": {
+                "line": 44,
+                "column": 1
+              },
+              "end": {
+                "line": 102,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 90,
+              "column": 22
+            },
+            "end": {
+              "line": 90,
+              "column": 23
+            }
+          },
+          "replacement": "",
+          "genre": "UnaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/src__domain__poka_yoke.rs_line_90_col_22.log",
+      "diff_path": "diff/src__domain__poka_yoke.rs_line_90_col_22.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.129632667,
+          "process_status": "Success",
+          "argv": [
+            "/Users/kentarohawata/.rustup/toolchains/stable-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=atsm-help@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.444657167,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/Users/kentarohawata/.rustup/toolchains/stable-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=atsm-help@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "src/domain/poka_yoke.rs:94:27: replace - with + in evaluate",
+          "package": "atsm-help",
+          "file": "src/domain/poka_yoke.rs",
+          "function": {
+            "function_name": "evaluate",
+            "return_type": "-> Result<ShipReadiness, PokaYokeError>",
+            "span": {
+              "start": {
+                "line": 44,
+                "column": 1
+              },
+              "end": {
+                "line": 102,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 94,
+              "column": 27
+            },
+            "end": {
+              "line": 94,
+              "column": 28
+            }
+          },
+          "replacement": "+",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/src__domain__poka_yoke.rs_line_94_col_27.log",
+      "diff_path": "diff/src__domain__poka_yoke.rs_line_94_col_27.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.097397666,
+          "process_status": "Success",
+          "argv": [
+            "/Users/kentarohawata/.rustup/toolchains/stable-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=atsm-help@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.493018625,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/Users/kentarohawata/.rustup/toolchains/stable-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=atsm-help@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "src/domain/poka_yoke.rs:94:27: replace - with / in evaluate",
+          "package": "atsm-help",
+          "file": "src/domain/poka_yoke.rs",
+          "function": {
+            "function_name": "evaluate",
+            "return_type": "-> Result<ShipReadiness, PokaYokeError>",
+            "span": {
+              "start": {
+                "line": 44,
+                "column": 1
+              },
+              "end": {
+                "line": 102,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 94,
+              "column": 27
+            },
+            "end": {
+              "line": 94,
+              "column": 28
+            }
+          },
+          "replacement": "/",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/src__domain__poka_yoke.rs_line_94_col_27_001.log",
+      "diff_path": "diff/src__domain__poka_yoke.rs_line_94_col_27_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.085657833,
+          "process_status": "Success",
+          "argv": [
+            "/Users/kentarohawata/.rustup/toolchains/stable-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=atsm-help@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.478585542,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/Users/kentarohawata/.rustup/toolchains/stable-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=atsm-help@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "src/domain/poka_yoke.rs:97:26: replace && with || in evaluate",
+          "package": "atsm-help",
+          "file": "src/domain/poka_yoke.rs",
+          "function": {
+            "function_name": "evaluate",
+            "return_type": "-> Result<ShipReadiness, PokaYokeError>",
+            "span": {
+              "start": {
+                "line": 44,
+                "column": 1
+              },
+              "end": {
+                "line": 102,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 97,
+              "column": 26
+            },
+            "end": {
+              "line": 97,
+              "column": 28
+            }
+          },
+          "replacement": "||",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/src__domain__poka_yoke.rs_line_97_col_26.log",
+      "diff_path": "diff/src__domain__poka_yoke.rs_line_97_col_26.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.09249725,
+          "process_status": "Success",
+          "argv": [
+            "/Users/kentarohawata/.rustup/toolchains/stable-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=atsm-help@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.500801083,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/Users/kentarohawata/.rustup/toolchains/stable-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=atsm-help@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "src/domain/poka_yoke.rs:97:22: replace > with == in evaluate",
+          "package": "atsm-help",
+          "file": "src/domain/poka_yoke.rs",
+          "function": {
+            "function_name": "evaluate",
+            "return_type": "-> Result<ShipReadiness, PokaYokeError>",
+            "span": {
+              "start": {
+                "line": 44,
+                "column": 1
+              },
+              "end": {
+                "line": 102,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 97,
+              "column": 22
+            },
+            "end": {
+              "line": 97,
+              "column": 23
+            }
+          },
+          "replacement": "==",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/src__domain__poka_yoke.rs_line_97_col_22.log",
+      "diff_path": "diff/src__domain__poka_yoke.rs_line_97_col_22.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.073706542,
+          "process_status": "Success",
+          "argv": [
+            "/Users/kentarohawata/.rustup/toolchains/stable-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=atsm-help@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.490034791,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/Users/kentarohawata/.rustup/toolchains/stable-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=atsm-help@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "src/domain/poka_yoke.rs:97:22: replace > with < in evaluate",
+          "package": "atsm-help",
+          "file": "src/domain/poka_yoke.rs",
+          "function": {
+            "function_name": "evaluate",
+            "return_type": "-> Result<ShipReadiness, PokaYokeError>",
+            "span": {
+              "start": {
+                "line": 44,
+                "column": 1
+              },
+              "end": {
+                "line": 102,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 97,
+              "column": 22
+            },
+            "end": {
+              "line": 97,
+              "column": 23
+            }
+          },
+          "replacement": "<",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/src__domain__poka_yoke.rs_line_97_col_22_001.log",
+      "diff_path": "diff/src__domain__poka_yoke.rs_line_97_col_22_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.087449041,
+          "process_status": "Success",
+          "argv": [
+            "/Users/kentarohawata/.rustup/toolchains/stable-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=atsm-help@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.484333167,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/Users/kentarohawata/.rustup/toolchains/stable-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=atsm-help@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "src/domain/poka_yoke.rs:97:22: replace > with >= in evaluate",
+          "package": "atsm-help",
+          "file": "src/domain/poka_yoke.rs",
+          "function": {
+            "function_name": "evaluate",
+            "return_type": "-> Result<ShipReadiness, PokaYokeError>",
+            "span": {
+              "start": {
+                "line": 44,
+                "column": 1
+              },
+              "end": {
+                "line": 102,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 97,
+              "column": 22
+            },
+            "end": {
+              "line": 97,
+              "column": 23
+            }
+          },
+          "replacement": ">=",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/src__domain__poka_yoke.rs_line_97_col_22_002.log",
+      "diff_path": "diff/src__domain__poka_yoke.rs_line_97_col_22_002.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.097781708,
+          "process_status": "Success",
+          "argv": [
+            "/Users/kentarohawata/.rustup/toolchains/stable-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=atsm-help@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.452040792,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/Users/kentarohawata/.rustup/toolchains/stable-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=atsm-help@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "src/domain/poka_yoke.rs:110:5: replace is_ship_ready -> Result<bool, PokaYokeError> with Ok(true)",
+          "package": "atsm-help",
+          "file": "src/domain/poka_yoke.rs",
+          "function": {
+            "function_name": "is_ship_ready",
+            "return_type": "-> Result<bool, PokaYokeError>",
+            "span": {
+              "start": {
+                "line": 104,
+                "column": 1
+              },
+              "end": {
+                "line": 111,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 110,
+              "column": 5
+            },
+            "end": {
+              "line": 110,
+              "column": 52
+            }
+          },
+          "replacement": "Ok(true)",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/src__domain__poka_yoke.rs_line_110_col_5.log",
+      "diff_path": "diff/src__domain__poka_yoke.rs_line_110_col_5.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.276032125,
+          "process_status": "Success",
+          "argv": [
+            "/Users/kentarohawata/.rustup/toolchains/stable-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=atsm-help@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 2.7092515,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/Users/kentarohawata/.rustup/toolchains/stable-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=atsm-help@0.1.0"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "src/domain/poka_yoke.rs:110:5: replace is_ship_ready -> Result<bool, PokaYokeError> with Ok(false)",
+          "package": "atsm-help",
+          "file": "src/domain/poka_yoke.rs",
+          "function": {
+            "function_name": "is_ship_ready",
+            "return_type": "-> Result<bool, PokaYokeError>",
+            "span": {
+              "start": {
+                "line": 104,
+                "column": 1
+              },
+              "end": {
+                "line": 111,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 110,
+              "column": 5
+            },
+            "end": {
+              "line": 110,
+              "column": 52
+            }
+          },
+          "replacement": "Ok(false)",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/src__domain__poka_yoke.rs_line_110_col_5_001.log",
+      "diff_path": "diff/src__domain__poka_yoke.rs_line_110_col_5_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.145790709,
+          "process_status": "Success",
+          "argv": [
+            "/Users/kentarohawata/.rustup/toolchains/stable-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=atsm-help@0.1.0"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 1.502484167,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "/Users/kentarohawata/.rustup/toolchains/stable-aarch64-apple-darwin/bin/cargo",
+            "test",
+            "--verbose",
+            "--package=atsm-help@0.1.0"
+          ]
+        }
+      ]
+    }
+  ],
+  "total_mutants": 15,
+  "missed": 0,
+  "caught": 14,
+  "timeout": 0,
+  "unviable": 1,
+  "success": 0,
+  "start_time": "2026-05-14T14:32:14.64811Z",
+  "end_time": "2026-05-14T14:33:13.123499Z",
+  "cargo_mutants_version": "27.0.0"
+}

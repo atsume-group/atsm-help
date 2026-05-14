@@ -1,0 +1,21 @@
+--- src/domain/poka_yoke.rs
++++ delete ! in evaluate
+@@ -73,17 +73,17 @@
+         let step = manual
+             .step(check.step_no)
+             .ok_or(PokaYokeError::UnknownStep(check.step_no))?;
+ 
+         if !checked.insert(check.step_no) {
+             return Err(PokaYokeError::DuplicateCheck(check.step_no));
+         }
+ 
+-        if step.requires_evidence && !check.has_valid_evidence() {
++        if step.requires_evidence &&  /* ~ changed by cargo-mutants ~ */check.has_valid_evidence() {
+             return Err(PokaYokeError::MissingEvidence(check.step_no));
+         }
+     }
+ 
+     let missing_steps: Vec<StepNo> = manual
+         .steps
+         .iter()
+         .map(|s| s.no)

@@ -1,0 +1,14 @@
+src/domain/poka_yoke.rs:59:8: delete ! in evaluate
+src/domain/poka_yoke.rs:66:21: replace != with == in evaluate
+src/domain/poka_yoke.rs:77:12: delete ! in evaluate
+src/domain/poka_yoke.rs:81:35: replace && with || in evaluate
+src/domain/poka_yoke.rs:81:38: delete ! in evaluate
+src/domain/poka_yoke.rs:90:22: delete ! in evaluate
+src/domain/poka_yoke.rs:94:27: replace - with + in evaluate
+src/domain/poka_yoke.rs:94:27: replace - with / in evaluate
+src/domain/poka_yoke.rs:97:26: replace && with || in evaluate
+src/domain/poka_yoke.rs:97:22: replace > with == in evaluate
+src/domain/poka_yoke.rs:97:22: replace > with < in evaluate
+src/domain/poka_yoke.rs:97:22: replace > with >= in evaluate
+src/domain/poka_yoke.rs:110:5: replace is_ship_ready -> Result<bool, PokaYokeError> with Ok(true)
+src/domain/poka_yoke.rs:110:5: replace is_ship_ready -> Result<bool, PokaYokeError> with Ok(false)

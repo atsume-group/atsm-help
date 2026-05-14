@@ -1,0 +1,21 @@
+--- src/domain/poka_yoke.rs
++++ delete ! in evaluate
+@@ -82,17 +82,17 @@
+             return Err(PokaYokeError::MissingEvidence(check.step_no));
+         }
+     }
+ 
+     let missing_steps: Vec<StepNo> = manual
+         .steps
+         .iter()
+         .map(|s| s.no)
+-        .filter(|no| !checked.contains(no))
++        .filter(|no|  /* ~ changed by cargo-mutants ~ */checked.contains(no))
+         .collect();
+ 
+     let total = manual.step_count();
+     let completed = total - missing_steps.len();
+ 
+     Ok(ShipReadiness {
+         ready: total > 0 && missing_steps.is_empty(),
+         completed,
