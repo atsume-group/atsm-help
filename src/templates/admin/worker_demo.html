@@ -1,0 +1,124 @@
+{% extends "_layout.html" %}
+{% import "_macros.html" as m %}
+{% block title %}作業者画面（デモ） — Atsume THE HELP{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/worker-demo.css">{% endblock %}
+{% block body %}
+{% call m::portal_nav("admin") %}
+
+<div class="shell">
+
+<section class="section" style="padding-top:40px;padding-bottom:56px">
+  <div class="flex jb ic mb4" style="flex-wrap:wrap;gap:16px">
+    <div>
+      <div class="kicker"><span class="dot dot-a"></span><span>WORKER VIEW · 作業者スマホ画面</span></div>
+      <h1 class="hero-h" style="font-size:48px">作業者画面（デモ）</h1>
+    </div>
+    <a href="/admin" class="btn btn-lg" style="color:var(--ink);border-color:var(--rule-2)">← 生産管理ダッシュボードへ戻る</a>
+  </div>
+  <p class="sect-sub" style="max-width:62ch">
+    現場の作業者がスマホで見ている画面です。チェック項目をタップすると、実機と同じように進捗が進みます。
+    <strong>写真が必須の工程</strong>・<strong>SN照合での取り違え防止</strong>・<strong>15分滞留でのリーダー通知</strong>・<strong>28/28 で出荷OK</strong>まで、ひと通り触って確かめられます。
+  </p>
+  <p class="caption" style="font-size:12px;margin-top:6px;color:var(--mute)">
+    ※ 動作イメージのデモです。値は代表データ — 実データは Phase 1（チェックリスト稼働）から流入します。
+  </p>
+
+  <div class="wd-grid">
+
+    <!-- phone — the worker's actual screen -->
+    <div class="phone" id="wd-phone">
+      <div class="phone-screen">
+        <div class="phone-status">
+          <span>09:42</span>
+          <div class="right">
+            <span>5G</span>
+            <span style="display:inline-block;width:18px;height:9px;border:1.5px solid var(--ink);border-radius:2px;position:relative">
+              <span style="position:absolute;left:1px;top:1px;bottom:1px;right:6px;background:var(--ink)"></span>
+            </span>
+          </div>
+        </div>
+
+        <div style="padding:8px 18px 12px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--rule);background:var(--paper)">
+          <span class="mono" style="font-size:9px;color:var(--mute);letter-spacing:.15em">HELP</span>
+          <span style="font-size:11px;font-weight:900;letter-spacing:.04em;flex:1">KIT-A1 組立</span>
+          <span class="dot dot-a"></span>
+          <span class="mono" style="font-size:9px;color:var(--pos);font-weight:800">LIVE</span>
+        </div>
+
+        <div style="padding:14px 18px 10px;border-bottom:1px solid var(--rule);background:var(--paper-2)">
+          <p style="font-size:9px;letter-spacing:.18em;color:var(--mute);font-weight:700;margin-bottom:4px">CURRENT SERIAL</p>
+          <div class="flex ic jb">
+            <p class="mono" id="wd-sn" style="font-size:22px;font-weight:800;color:var(--accent);letter-spacing:.04em">SN-001</p>
+            <span class="tag tag-pos" style="font-size:9px">PHASE 4/4</span>
+          </div>
+          <p style="font-size:10.5px;color:var(--mute);margin-top:4px;font-weight:600">作業者: w-0042 田中 ／ 開始 09:28</p>
+        </div>
+
+        <div style="padding:14px 18px 0;flex-shrink:0">
+          <p id="wd-steplabel" style="font-size:9px;letter-spacing:.18em;color:var(--accent);font-weight:700;margin-bottom:6px">STEP 25 / 28</p>
+          <p id="wd-steptitle" style="font-size:14px;font-weight:900;line-height:1.35;margin-bottom:10px">梱包前の最終目視チェック</p>
+        </div>
+
+        <div id="wd-list" style="padding:0 18px 4px;display:flex;flex-direction:column;gap:8px;flex:1;overflow-y:auto"></div>
+
+        <div id="wd-banner" class="wd-banner" hidden></div>
+
+        <button type="button" id="wd-donebtn" class="wd-donebtn" disabled>STEP 25 を完了 →</button>
+
+        <div style="padding:10px 18px 18px;border-top:1px solid var(--rule);background:var(--paper-2);margin-top:8px;flex-shrink:0">
+          <div class="flex jb ic mb2">
+            <span style="font-size:10px;font-weight:700;color:var(--mute);letter-spacing:.1em">PROGRESS</span>
+            <span class="mono" id="wd-pbtext" style="font-size:11px;font-weight:800;color:var(--accent)">24 / 28</span>
+          </div>
+          <div class="pb" style="height:6px"><div id="wd-pbfill" class="pb-fill" style="width:85.7%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- narration panel — what is happening -->
+    <div class="wd-panel">
+      <p class="eyebrow" style="color:var(--accent)">いま何が起きているか</p>
+      <p id="wd-narr" class="wd-narr" style="margin-top:10px"></p>
+
+      <p class="eyebrow mt6" style="margin-top:24px">この4工程を通すと 28 / 28</p>
+      <div id="wd-dots" class="wd-dots"></div>
+
+      <div class="wd-controls">
+        <button type="button" id="wd-stall" class="btn btn-lg" style="color:var(--warn);border-color:var(--warn)">▲ 滞留をシミュレート</button>
+        <button type="button" id="wd-reset" class="btn btn-lg" style="color:var(--ink);border-color:var(--rule-2)">↺ 最初から</button>
+      </div>
+
+      <hr class="hr" style="margin:28px 0 20px">
+      <p class="eyebrow mb3">この画面が支えていること</p>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div style="display:grid;grid-template-columns:28px 1fr;gap:14px">
+          <span class="mono" style="font-weight:900;color:var(--accent);font-size:15px">✓</span>
+          <p class="body" style="font-size:13.5px">タップした瞬間に <strong>生産管理ダッシュボード</strong> へライブ同期。管理者は数字が動くのを見ている。</p>
+        </div>
+        <div style="display:grid;grid-template-columns:28px 1fr;gap:14px">
+          <span class="mono" style="font-weight:900;color:var(--accent);font-size:15px">📷</span>
+          <p class="body" style="font-size:13.5px">写真が要る工程は撮影しないと完了にできない。<strong>証跡なしの「済」を作れない</strong>。</p>
+        </div>
+        <div style="display:grid;grid-template-columns:28px 1fr;gap:14px">
+          <span class="mono" style="font-weight:900;color:var(--warn);font-size:15px">▲</span>
+          <p class="body" style="font-size:13.5px">15分手が止まると <strong>リーダーへ自動通知</strong>。本人が声を上げる前にフォローが届く。</p>
+        </div>
+        <div style="display:grid;grid-template-columns:28px 1fr;gap:14px">
+          <span class="mono" style="font-weight:900;color:var(--pos);font-size:15px">28</span>
+          <p class="body" style="font-size:13.5px">全28項目に証跡が揃って初めて <code class="mono" style="color:var(--pos)">ship_ready</code>。抜け道なし。</p>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:10px;margin-top:24px;flex-wrap:wrap">
+        <a href="/onboarding" class="btn btn-a" target="_blank" rel="noopener">作業者向けオンボーディングガイド →</a>
+        <a href="/m" class="btn" target="_blank" rel="noopener">マニュアル現物を見る →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</div>
+{% call m::site_footer() %}
+<script src="/static/worker-demo.js" defer></script>
+{% endblock %}

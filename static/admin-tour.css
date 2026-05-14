@@ -1,0 +1,54 @@
+/* ---------------------------------------------------------------------------
+   admin-tour.css — first-run guided tour for the 生産管理 (demo) dashboard.
+   The spotlight is one element: a transparent box over the target whose huge
+   box-shadow dims everything else.
+   --------------------------------------------------------------------------- */
+
+.tour-spot {
+  position: absolute;
+  z-index: 200;
+  border-radius: 10px;
+  box-shadow: 0 0 0 3px var(--accent), 0 0 0 9999px rgba(8, 8, 10, 0.74);
+  transition: all .32s cubic-bezier(.4, 0, .2, 1);
+  pointer-events: none;
+}
+
+.tour-tip {
+  position: absolute;
+  z-index: 201;
+  width: 340px;
+  max-width: calc(100vw - 32px);
+  background: var(--paper);
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  padding: 18px 20px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .5);
+}
+.tour-tip .tt-k {
+  font: 800 10px/1 'JetBrains Mono', monospace;
+  letter-spacing: .16em;
+  color: var(--accent);
+}
+.tour-tip .tt-t { font-weight: 900; font-size: 16px; margin: 7px 0 6px; line-height: 1.35; }
+.tour-tip .tt-b { font-size: 13px; line-height: 1.75; color: var(--mute); }
+.tour-tip .tt-nav {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; margin-top: 16px;
+}
+.tour-tip .tt-dots { font: 700 11px 'JetBrains Mono', monospace; color: var(--mute); letter-spacing: .1em; }
+.tour-tip .tt-btns { display: flex; gap: 8px; }
+.tour-tip button {
+  font: 700 12px 'Inter', sans-serif;
+  padding: 7px 14px; border-radius: 5px; cursor: pointer;
+  border: 1px solid var(--rule-2); background: transparent; color: var(--ink);
+  min-height: 36px;
+}
+.tour-tip button.tt-next { background: var(--accent); color: var(--accent-i); border-color: var(--accent); }
+.tour-tip button.tt-skip { border: 0; color: var(--mute); padding: 7px 6px; }
+
+/* the start / restart button in the dashboard header */
+.tour-launch { cursor: pointer; }
+
+@media (max-width: 640px) {
+  .tour-tip { width: calc(100vw - 32px); }
+}
