@@ -5,7 +5,7 @@
 
 use atsm_help::domain::{
     ids::{KitId, ManualRef, SerialNo, StepNo, TenantId, WorkerId},
-    kit::{ManualVersion, Phase, PublicState, Step},
+    kit::{KitMeta, ManualVersion, Phase, PublicState, Step},
     poka_yoke::{self, PokaYokeError},
     progress::{Evidence, EvidenceKind, StepCheck},
     unit::{Unit, UnitStatus},
@@ -41,6 +41,9 @@ fn kit_a1_manual() -> ManualVersion {
         kit_name: "IoT Hub キッティング KIT-A1".into(),
         manual_ref: ManualRef::new("kit-a1-v1.0").unwrap(),
         public_state: PublicState::Published,
+        meta: KitMeta::default(),
+        bom: vec![],
+        phases: vec![],
         steps,
     }
 }

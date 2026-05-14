@@ -72,21 +72,24 @@ input:focus-visible {
 .step-photo-placeholder.step-photo-dont { border-color: var(--neg); }
 .step-photo-placeholder.step-photo-dont .photo-role { color: var(--neg); }
 
-/* --- manual view modes (Step / Article / Quick Reference) ----------------- */
-.view-btn[aria-selected="true"] { background: var(--accent); color: var(--accent-i); }
+/* --- manual viewer: real photos fill the design's .imgph2 box ------------- */
+/* `manual-views.js` adds `.has-img` when a step photo has a real file; the
+   <img> fills the placeholder box (which is position:relative; overflow:hidden
+   in portal.css), with the role tag kept overlaid. */
+.imgph2.has-img { padding: 0; }
+.imgph2.has-img > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
 
-/* Quick Reference: dense single-line rows, hide bodies/galleries */
-#manual-root[data-view="ref"] .step-body,
-#manual-root[data-view="ref"] .step-gallery { display: none; }
-#manual-root[data-view="ref"] .manual-step { padding: 8px 0; }
-
-/* Article: wider bodies, photos float right */
-#manual-root[data-view="article"] .step-body { max-width: 60ch; }
-
-/* print: A4 chapter output (scorecard G8) */
+/* print: A4 chapter output (scorecard G8) — drop chrome, keep the manual */
 @media print {
-  .portal-rail, .view-toggle, footer, .accent-rail { display: none !important; }
-  .manual-phase { break-inside: avoid; }
-  .manual-step { break-inside: avoid; }
+  .portal-rail, .layout-toggle, footer, .accent-rail { display: none !important; }
+  .view-pane:not(.on) { display: none !important; }
+  .article-step, .sbs-stage, .ref-row { break-inside: avoid; }
   body { background: #fff; color: #000; }
 }

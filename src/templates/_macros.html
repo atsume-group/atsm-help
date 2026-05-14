@@ -53,7 +53,7 @@
 {% match img.path %}
 {% when Some with (p) %}
   <figure class="step-photo step-photo-{{ img.role }}">
-    <img src="/static/manuals/{{ p }}" alt="{{ img.alt }}" loading="lazy">
+    <img src="/manual-assets/{{ p }}" alt="{{ img.alt }}" loading="lazy">
     <figcaption class="caption">{{ img.alt }}</figcaption>
   </figure>
 {% when None %}

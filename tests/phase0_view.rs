@@ -189,7 +189,9 @@ async fn pin_gate_then_manual_then_three_layout_toggle() {
     assert_eq!(resp.status(), StatusCode::OK);
     assert!(body_string(resp).await.contains("KIT-A1"));
 
-    // A5 + A6: the manual renders all 28 steps and offers the 3 layouts.
+    // A5 + A6: the manual page renders the design shell — the 3-layout toggle,
+    // the KIT spec card + BOM, and the full step set injected as JSON for
+    // manual-views.js to render the three layouts.
     let resp = app
         .clone()
         .oneshot(get_with_cookie("/m/KIT-A1", &cookie_pair))
@@ -197,16 +199,26 @@ async fn pin_gate_then_manual_then_three_layout_toggle() {
         .unwrap();
     assert_eq!(resp.status(), StatusCode::OK);
     let html = body_string(resp).await;
-    assert!(html.contains(r#"data-view="step""#));
-    assert!(html.contains(r#"data-view="article""#));
-    assert!(html.contains(r#"data-view="ref""#));
+    // the 3-layout toggle (design markup: .lt-btn / data-mode)
+    assert!(html.contains(r#"data-mode="step""#));
+    assert!(html.contains(r#"data-mode="article""#));
+    assert!(html.contains(r#"data-mode="ref""#));
+    assert!(html.contains("layout-toggle"), "layout toggle present");
+    // design shell: KIT spec card + BOM table
+    assert!(html.contains("KIT · 仕様一覧"), "KIT spec card present");
+    assert!(html.contains("部材リスト"), "BOM section present");
+    // all 28 steps are injected as JSON for the viewer
     assert!(
-        html.contains(r#"id="step-28""#),
-        "28th step must be rendered"
+        html.contains(r#"id="manual-data""#),
+        "step data injected as JSON"
     );
     assert!(
-        html.contains("manual-toggle.js"),
-        "layout-toggle script linked"
+        html.contains(r#"\"n\":28"#) || html.contains(r#""n":28"#),
+        "28th step present in injected data"
+    );
+    assert!(
+        html.contains("/static/manual-views.js"),
+        "manual-views.js linked"
     );
 }
 

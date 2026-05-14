@@ -97,6 +97,9 @@ mod tests {
             kit_name: "IoT Hub Box".to_string(),
             manual_ref: ManualRef::new("kit-a1-v1.0").unwrap(),
             public_state: PublicState::Published,
+            meta: crate::domain::kit::KitMeta::default(),
+            bom: vec![],
+            phases: vec![],
             steps: vec![],
         }
     }

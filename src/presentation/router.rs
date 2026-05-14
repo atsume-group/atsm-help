@@ -22,6 +22,10 @@ use crate::presentation::{
 };
 
 pub fn build(state: AppState) -> Router {
+    // Manual images are served from the cloned manuals repo — the `kits/`
+    // subtree only, so the repo's `.git` and top-level docs stay private.
+    let manual_assets = ServeDir::new(state.manual_source.root().join("kits"));
+
     Router::new()
         // Public — project brief / landing.
         .route("/", get(landing::index))
@@ -43,6 +47,8 @@ pub fn build(state: AppState) -> Router {
         .nest("/admin", admin::router())
         // Static assets — vendored, no CDN.
         .nest_service("/static", ServeDir::new("static"))
+        // Manual images from the cloned manuals repo (kits/<kit>/images/…).
+        .nest_service("/manual-assets", manual_assets)
         .layer(middleware::from_fn_with_state(
             state.clone(),
             security_headers::apply,

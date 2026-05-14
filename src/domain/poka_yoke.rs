@@ -117,7 +117,7 @@ mod tests {
     use super::*;
     use crate::domain::{
         ids::{KitId, ManualRef, SerialNo, StepNo, TenantId, WorkerId},
-        kit::{ManualVersion, Phase, PublicState, Step},
+        kit::{KitMeta, ManualVersion, Phase, PublicState, Step},
         progress::{Evidence, EvidenceKind, StepCheck},
         unit::{Unit, UnitStatus},
     };
@@ -152,6 +152,9 @@ mod tests {
             kit_name: "Test Kit".to_string(),
             manual_ref: ManualRef::new("kit-a1-v1.0").unwrap(),
             public_state: PublicState::Published,
+            meta: KitMeta::default(),
+            bom: vec![],
+            phases: vec![],
             steps,
         }
     }

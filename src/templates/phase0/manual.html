@@ -1,68 +1,147 @@
 {% extends "_layout.html" %}
 {% import "_macros.html" as m %}
-{% block title %}{{ kit_name }} — マニュアル | Atsume THE HELP{% endblock %}
-{% block head %}<link rel="stylesheet" href="/static/manual-layouts.css">{% endblock %}
+{% block title %}マニュアル — {{ kit_id }} / Atsume THE HELP{% endblock %}
 {% block body %}
 {% call m::portal_nav("manual") %}
-<main class="shell manual-shell" style="padding:32px 56px" id="manual-root" data-view="step">
 
-  <div class="manual-head" style="display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap">
+<div class="shell">
+
+<!-- ──────── HERO ──────── -->
+<section class="section" style="padding-top:48px;padding-bottom:48px">
+  <div class="kicker"><span class="dot dot-a"></span><span>FIELD MANUAL · 現場用 組立マニュアル</span></div>
+
+  <div class="hero-grid" style="display:grid;grid-template-columns:1.4fr 1fr;gap:64px;align-items:start">
     <div>
-      <div class="kicker"><span>{{ kit_id }}</span><span class="mono" style="color:var(--mute)"> · {{ manual_ref }}</span></div>
-      <h1 class="sect-h" style="margin-top:8px">{{ kit_name }}</h1>
-      <p class="sect-sub">全 {{ total_steps }} ステップ / 完了チェックは Phase 1 で有効化されます。</p>
+      <h1 class="hero-h">
+        {{ kit_id }} ／ {{ kit_name }}<br>
+        <span class="ac">組立マニュアル</span> {{ manual_ref }}
+      </h1>
+      <p class="lead" style="margin-top:24px;max-width:38em">
+        専用ボックスにIoT Hub本体・ACアダプタ・USB-Cケーブルを組み込んで出荷する標準キット。<strong>4フェーズ・{{ total_steps }}ステップ{% if standard_time != "" %}・標準{{ standard_time }}{% endif %}</strong>。1ステップでも未チェックなら出荷フラグは立ちません。
+      </p>
+      <div class="hero-cta" style="display:flex;gap:10px;margin-top:28px;flex-wrap:wrap">
+        <button id="print-btn" class="btn btn-a btn-lg" type="button">印刷（A4縦）</button>
+        <a href="#work-instructions" class="btn btn-lg">作業手順へ ↓</a>
+        <a href="/" class="btn btn-lg" style="color:var(--ink);border-color:var(--rule-2)">← 企画ページ</a>
+      </div>
     </div>
-    <div class="view-toggle" role="tablist" aria-label="レイアウト切替"
-         style="display:flex;gap:6px;flex-shrink:0">
-      <button type="button" class="btn view-btn" data-view="step" role="tab" aria-selected="true">ステップ</button>
-      <button type="button" class="btn view-btn" data-view="article" role="tab" aria-selected="false">記事</button>
-      <button type="button" class="btn view-btn" data-view="ref" role="tab" aria-selected="false">一覧</button>
+
+    <!-- KIT meta card -->
+    <div class="decision-card">
+      <p class="eyebrow mb4">KIT · 仕様一覧</p>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="flex jb ic" style="padding-bottom:10px;border-bottom:1px solid var(--rule)">
+          <span class="caption" style="font-size:13px">KIT 型番</span>
+          <span class="mono" style="font-weight:800;font-size:14px;color:var(--accent)">{{ kit_id }}</span>
+        </div>
+        <div class="flex jb ic" style="padding-bottom:10px;border-bottom:1px solid var(--rule)">
+          <span class="caption" style="font-size:13px">標準作業時間</span>
+          <span style="font-weight:700;font-size:14px"><span class="mono">{{ standard_time }}</span></span>
+        </div>
+        <div class="flex jb ic" style="padding-bottom:10px;border-bottom:1px solid var(--rule)">
+          <span class="caption" style="font-size:13px">QCレベル</span>
+          <span style="font-weight:700;font-size:14px">{{ qc_level }}</span>
+        </div>
+        <div class="flex jb ic" style="padding-bottom:10px;border-bottom:1px solid var(--rule)">
+          <span class="caption" style="font-size:13px">対応FW</span>
+          <span class="mono" style="font-weight:700;font-size:14px">{{ fw_version }}</span>
+        </div>
+        <div class="flex jb ic">
+          <span class="caption" style="font-size:13px">出荷重量</span>
+          <span class="mono" style="font-weight:700;font-size:14px">{{ ship_weight }}</span>
+        </div>
+      </div>
     </div>
   </div>
+</section>
 
-  {% for phase in phases %}
-  <section class="manual-phase" data-phase="{{ phase.slug }}" style="margin-top:32px">
-    <h2 class="sub-h phase-h" style="border-bottom:1px solid var(--rule);padding-bottom:8px">
-      {{ phase.label }}
-      <span class="mono" style="color:var(--mute);font-size:12px;font-weight:600"> · {{ phase.steps.len() }} steps</span>
-    </h2>
+<!-- ──────── BOM ──────── -->
+{% if !bom.is_empty() %}
+<section class="section" style="padding-top:48px;padding-bottom:48px">
+  <div class="kicker"><span>BILL OF MATERIALS · BOM</span></div>
+  <h2 class="sect-h">部材リスト</h2>
+  <p class="sect-sub">作業開始前に下記{{ bom.len() }}点が揃っているか必ず確認。1点でも欠品なら作業開始しない。</p>
 
-    {% for step in phase.steps %}
-    <article class="manual-step" id="step-{{ step.no }}"
-             style="display:grid;grid-template-columns:48px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--rule)">
-      <div class="step-no mono" aria-hidden="true"
-           style="font-weight:900;font-size:18px;color:var(--accent)">{{ step.no }}</div>
-      <div class="step-main" style="min-width:0">
-        <div class="step-head" style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">
-          <h3 class="step-title" style="font-size:15.5px;font-weight:800;margin:0">
-            <span class="sr-only">ステップ {{ step.no }}: </span>{{ step.title }}
-          </h3>
-          {% if step.requires_evidence %}
-          <span class="tag tag-a" style="font-size:9px">📷 証跡必須</span>
-          {% endif %}
-        </div>
-        {% match step.note %}
-        {% when Some with (note) %}
-        <p class="step-note caption" style="font-size:12px;color:var(--accent);margin-top:4px">{{ note }}</p>
-        {% when None %}
-        {% endmatch %}
-        {% match step.body %}
-        {% when Some with (body) %}
-        <p class="step-body body" style="margin-top:6px;color:var(--mute);font-size:13.5px;line-height:1.7">{{ body }}</p>
-        {% when None %}
-        {% endmatch %}
-        {% if step.images.len() > 0 %}
-        <div class="step-gallery" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
-          {% for img in step.images %}{% call m::step_photo(img) %}{% endfor %}
-        </div>
-        {% endif %}
+  <div class="bom-grid" style="display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:start">
+    <table class="tbl-clean">
+      <thead>
+        <tr>
+          <th style="width:44px">#</th>
+          <th>部材</th>
+          <th style="width:160px">SKU</th>
+          <th style="width:80px" class="tr">数量</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for b in bom %}
+        <tr>
+          <td class="mn">{{ b.code }}</td>
+          <td><strong>{{ b.name }}</strong></td>
+          <td class="mn" style="color:var(--mute)">{{ b.sku }}</td>
+          <td class="mn tr">{{ b.qty }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div class="callout-warn" style="padding:18px 22px;border-left-width:3px">
+        <p class="eyebrow mb2" style="color:var(--warn)">SAFETY · 絶対遵守</p>
+        <p class="body" style="font-size:14px">静電気対策（リストバンド着用）。リチウム電池の落下厳禁。ACアダプタは検査時のみ通電。</p>
       </div>
-    </article>
-    {% endfor %}
-  </section>
-  {% endfor %}
+      <div class="callout" style="padding:18px 22px;border-left-width:3px">
+        <p class="eyebrow mb2" style="color:var(--accent)">IP · 知的財産保護</p>
+        <p class="body" style="font-size:14px">本書および作業手順の <strong>社外持ち出し禁止</strong>。閲覧は Atsume THE HELP ログイン経由のみ。撮影・スクリーンショット不可。</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
 
-</main>
+<!-- ──────── LAYOUT TOGGLE + 3 VIEWS ──────── -->
+<section id="work-instructions" class="section" style="padding-top:32px;padding-bottom:32px;border-bottom:0">
+  <div class="kicker"><span>WORK INSTRUCTIONS · {{ total_steps }} STEPS / 4 PHASES</span></div>
+  <h2 class="sect-h">作業手順</h2>
+  <p class="sect-sub">同じ内容を <strong>3つのレイアウト</strong> で読めます。<strong>新人</strong>は A（1工程ずつ大きく）、<strong>事前学習・復習</strong>は B（記事ビュー）、<strong>ベテランの確認用</strong>は C（クイック参照）。選択はブラウザに記憶されます。</p>
+
+  <div class="layout-toggle" role="tablist">
+    <button class="lt-btn on" data-mode="step" role="tab">
+      <span class="lt-mn">A · STEP-BY-STEP</span>
+      <span class="lt-tt">1工程ずつ大きく</span>
+      <span class="lt-sub">新人・初めて扱うKIT向け</span>
+    </button>
+    <button class="lt-btn" data-mode="article" role="tab">
+      <span class="lt-mn">B · ARTICLE</span>
+      <span class="lt-tt">記事ビュー（縦読み）</span>
+      <span class="lt-sub">事前学習・復習向け</span>
+    </button>
+    <button class="lt-btn" data-mode="ref" role="tab">
+      <span class="lt-mn">C · QUICK REFERENCE</span>
+      <span class="lt-tt">全工程を一覧で検索</span>
+      <span class="lt-sub">ベテラン・確認用</span>
+    </button>
+  </div>
+</section>
+
+<section id="view-step"    class="view-pane on"  role="tabpanel" aria-label="Step-by-step view"></section>
+<section id="view-article" class="view-pane"     role="tabpanel" aria-label="Article view"></section>
+<section id="view-ref"     class="view-pane"     role="tabpanel" aria-label="Quick reference"></section>
+
+<!-- closing note -->
+<section style="padding:24px 0 64px;border-top:1px solid var(--rule)">
+  <div class="callout" style="padding:22px 26px;border-left-width:4px">
+    <p class="eyebrow mb3" style="color:var(--accent)">PHASE 1 で加わる機能</p>
+    <p class="body" style="max-width:64ch;font-size:14.5px">
+      この閲覧マニュアルに <strong>SN単位のチェックボックス機能</strong> を被せると Phase 1。{{ total_steps }}項目すべてチェックして初めて <code class="mono" style="color:var(--pos)">ship_ready=true</code> になるポカヨケが動きます。<br>
+      改版はすべて <strong>GitHub kitting-manuals リポジトリ</strong> 経由、<strong>2名承認</strong>でマージされたら webhook で自動公開されます（現在の版：<span class="mono">{{ manual_ref }}</span>）。
+    </p>
+  </div>
+</section>
+
+</div>
+
 {% call m::site_footer() %}
-<script src="/static/manual-toggle.js" defer></script>
+
+<script type="application/json" id="manual-data">{{ data_json|safe }}</script>
+<script src="/static/manual-views.js" defer></script>
 {% endblock %}

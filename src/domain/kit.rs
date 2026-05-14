@@ -31,6 +31,16 @@ impl Phase {
         }
     }
 
+    /// 1-based phase number (Preparation = 1 … Inspection = 4).
+    pub fn number(self) -> u8 {
+        match self {
+            Phase::Preparation => 1,
+            Phase::Assembly => 2,
+            Phase::Software => 3,
+            Phase::Inspection => 4,
+        }
+    }
+
     /// Stable slug for CSS classes / manifest keys.
     pub fn slug(self) -> &'static str {
         match self {
@@ -108,6 +118,34 @@ pub struct Kit {
     pub name: String,
 }
 
+/// Spec-card metadata for a kit's manual — the "KIT · 仕様一覧" card.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct KitMeta {
+    pub standard_time: Option<String>,
+    pub qc_level: Option<String>,
+    pub fw_version: Option<String>,
+    pub ship_weight: Option<String>,
+}
+
+/// One line of the kit's bill of materials.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct BomItem {
+    pub code: String,
+    pub name: String,
+    pub sku: String,
+    pub qty: String,
+}
+
+/// Display metadata for one phase, from the manifest's `[[phases]]`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct PhaseInfo {
+    pub no: u8,
+    pub slug: String,
+    pub label: String,
+    pub en: String,
+    pub standard_time: String,
+}
+
 /// One immutable, git-tagged version of a kit's manual.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ManualVersion {
@@ -117,6 +155,12 @@ pub struct ManualVersion {
     pub kit_name: String,
     pub manual_ref: ManualRef,
     pub public_state: PublicState,
+    /// Spec-card metadata (standard time, QC level, FW, ship weight).
+    pub meta: KitMeta,
+    /// Bill of materials shown before the work instructions.
+    pub bom: Vec<BomItem>,
+    /// Phase display metadata, in kitting order.
+    pub phases: Vec<PhaseInfo>,
     pub steps: Vec<Step>,
 }
 
