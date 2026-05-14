@@ -1,0 +1,17 @@
+/target
+**/*.rs.bk
+*.pdb
+
+# local env / secrets — never commit
+.env
+.env.local
+*.pem
+*.key
+
+# runtime data (manuals clone, photo evidence)
+/data
+
+# coverage artifacts
+/lcov.info
+/coverage
+*.profraw

@@ -1,0 +1,29 @@
+{% extends "_layout.html" %}
+{% import "_macros.html" as m %}
+{% block title %}マニュアル — Atsume THE HELP{% endblock %}
+{% block body %}
+{% call m::portal_nav("manual") %}
+<main class="shell" style="padding:48px 56px">
+  <div class="kicker"><span>KIT INDEX · キット一覧</span></div>
+  <h1 class="sect-h" style="margin-top:12px">マニュアルを選択</h1>
+  <p class="sect-sub">作業対象の KIT を選んでください。</p>
+
+  {% if kits.is_empty() %}
+  <div class="callout" role="status" style="padding:20px 24px;margin-top:16px">
+    マニュアルがまだ読み込まれていません。コンテンツリポジトリの同期を確認してください。
+  </div>
+  {% else %}
+  <div class="kit-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:24px">
+    {% for kit in kits %}
+    <a class="kit-card surface p6" href="/m/{{ kit.id }}"
+       style="display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;min-height:140px">
+      <p class="eyebrow" style="color:var(--accent)">{{ kit.id }}</p>
+      <h2 class="sub-h" style="margin:0">{{ kit.name }}</h2>
+      <span class="btn" style="margin-top:auto;align-self:flex-start">開く →</span>
+    </a>
+    {% endfor %}
+  </div>
+  {% endif %}
+</main>
+{% call m::site_footer() %}
+{% endblock %}

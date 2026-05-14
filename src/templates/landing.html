@@ -1,0 +1,209 @@
+{% extends "_layout.html" %}
+{% import "_macros.html" as m %}
+{% block title %}企画 — Atsume THE HELP / Kitting OS{% endblock %}
+{% block body %}
+{% call m::portal_nav("brief") %}
+
+<div class="shell">
+
+<!-- ── HERO ── -->
+<section class="section" style="padding-top:48px;padding-bottom:56px">
+  <div class="kicker"><span class="dot dot-a"></span><span>PROJECT BRIEF · 企画概要</span></div>
+  <div class="hero-grid" style="display:grid;grid-template-columns:1.4fr 1fr;gap:64px;align-items:start">
+    <div>
+      <h1 class="hero-h">月1000台のキッティングを、<br><span class="ac">シリアル単位</span>で止めない。</h1>
+      <p class="lead" style="margin-top:24px;max-width:38em">
+        熟練者の頭で回せるのは200台/月まで。専用工場は5000台/月から。我々が運用する
+        <strong>100〜2000台/月のIoT・エッジ製品</strong>は、その「死の谷」にある。シリアルを主キーにした作業管理と、システム的に強制されるポカヨケで、規模を破綻させずに通過する仕組みを作る。
+      </p>
+      <div class="hero-cta" style="display:flex;gap:10px;margin-top:28px;flex-wrap:wrap">
+        <a href="#problem" class="btn btn-a btn-lg">課題と解決策を読む</a>
+        <a href="/m" class="btn btn-lg" style="color:var(--ink);border-color:var(--rule-2)">マニュアル現物 →</a>
+      </div>
+    </div>
+    <div class="decision-card">
+      <p class="eyebrow mb4">ONE-PAGER · 責任者の要約</p>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="flex jb ic" style="padding-bottom:10px;border-bottom:1px solid var(--rule)">
+          <span class="caption" style="font-size:13px">対象</span>
+          <span style="font-weight:700;font-size:13.5px">スマホ・カメラ・IoT端末の組立／導入</span>
+        </div>
+        <div class="flex jb ic" style="padding-bottom:10px;border-bottom:1px solid var(--rule)">
+          <span class="caption" style="font-size:13px">月間処理</span>
+          <span style="font-weight:700;font-size:13.5px">現 <span class="mono">1,000</span>台 → 目標 <span class="mono t-pos">2,000</span>台</span>
+        </div>
+        <div class="flex jb ic" style="padding-bottom:10px;border-bottom:1px solid var(--rule)">
+          <span class="caption" style="font-size:13px">絶対ルール</span>
+          <span style="font-weight:700;font-size:13.5px">SN単位の追跡 ＋ 全工程ポカヨケ</span>
+        </div>
+        <div class="flex jb ic" style="padding-bottom:10px;border-bottom:1px solid var(--rule)">
+          <span class="caption" style="font-size:13px">投資</span>
+          <span style="font-weight:700;font-size:13.5px" class="mono">P0 ¥4M / 6週 → P1 ¥20M / 3ヶ月</span>
+        </div>
+        <div class="flex jb ic">
+          <span class="caption" style="font-size:13px">回収</span>
+          <span style="font-weight:700;font-size:13.5px;color:var(--accent)" class="mono">¥61M / 年</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 01 課題 ── -->
+<section id="problem" class="section">
+  <div class="kicker"><span>01 · CONTEXT</span></div>
+  <h2 class="sect-h">3つの構造的な問題が、同時に存在している。</h2>
+  <p class="sect-sub">「気合と熟練」で回ってきた現場が、月1000台で限界を迎えた。原因は人ではなく仕組み側にある。</p>
+  <table class="tbl-clean">
+    <thead><tr><th style="width:48px">#</th><th>課題</th><th style="width:200px">現状</th><th style="width:240px">放置した場合の損失</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="mn" style="color:var(--accent)">01</td>
+        <td><strong style="font-weight:800">死の谷（規模の谷間）</strong><br><span style="color:var(--mute);font-size:13.5px">SNとロットの対応付けはExcel手作業。500台/月で破綻し出荷遅延が常態化。</span></td>
+        <td class="mn" style="color:var(--neg)">+4.2日<br><span style="color:var(--mute);font-size:12px">平均出荷遅延</span></td>
+        <td><span class="mono" style="color:var(--neg);font-weight:700">¥18M/年</span>　契約違約金・キャンセル</td>
+      </tr>
+      <tr>
+        <td class="mn" style="color:var(--accent)">02</td>
+        <td><strong style="font-weight:800">IP（知財）流出リスク</strong><br><span style="color:var(--mute);font-size:13.5px">外部ワーカーに紙マニュアル・固有キーを配布した時点でコントロール外。</span></td>
+        <td class="mn" style="color:var(--neg)">3社<br><span style="color:var(--mute);font-size:12px">監査指摘・直近12ヶ月</span></td>
+        <td><span class="mono" style="color:var(--neg);font-weight:700">事業停止リスク</span>　大口顧客の取引停止条項</td>
+      </tr>
+      <tr>
+        <td class="mn" style="color:var(--accent)">03</td>
+        <td><strong style="font-weight:800">作業ミスが特定不能</strong><br><span style="color:var(--mute);font-size:13.5px">どのSNがどのステップをスキップしたか残らない。不具合はロット全数リコール。</span></td>
+        <td class="mn" style="color:var(--neg)">2.4%<br><span style="color:var(--mute);font-size:12px">クレーム率（業界平均×3）</span></td>
+        <td><span class="mono" style="color:var(--neg);font-weight:700">¥28M/年</span>　全数リコール換算</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="callout-neg mt8" style="padding:20px 24px;border-left-width:4px">
+    <p class="eyebrow mb2" style="color:var(--neg)">合計損失見積</p>
+    <p style="font-size:18px;font-weight:800;line-height:1.5">3課題の放置で <span class="mono" style="color:var(--neg)">年間 ¥46M+</span> が失われる。P0 + P1 投資 <strong>¥24M</strong> は約6ヶ月で回収。</p>
+  </div>
+</section>
+
+<!-- ── 02 解決策 ── -->
+<section id="solution" class="section">
+  <div class="kicker"><span>02 · SOLUTION</span></div>
+  <h2 class="sect-h">シリアルトレース × ポカヨケ自動化。<br>同じシステム上で動かす。</h2>
+  <p class="sect-sub">すべての記録は <strong style="color:var(--ink)">SNを主キー</strong> にした一つのデータモデルに積み上がり、揃わなければ出荷フラグは立たない。</p>
+  <div class="solution-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;margin-top:8px">
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <div style="display:grid;grid-template-columns:42px 1fr;gap:18px">
+        <div class="mono" style="font-weight:900;color:var(--accent);font-size:18px">01</div>
+        <div><h3 class="sub-h">SN は「事実」そのもの</h3><p class="body">SNなき作業は記録されない＝給与にも反映されない。これが現場の最強の動機付け。</p></div>
+      </div>
+      <div style="display:grid;grid-template-columns:42px 1fr;gap:18px">
+        <div class="mono" style="font-weight:900;color:var(--accent);font-size:18px">02</div>
+        <div><h3 class="sub-h">チェックなくして出荷なし</h3><p class="body">マニュアル全項目（KIT-A1で28項目）が揃わない限り <code class="mono" style="color:var(--neg)">ship_ready</code> は <code class="mono">false</code>。例外申請は二人承認＋記録。</p></div>
+      </div>
+      <div style="display:grid;grid-template-columns:42px 1fr;gap:18px">
+        <div class="mono" style="font-weight:900;color:var(--accent);font-size:18px">03</div>
+        <div><h3 class="sub-h">「言葉」ではなく「証拠」を集める</h3><p class="body">写真・スキャン・タイムスタンプ。システムが「やった証拠を持っている」状態にする。</p></div>
+      </div>
+      <div style="display:grid;grid-template-columns:42px 1fr;gap:18px">
+        <div class="mono" style="font-weight:900;color:var(--accent);font-size:18px">04</div>
+        <div><h3 class="sub-h">1画面で1判断</h3><p class="body">現場は速度。管理者は一目で滞留と異常を把握。隠れた状態を作らない。</p></div>
+      </div>
+    </div>
+    <div class="surface p6">
+      <p class="eyebrow mb4">DATA MODEL · LOGICAL VIEW</p>
+      <pre class="mono" style="font-size:13px;line-height:2;color:var(--ink);background:var(--paper-2);padding:18px 22px;border-radius:6px;border:1px solid var(--rule);overflow-x:auto"><span style="color:var(--accent);font-weight:700">unit</span>(<span style="color:var(--mute)">sn</span>: <span style="color:var(--info)">"SN-001"</span>)
+  ├ kit:        "KIT-A1"
+  ├ phase:      SOFTWARE (3/4)
+  ├ worker:     w-0042 / 田中
+  ├ steps:      18 / 28 ✓
+  ├ photos:     6 (signed, sha256)
+  ├ duration:   14m22s
+  └ <span style="color:var(--mute)">ship_ready</span>: <span style="color:var(--neg)">false</span></pre>
+      <hr class="hr mt4 mb3">
+      <p class="caption" style="font-size:13.5px">→ 28/28 が揃わない限り <code class="mono" style="color:var(--neg)">ship_ready</code> は <code class="mono">false</code>。出荷リストに乗らない。例外なし。10年間検索可能に永続保存。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── 03 BEFORE / AFTER ── -->
+<section class="section">
+  <div class="kicker"><span>03 · BEFORE / AFTER</span></div>
+  <h2 class="sect-h">この5項目で、運用は別物になる。</h2>
+  <table class="tbl-clean">
+    <thead><tr><th style="width:160px">領域</th><th>Before（現状）</th><th>After（THE HELP 導入後）</th><th style="width:110px" class="tr">改善幅</th></tr></thead>
+    <tbody>
+      <tr><td><strong>個体管理</strong></td><td><span style="color:var(--mute)">SN ↔ ロットを手作業。Excel管理。月末集計。</span></td><td>SNがDB主キー。即時可視。</td><td class="tr mn t-pos">−92% 工数</td></tr>
+      <tr><td><strong>マニュアル</strong></td><td><span style="color:var(--mute)">PDF配布。改版はメール添付。版数管理は属人。</span></td><td>Web版。改版即反映、版数自動記録。</td><td class="tr mn t-pos">−100% 印刷費</td></tr>
+      <tr><td><strong>進捗把握</strong></td><td><span style="color:var(--mute)">電話・LINEで都度確認。日次レポートは翌朝。</span></td><td>1画面で全SN即時可視。滞留自動警告。</td><td class="tr mn t-pos">遅延 −70%</td></tr>
+      <tr><td><strong>不具合対応</strong></td><td><span style="color:var(--mute)">ロット単位で全数調査。最悪は全数リコール。</span></td><td>対象SNを工程記録から特定。影響範囲 1/40。</td><td class="tr mn t-pos">−96% 範囲</td></tr>
+      <tr><td><strong>精算</strong></td><td><span style="color:var(--mute)">月末集計（平均4営業日）。</span></td><td>完了SN×単価×品質係数で自動算出。即日プレビュー。</td><td class="tr mn t-pos">−95% 工数</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ── 04 ROADMAP ── -->
+<section id="roadmap" class="section">
+  <div class="kicker"><span>04 · ROADMAP</span></div>
+  <h2 class="sect-h">段階的に入れる。一気にやらない。</h2>
+  <p class="sect-sub"><strong>Phase 0 で最速で現場へ届け、Phase 1 で習慣を作り、Phase 2 で運用の上に価値を乗せる。</strong></p>
+  <table class="tbl-clean">
+    <thead><tr><th style="width:56px">フェーズ</th><th style="width:150px">期間 / 投資</th><th>名称 / 目的</th><th style="width:240px">完了条件（DoD）</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><span class="phase-pill now">P0</span></td>
+        <td><strong>NOW – 6週間</strong><br><span class="mono" style="color:var(--mute);font-size:12px">¥4M</span></td>
+        <td><strong style="font-size:15px">マニュアル閲覧の現場配信</strong><br><span style="color:var(--mute);font-size:13.5px">紙・PDFを廃止し Web マニュアルを最速配信。テナント共通PINで閲覧、改版は GitHub PR レビュー（2名承認）。</span></td>
+        <td><span style="color:var(--mute);font-size:13px">・全KITがWebマニュアルで参照可能<br>・紙マニュアルの配布停止<br>・改版がPRで承認＋自動公開</span></td>
+      </tr>
+      <tr>
+        <td><span class="phase-pill now">P1</span></td>
+        <td><strong>P0 完了後 – 3ヶ月</strong><br><span class="mono" style="color:var(--mute);font-size:12px">¥20M</span></td>
+        <td><strong style="font-size:15px">SN単位の進捗・ログ管理 ＋ ポカヨケ</strong><br><span style="color:var(--mute);font-size:13.5px">28項目すべて完了したSNだけが <code class="mono">ship_ready=true</code> になるポカヨケを実装。</span></td>
+        <td><span style="color:var(--mute);font-size:13px">・全SNがチェックリストを使用<br>・出荷時点で全28項目チェック済<br>・写真証拠が全SNに完備</span></td>
+      </tr>
+      <tr>
+        <td><span class="phase-pill next">P2</span></td>
+        <td><span style="color:var(--mute)"><strong>将来拡張</strong><br><span class="mono" style="font-size:12px">P1 安定運用後</span></span></td>
+        <td><strong style="font-size:15px;color:var(--mute)">精算管理の自動化</strong><br><span style="color:var(--mute);font-size:13.5px">作業ログから個人別支払額を自動算出。月末集計を消滅させる。</span></td>
+        <td><span style="color:var(--mute);font-size:13px">・Phase 1 で3ヶ月以上安定運用<br>・シャドー運用で乖離 ±5% 以内</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="caption mt6" style="font-size:13px"><strong style="color:var(--ink)">設計上の重要点：</strong>Phase 0 / 1 / 2 は <strong>同一バイナリ・同一データモデル</strong>で動かす。後戻り不要のアーキテクチャを最初から組む。</p>
+</section>
+
+<!-- ── 05 RISK REGISTER ── -->
+<section id="risk" class="section">
+  <div class="kicker"><span>05 · RISK REGISTER</span></div>
+  <h2 class="sect-h">事前に見えているリスクと打ち手。</h2>
+  <table class="tbl-clean">
+    <thead><tr><th style="width:48px">#</th><th>リスク</th><th style="width:90px">深刻度</th><th>打ち手</th></tr></thead>
+    <tbody>
+      <tr><td class="mn">R1</td><td><strong>現場の抵抗・運用離脱</strong></td><td><span class="risk-tag high">HIGH</span></td><td class="sm">最初の4週間は紙併用。週1で現場ヒアリング。手戻りはPMが現場で吸収。</td></tr>
+      <tr><td class="mn">R2</td><td><strong>SN衝突・ラベル誤読</strong></td><td><span class="risk-tag high">HIGH</span></td><td class="sm">DBに UNIQUE 制約。スキャン時に重複検知でブロック。再貼付は監査ログに記録。</td></tr>
+      <tr><td class="mn">R3</td><td><strong>ワーカー端末の故障・紛失</strong></td><td><span class="risk-tag mid">MID</span></td><td class="sm">PWA + Offline-first 設計。予備端末3台を現場常備。</td></tr>
+      <tr><td class="mn">R4</td><td><strong>Fly.io リージョン障害</strong></td><td><span class="risk-tag mid">MID</span></td><td class="sm">マルチリージョン構成。SLO 99.9%。Offline-firstで現場は継続可。</td></tr>
+      <tr><td class="mn">R5</td><td><strong>IPキー漏洩</strong></td><td><span class="risk-tag high">HIGH</span></td><td class="sm">キーはサーバから治具へ直接、ワーカー画面には一切表示しない。</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ── 06 NEXT ACTIONS ── -->
+<section id="next" class="section" style="border-bottom:0">
+  <div class="kicker"><span>06 · NEXT ACTIONS</span></div>
+  <h2 class="sect-h">承認後、最初の14日でやること。</h2>
+  <div class="decision-card">
+    <p class="eyebrow mb4">FIRST 14 DAYS · 着手チェックリスト</p>
+    <div class="decision-row"><span class="tm">D+1〜3</span><span class="ti">現場ヒアリング（ベテラン3名・新人2名）</span><span class="who">PM</span></div>
+    <div class="decision-row"><span class="tm">D+3〜5</span><span class="ti">KIT-A1 マニュアル現物 v1.0 を凍結</span><span class="who">PM + OPS</span></div>
+    <div class="decision-row"><span class="tm">D+5〜10</span><span class="ti">SN発行ルール・予備ラベル運用の決定</span><span class="who">SEC + Eng</span></div>
+    <div class="decision-row"><span class="tm">D+7〜14</span><span class="ti">バックエンド最小実装（SN登録 / ステップ記録 / 出荷判定）</span><span class="who">Eng × 2</span></div>
+    <div class="decision-row"><span class="tm">D+10〜14</span><span class="ti">パイロットライン選定（1ライン・1作業者で先行運用）</span><span class="who">PM + OPS</span></div>
+  </div>
+  <div class="callout mt8" style="padding:24px 28px;border-left-width:4px">
+    <p class="eyebrow mb3" style="color:var(--accent)">REQUEST · 経営陣へ</p>
+    <p class="lead">まず <strong>Phase 0（6週間・¥4M）</strong> を承認してください。続けて <strong>Phase 1（3ヶ月・¥20M）</strong> もスコープとして予約を。合計投資 <strong class="mono" style="color:var(--accent)">¥24M</strong> ／ 回収 <strong class="mono" style="color:var(--accent)">¥46M / 年</strong>。</p>
+  </div>
+</section>
+
+</div>
+{% call m::site_footer() %}
+{% endblock %}

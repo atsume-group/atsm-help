@@ -1,0 +1,27 @@
+{% extends "_layout.html" %}
+{% import "_macros.html" as m %}
+{% block title %}PIN 認証 — Atsume THE HELP{% endblock %}
+{% block body %}
+{% call m::portal_nav("") %}
+<main class="shell pin-shell" style="padding:64px 56px;max-width:520px;margin:0 auto">
+  <div class="kicker"><span class="dot dot-a"></span><span>TENANT GATE · 現場認証</span></div>
+  <h1 class="sect-h" style="margin-top:12px">マニュアルを開く</h1>
+  <p class="sect-sub">現場テナント共通の PIN を入力してください。</p>
+
+  {% match error %}
+  {% when Some with (msg) %}
+  <div class="callout-neg" role="alert" style="padding:14px 18px;margin:16px 0">{{ msg }}</div>
+  {% when None %}
+  {% endmatch %}
+
+  <form method="post" action="/pin" class="pin-form" style="display:flex;flex-direction:column;gap:14px;margin-top:8px">
+    <label for="pin" class="eyebrow" style="display:block">PIN</label>
+    <input id="pin" name="pin" type="password" inputmode="numeric" autocomplete="off"
+           required autofocus aria-describedby="pin-hint"
+           style="font-family:'JetBrains Mono',monospace;font-size:20px;letter-spacing:.3em;padding:14px 16px;border:1px solid var(--rule-2);border-radius:6px;background:var(--paper-2);color:var(--ink);min-height:52px">
+    <p id="pin-hint" class="caption" style="font-size:12px">PIN は記録・表示されません。5 回連続で失敗すると 15 分ロックされます。</p>
+    <button type="submit" class="btn btn-a btn-lg" style="min-height:48px">認証してマニュアルへ</button>
+  </form>
+</main>
+{% call m::site_footer() %}
+{% endblock %}

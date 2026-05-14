@@ -1,0 +1,65 @@
+{#- Shared Askama macros. `active` selects the current portal nav item:
+    "brief" | "manual" | "admin" | "" -#}
+
+{% macro portal_nav(active) %}
+<nav class="rail portal-rail" style="padding-left:0;padding-right:0">
+  <a class="r-brand" href="/" style="text-decoration:none;color:inherit">
+    <span class="mk">H</span>
+    <span style="font-weight:900;letter-spacing:.04em">Atsume THE HELP</span>
+  </a>
+  <span class="eyebrow" style="color:var(--accent)">KITTING OS</span>
+  <div class="portal-nav" style="margin-left:24px">
+    <a href="/"{% if active == "brief" %} class="on"{% endif %}><span class="n">01</span>企画</a>
+    <a href="/m"{% if active == "manual" %} class="on"{% endif %}><span class="n">02</span>マニュアル</a>
+    <a href="/admin"{% if active == "admin" %} class="on"{% endif %}><span class="n">03</span>生産管理</a>
+  </div>
+  <div class="r-right">
+    <span class="mono" style="font-size:10px">Atsume THE HELP</span>
+    <span class="dot dot-a"></span>
+  </div>
+</nav>
+{% endmacro %}
+
+{% macro site_footer() %}
+<footer style="border-top:3px solid var(--accent);background:var(--paper)">
+  <div class="shell" style="padding:32px 56px 40px">
+    <div class="footer-grid" style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px">
+      <div>
+        <div class="flex ic g2 mb4">
+          <span class="mk" style="background:var(--accent);color:var(--accent-i);width:28px;height:28px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:900">H</span>
+          <span style="font-weight:900;font-size:15px;letter-spacing:.04em">Atsume THE HELP</span>
+        </div>
+        <p class="caption" style="max-width:42ch;font-size:12.5px">月1000台規模のキッティングに、シリアル単位の証跡とポカヨケを。Atsume Inc. 内部 Kitting OS。</p>
+      </div>
+      <div>
+        <p class="eyebrow mb3">Pages</p>
+        <p class="mono" style="font-size:11px;line-height:1.9;color:var(--mute)">
+          <a href="/" style="color:var(--ink);text-decoration:none">01 企画</a><br>
+          <a href="/m" style="color:var(--ink);text-decoration:none">02 マニュアル</a><br>
+          <a href="/admin" style="color:var(--ink);text-decoration:none">03 生産管理</a>
+        </p>
+      </div>
+      <div>
+        <p class="eyebrow mb3">Status</p>
+        <p class="mono" style="font-size:11px;line-height:1.9;color:var(--mute)">P0 · running<br>P1 · next<br>P2 · later</p>
+      </div>
+    </div>
+  </div>
+</footer>
+{% endmacro %}
+
+{#- One reference photo: a real <img> once shot, a captioned placeholder until then. -#}
+{% macro step_photo(img) %}
+{% match img.path %}
+{% when Some with (p) %}
+  <figure class="step-photo step-photo-{{ img.role }}">
+    <img src="/static/manuals/{{ p }}" alt="{{ img.alt }}" loading="lazy">
+    <figcaption class="caption">{{ img.alt }}</figcaption>
+  </figure>
+{% when None %}
+  <figure class="step-photo step-photo-placeholder step-photo-{{ img.role }}" role="img" aria-label="{{ img.alt }}">
+    <span class="photo-role">{{ img.role|upper }}</span>
+    <span class="photo-caption">{{ img.alt }}</span>
+  </figure>
+{% endmatch %}
+{% endmacro %}

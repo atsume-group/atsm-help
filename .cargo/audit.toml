@@ -1,0 +1,21 @@
+# cargo-audit configuration.
+#
+# The single ignore below is a documented false positive — not a silenced
+# vulnerability. Everything else must stay green; CI fails on any new advisory.
+
+[advisories]
+ignore = [
+    # RUSTSEC-2023-0071 — `rsa` "Marvin" timing side-channel (medium, 5.9; no
+    # fixed upgrade published upstream).
+    #
+    # `rsa` is NOT compiled into this binary. It reaches Cargo.lock only as a
+    # transitive of `sqlx-mysql`, which is an *optional, un-enabled* sub-crate
+    # of `sqlx` (we build with `features = ["postgres", ...]` only — no `mysql`,
+    # no `macros`). Verified: both `cargo tree -e normal -i rsa` and
+    # `cargo tree -i rsa --target all` return nothing — `rsa` is in no compiled
+    # dependency edge. cargo-audit flags the lockfile entry, not real exposure.
+    #
+    # Re-evaluate if: (a) `rsa` ever gains a fixed release, or (b) `cargo tree`
+    # starts showing `rsa` in a real edge (i.e. we actually enable MySQL).
+    "RUSTSEC-2023-0071",
+]

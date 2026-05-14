@@ -1,0 +1,3 @@
+# Askama looks for templates under src/templates/ (see docs/00-architecture.md).
+[general]
+dirs = ["src/templates"]

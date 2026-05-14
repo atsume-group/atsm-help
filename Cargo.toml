@@ -1,0 +1,64 @@
+[package]
+name = "atsm-help"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.95"
+description = "Atsume THE HELP / Kitting OS — serial-traced, poka-yoke kitting workflow"
+publish = false
+
+[[bin]]
+name = "atsm-help"
+path = "src/main.rs"
+
+[lib]
+name = "atsm_help"
+path = "src/lib.rs"
+
+[dependencies]
+axum = { version = "0.7", features = ["macros"] }
+axum-extra = { version = "0.9", features = ["cookie-private"] }
+askama = "0.12"
+askama_axum = "0.4"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "signal", "process", "fs"] }
+tower = "0.4"
+tower-http = { version = "0.5", features = ["fs", "trace", "set-header"] }
+# sqlx 0.8: 0.7 was pinned at planning time, but RUSTSEC-2024-0363 (and the
+# transitive rustls-webpki / rustls-pemfile advisories) force 0.8 to keep the
+# security audit clean. The `macros` feature is intentionally omitted — we use
+# runtime-checked `sqlx::query()`, not the `query!` macro; dropping it removes
+# the `sqlx-mysql -> rsa` chain (RUSTSEC-2023-0071) entirely. `sqlx::migrate!`
+# lives in the separate `migrate` feature and is unaffected.
+# See docs/decisions/006-sqlx-0_8-security-upgrade.md.
+sqlx = { version = "0.8", default-features = false, features = [
+    "runtime-tokio",
+    "tls-rustls",
+    "postgres",
+    "migrate",
+    "uuid",
+    "time",
+] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+thiserror = "1"
+anyhow = "1"
+async-trait = "0.1"
+argon2 = "0.5"
+hmac = "0.12"
+sha2 = "0.10"
+hex = "0.4"
+uuid = { version = "1", features = ["v4", "serde"] }
+time = { version = "0.3", features = ["serde", "formatting", "macros"] }
+rand = "0.8"
+
+[dev-dependencies]
+tower = { version = "0.4", features = ["util"] }
+http-body-util = "0.1"
+
+[profile.release]
+strip = true
+lto = "thin"
+codegen-units = 1
+panic = "abort"

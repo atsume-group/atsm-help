@@ -1,0 +1,62 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Atsume THE HELP / Kitting OS — Fly.io app configuration.
+#
+# Secrets are NOT stored here. Set them once per environment with:
+#   fly secrets set \
+#     DATABASE_URL=postgres://...        \
+#     COOKIE_KEY="$(openssl rand -base64 64)"  \
+#     PIN_PEPPER="$(openssl rand -base64 32)"  \
+#     WEBHOOK_SECRET="$(openssl rand -hex 32)" \
+#     INITIAL_TENANT_PIN=...             \
+#     MANUAL_GIT_URL=https://github.com/atsume-group/kitting-manuals.git
+# ─────────────────────────────────────────────────────────────────────────────
+
+app            = "atsm-help"
+primary_region = "hnd"
+
+[build]
+  dockerfile = "Dockerfile"
+
+# Non-secret runtime defaults. Secrets above override / supplement these.
+[env]
+  APP_ENV         = "production"
+  MANUAL_SOURCE   = "git"
+  MANUAL_DATA_DIR = "/data/manuals"
+  PHOTO_STORE_DIR = "/data/photos"
+  RUST_LOG        = "info,atsm_help=info"
+
+[http_service]
+  internal_port       = 8080
+  force_https         = true
+  auto_stop_machines  = "stop"
+  auto_start_machines = true
+  min_machines_running = 1
+  processes           = ["app"]
+
+  # Liveness — Fly restarts the machine if this fails.
+  [[http_service.checks]]
+    method        = "get"
+    path          = "/healthz"
+    interval      = "15s"
+    timeout       = "3s"
+    grace_period  = "10s"
+
+  # Readiness — Fly stops routing traffic until this passes.
+  [[http_service.checks]]
+    method        = "get"
+    path          = "/readyz"
+    interval      = "15s"
+    timeout       = "5s"
+    grace_period  = "15s"
+
+# Persistent volume covering both the manuals git clone (/data/manuals)
+# and photo evidence files (/data/photos).
+[[mounts]]
+  source      = "atsm_help_data"
+  destination = "/data"
+
+[[vm]]
+  size       = "shared-cpu-1x"
+  cpu_kind   = "shared"
+  cpus       = 1
+  memory_mb  = 512

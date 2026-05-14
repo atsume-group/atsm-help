@@ -1,0 +1,32 @@
+name: Deploy
+
+# Runs only after the CI workflow completes successfully on `main`.
+# The workflow_run gate guarantees fmt/clippy/test/audit passed before deploy.
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types:
+      - completed
+    branches:
+      - main
+
+jobs:
+  deploy:
+    name: fly deploy
+    runs-on: ubuntu-latest
+    # Only deploy when the triggering CI run actually succeeded.
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+
+    # FLY_API_TOKEN must be added as a GitHub Actions repo secret before this
+    # workflow can run:  fly tokens create deploy  ->  add as Actions secret.
+    env:
+      FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup flyctl
+        uses: superfly/flyctl-actions/setup-flyctl@master
+
+      - name: Deploy to Fly.io
+        run: flyctl deploy --remote-only

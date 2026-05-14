@@ -1,0 +1,13 @@
+target
+data
+.git
+.github
+.env
+.env.*
+*.pem
+*.key
+coverage
+lcov.info
+*.profraw
+docs
+README.md
