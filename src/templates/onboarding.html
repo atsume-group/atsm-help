@@ -1,0 +1,141 @@
+{% extends "_layout.html" %}
+{% import "_macros.html" as m %}
+{% block title %}オンボーディング — Atsume THE HELP{% endblock %}
+{% block head %}<style>
+.ob-hero-img,.ob-img{width:100%;border-radius:10px;border:1px solid var(--rule);display:block;background:var(--paper-2)}
+.ob-row{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-top:56px}
+.ob-row.flip .ob-txt{order:2}
+.ob-step-n{font-family:'JetBrains Mono',monospace;font-weight:900;font-size:42px;color:var(--accent);line-height:1}
+.ob-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:24px}
+.ob-flow .ph{background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:18px}
+.ob-flow .ph .pn{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent);font-weight:800;letter-spacing:.12em}
+@media (max-width:760px){.ob-row,.ob-row.flip .ob-txt{grid-template-columns:1fr;order:0}.ob-flow{grid-template-columns:1fr 1fr}}
+</style>{% endblock %}
+{% block body %}
+{% call m::portal_nav("") %}
+
+<div class="shell">
+
+<!-- HERO -->
+<section class="section" style="padding-top:48px;padding-bottom:24px">
+  <div class="kicker"><span class="dot dot-a"></span><span>ONBOARDING · 新人ワーカー向けガイド</span></div>
+  <div class="ob-row" style="margin-top:24px">
+    <div class="ob-txt">
+      <h1 class="hero-h">ようこそ。<br><span class="ac">Atsume THE HELP</span> へ。</h1>
+      <p class="lead" style="margin-top:20px;max-width:34em">
+        ここはIoT機器のキッティング（組立・検査）を支える社内システムです。<br>
+        紙のマニュアルはありません。スマホ1台で、誰でも同じ品質で作業できます。
+      </p>
+      <p class="lead" style="margin-top:12px;max-width:34em;color:var(--mute);font-size:16px">
+        初日の方も、このページを読めば5分で始められます。
+      </p>
+      <div style="display:flex;gap:10px;margin-top:24px;flex-wrap:wrap">
+        <a href="#start" class="btn btn-a btn-lg">使い方を見る ↓</a>
+        <a href="/pin" class="btn btn-lg" style="color:var(--ink);border-color:var(--rule-2)">マニュアルを開く →</a>
+      </div>
+    </div>
+    <div><img class="ob-hero-img" src="/static/onboarding/welcome.jpg" alt="静電気対策のリストバンドを着けて、清潔に整理されたキッティング作業台に向かう作業者" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- WHAT IT IS -->
+<section class="section" style="padding-top:40px;padding-bottom:24px">
+  <div class="kicker"><span>このシステムでできること</span></div>
+  <h2 class="sect-h">「迷わない・抜けない・残る」を仕組みで。</h2>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:20px">
+    <div class="surface p6">
+      <p class="eyebrow" style="color:var(--accent)">迷わない</p>
+      <p class="body" style="margin-top:8px">全工程が写真付きの手順書に。あなたのレベルに合わせて3つの表示から選べます。</p>
+    </div>
+    <div class="surface p6">
+      <p class="eyebrow" style="color:var(--accent)">抜けない</p>
+      <p class="body" style="margin-top:8px">28項目すべてにチェックが入るまで「出荷OK」は押せません（ポカヨケ）。</p>
+    </div>
+    <div class="surface p6">
+      <p class="eyebrow" style="color:var(--accent)">残る</p>
+      <p class="body" style="margin-top:8px">誰が・いつ・どのSNに何をしたか、写真とともに記録されます。あなたの作業実績にもなります。</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO USE -->
+<section id="start" class="section" style="padding-top:48px;padding-bottom:24px">
+  <div class="kicker"><span>HOW TO USE · 使い方は3ステップ</span></div>
+  <h2 class="sect-h">スマホ1台で、こう動きます。</h2>
+
+  <div class="ob-row">
+    <div class="ob-txt">
+      <p class="ob-step-n">01</p>
+      <h3 class="sub-h" style="margin-top:8px">PIN でログイン</h3>
+      <p class="body" style="margin-top:8px">現場で共有されている PIN を入力してマニュアルを開きます。Phase 1 からは、自分専用の PIN（または QR 社員証）でのログインになります。</p>
+    </div>
+    <div><img class="ob-img" src="/static/onboarding/scan.jpg" alt="スマホでIoT機器のバーコードラベルを読み取っている様子、アプリ画面が光っている" loading="lazy"></div>
+  </div>
+
+  <div class="ob-row flip">
+    <div><img class="ob-img" src="/static/onboarding/manual.jpg" alt="作業台に立てかけたスマホに、写真付きのステップ手順書が表示されている" loading="lazy"></div>
+    <div class="ob-txt">
+      <p class="ob-step-n">02</p>
+      <h3 class="sub-h" style="margin-top:8px">マニュアルを見ながら作業</h3>
+      <p class="body" style="margin-top:8px">KIT ごとの手順書を、写真を見ながら1工程ずつ進めます。各ステップには「写真が必要か」が表示され、必要な工程では撮影してから次へ進みます。</p>
+    </div>
+  </div>
+
+  <div class="ob-row">
+    <div class="ob-txt">
+      <p class="ob-step-n">03</p>
+      <h3 class="sub-h" style="margin-top:8px">自分に合う表示を選ぶ</h3>
+      <p class="body" style="margin-top:8px">同じ手順書を <strong>3つのレイアウト</strong>で読めます。<br>
+        <strong>ステップ</strong>＝新人向け・1工程ずつ大きく／<strong>記事</strong>＝事前学習・復習向け／<strong>一覧</strong>＝ベテランの確認用。<br>
+        選択はスマホに記憶されます。</p>
+    </div>
+    <div><img class="ob-img" src="/static/onboarding/layouts.jpg" alt="同じマニュアルを3つの異なるレイアウトで表示した3台のスマホ画面" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- KITTING FLOW -->
+<section class="section" style="padding-top:48px;padding-bottom:24px">
+  <div class="kicker"><span>KITTING FLOW · キッティングの流れ</span></div>
+  <h2 class="sect-h">4フェーズ・28ステップ。標準17分。</h2>
+  <p class="sect-sub">KIT-A1（IoT Hub Box）の場合。フェーズが進むごとに、できることが積み上がります。</p>
+  <div class="ob-flow">
+    <div class="ph"><p class="pn">PHASE 1 · 4分</p><p style="font-weight:800;margin-top:6px">準備</p><p class="caption" style="font-size:12px;margin-top:4px">作業エリア・部材・SN スキャン</p></div>
+    <div class="ph"><p class="pn">PHASE 2 · 5分</p><p style="font-weight:800;margin-top:6px">物理組み立て</p><p class="caption" style="font-size:12px;margin-top:4px">本体・ケーブル・緩衝材の収納</p></div>
+    <div class="ph"><p class="pn">PHASE 3 · 6分</p><p style="font-weight:800;margin-top:6px">ソフト導入</p><p class="caption" style="font-size:12px;margin-top:4px">ファーム書込・キー注入・ラベル</p></div>
+    <div class="ph"><p class="pn">PHASE 4 · 2分</p><p style="font-weight:800;margin-top:6px">最終検査</p><p class="caption" style="font-size:12px;margin-top:4px">本締め・重量・撮影・出荷OK</p></div>
+  </div>
+</section>
+
+<!-- POKA-YOKE -->
+<section class="section" style="padding-top:48px;padding-bottom:24px">
+  <div class="ob-row">
+    <div><img class="ob-img" src="/static/onboarding/pokayoke.jpg" alt="28個のチェックボックスのリスト、最後の1つが未チェックで出荷OKスタンプが薄く表示されている — 品質ゲートの概念" loading="lazy"></div>
+    <div class="ob-txt">
+      <div class="kicker"><span>POKA-YOKE · なぜ全部チェックするのか</span></div>
+      <h2 class="sect-h" style="font-size:34px">1つでも抜けたら、出荷できません。</h2>
+      <p class="body" style="margin-top:12px">28項目すべてにチェックが入って初めて、その個体（SN）は <code class="mono" style="color:var(--pos)">ship_ready</code> になります。<br>
+        これは「あなたを疑う」仕組みではなく、<strong>あなたを守る</strong>仕組みです。後から「誰のミスか」を探されることがなくなり、記録がそのまま「ちゃんとやった証拠」になります。</p>
+      <p class="body" style="margin-top:10px;color:var(--mute)">どうしても工程を飛ばす必要があるときは、必ず二人承認＋記録の例外申請を通します。勝手な抜け道はありません。</p>
+    </div>
+  </div>
+</section>
+
+<!-- DONE / CTA -->
+<section class="section" style="padding-top:48px;padding-bottom:64px;border-bottom:0">
+  <div class="ob-row flip">
+    <div class="ob-txt">
+      <div class="kicker"><span>READY · 準備完了</span></div>
+      <h2 class="sect-h" style="font-size:34px">これで、始められます。</h2>
+      <p class="body" style="margin-top:12px">困ったら現場リーダーへ。15分以上手が止まると、システムが自動でリーダーに知らせます（声を上げる前に気づいてもらえます）。</p>
+      <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap">
+        <a href="/pin" class="btn btn-a btn-lg">マニュアルを開く →</a>
+        <a href="/" class="btn btn-lg" style="color:var(--ink);border-color:var(--rule-2)">企画ページを見る</a>
+      </div>
+    </div>
+    <div><img class="ob-img" src="/static/onboarding/done.jpg" alt="完成した箱入りIoT製品が出荷エリアへ運ばれ、緑のチェックマークが付いている — 達成感" loading="lazy"></div>
+  </div>
+</section>
+
+</div>
+{% call m::site_footer() %}
+{% endblock %}

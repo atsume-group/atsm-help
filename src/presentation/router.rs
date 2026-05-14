@@ -15,6 +15,7 @@ use tower_http::services::ServeDir;
 use crate::presentation::{
     admin, health, landing,
     middleware::{security_headers, trace_id},
+    onboarding,
     phase0::{manual_view, pin_gate},
     phase1,
     state::AppState,
@@ -29,6 +30,8 @@ pub fn build(state: AppState) -> Router {
     Router::new()
         // Public — project brief / landing.
         .route("/", get(landing::index))
+        // Public — new-worker onboarding guide.
+        .route("/onboarding", get(onboarding::index))
         // Operational.
         .route("/healthz", get(health::healthz))
         .route("/readyz", get(health::readyz))

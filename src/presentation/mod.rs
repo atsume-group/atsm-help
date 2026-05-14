@@ -8,6 +8,7 @@ pub mod health;
 pub mod landing;
 pub mod metrics;
 pub mod middleware;
+pub mod onboarding;
 pub mod phase0;
 pub mod phase1;
 pub mod router;
