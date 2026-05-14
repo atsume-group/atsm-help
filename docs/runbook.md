@@ -1,6 +1,6 @@
 # Operations Runbook — Atsume THE HELP / Kitting OS
 
-Target: on-call engineer. Fly app: **`atsm-help`**, primary region **`hnd`**.
+Target: on-call engineer. Fly app: **`atsm-help`**, primary region **`nrt`** (Tokyo).
 All commands assume `flyctl` is authenticated (`fly auth login`) and you are in
 the `kitting-system/` directory (where `fly.toml` lives).
 
@@ -115,16 +115,17 @@ Symptoms: a merged manual PR is not reflected; GitHub shows failed deliveries.
 4. Manual fallback: `fly ssh console`, `cd /data/manuals && git pull`, then
    restart the machine to re-parse `manifest.toml`.
 
-### Region outage (HND)
+### Region outage (nrt / Tokyo)
 
-1. `fly status` — confirm all machines in `hnd` are down.
+1. `fly status` — confirm all machines in `nrt` are down.
 2. `fly platform status` / Fly status page — confirm it is a regional outage.
-3. Scale into a fallback region (NRT is the planned secondary):
+3. Scale into a fallback region (`hkg` Hong Kong or `sin` Singapore are the
+   nearest options):
    ```bash
-   fly scale count 1 --region nrt
+   fly scale count 1 --region hkg
    fly status
    ```
-4. Fly Postgres replication / failover is managed at the Postgres-app level —
-   promote a replica there if the primary's region is affected.
-5. When HND recovers: `fly scale count 1 --region hnd` and scale the temporary
-   NRT machine back down.
+4. Managed Postgres failover is handled by Fly at the cluster level — see
+   `fly mpg` and the cluster dashboard if the primary region is affected.
+5. When `nrt` recovers: `fly scale count 1 --region nrt` and scale the
+   temporary fallback machine back down.

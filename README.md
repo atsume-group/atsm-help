@@ -35,7 +35,7 @@ Phases ship from one binary:
 | Logging | `tracing` + `tracing-subscriber` (JSON output) |
 | Frontend | htmx 1.9 + `bold.css` / `portal.css` |
 | Auth | Argon2id PIN hashing |
-| Infra | Fly.io (HND primary region, Fly Postgres) |
+| Infra | Fly.io (`nrt` / Tokyo primary region, Managed Postgres) |
 
 ## Architecture
 
@@ -98,7 +98,7 @@ Coverage targets: domain layer ≥ 90%, application layer ≥ 70%
 
 ## Deploy
 
-Production runs on Fly.io in the HND region as Fly app `atsm-help`.
+Production runs on Fly.io in the `nrt` (Tokyo) region as Fly app `atsm-help`.
 Deploy is `fly deploy`; secrets are injected with `fly secrets set` and are never
 committed. The full deploy, rollback, secret-rotation, and incident-response
 procedures are in [`docs/runbook.md`](docs/runbook.md).

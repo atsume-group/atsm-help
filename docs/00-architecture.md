@@ -14,7 +14,7 @@
 | 4 | マニュアル本文 | **G2案：別 GitHub リポジトリ + 起動時 clone + Webhook reload** |
 | 5 | 画像 | マニュアル画像 = `kitting-manuals` リポジトリ同梱、作業時写真証跡 = Fly Volume（DB は sha256 と相対パスのみ保持） |
 | 6 | マルチテナント | `tenant_id` を最初から全テーブルに仕込む（Phase 3 で SaaS 化しても DDL 変更不要） |
-| 7 | リージョン | HND プライマリ、Phase 2 から NRT 増設 |
+| 7 | リージョン | NRT（東京）プライマリ、Phase 2 から NRT 増設 |
 | 8 | ライブラリ | Axum + Askama + SQLx + tracing + PostgreSQL でロック |
 
 ---
@@ -276,7 +276,7 @@ live for workers
 - 認証は B 案（PIN 主軸、QR は補助）
 - マニュアルは G2 案（別 GitHub repo + Webhook reload）
 - マルチテナント対応の DDL を最初から
-- HND プライマリ、PG は Fly Postgres、写真は Fly Volume
+- NRT（東京）プライマリ、PG は Fly Postgres、写真は Fly Volume
 
 ---
 

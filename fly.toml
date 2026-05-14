@@ -3,16 +3,17 @@
 #
 # Secrets are NOT stored here. Set them once per environment with:
 #   fly secrets set \
-#     DATABASE_URL=postgres://...        \
-#     COOKIE_KEY="$(openssl rand -base64 64)"  \
-#     PIN_PEPPER="$(openssl rand -base64 32)"  \
+#     COOKIE_KEY="$(openssl rand -hex 64)"   \  # hex — config.rs hex-decodes it
+#     PIN_PEPPER="$(openssl rand -hex 32)"   \  # hex
 #     WEBHOOK_SECRET="$(openssl rand -hex 32)" \
-#     INITIAL_TENANT_PIN=...             \
-#     MANUAL_GIT_URL=https://github.com/atsume-group/kitting-manuals.git
+#     INITIAL_TENANT_PIN=...                 \
+#     MANUAL_GIT_URL=https://<token>@github.com/atsume-group/kitting-manuals.git
+#   DATABASE_URL is set automatically by `fly mpg attach`.
 # ─────────────────────────────────────────────────────────────────────────────
 
 app            = "atsm-help"
-primary_region = "hnd"
+# Fly's Tokyo region is `nrt` (the source docs' "HND" is not a Fly region code).
+primary_region = "nrt"
 
 [build]
   dockerfile = "Dockerfile"
