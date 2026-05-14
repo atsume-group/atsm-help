@@ -126,7 +126,7 @@ What *is* done is substantial: the app is **deployed, live, multi-machine, and e
 ## Required follow-ups (carry into the next sprint)
 
 1. **Rotate** the Fly API token that was pasted in chat (`fly tokens revoke`).
-2. **Change** `INITIAL_TENANT_PIN` from the temporary `996532` to a real value: `fly secrets set INITIAL_TENANT_PIN=…`.
+2. **Change** `INITIAL_TENANT_PIN` from its current temporary value to a real one: `fly secrets set INITIAL_TENANT_PIN=…`. (Never commit the PIN value — keep it only in `fly secrets`.)
 3. **Replace** `MANUAL_GIT_URL`'s embedded personal `gh` token with a fine-grained read-only deploy token for `kitting-manuals`.
 4. Point `atsume.help` DNS at the app (`A → 66.241.124.192`, `AAAA → 2a09:8280:1::115:cf61:1`) and `fly certs check atsume.help`.
 5. Add `FLY_API_TOKEN` to the `atsm-help` repo's GitHub Actions secrets so `deploy.yml` works.
