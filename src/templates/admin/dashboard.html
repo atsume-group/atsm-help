@@ -1,14 +1,17 @@
 {% extends "_layout.html" %}
 {% import "_macros.html" as m %}
 {% block title %}生産管理 — Atsume THE HELP{% endblock %}
-{% block head %}<link rel="stylesheet" href="/static/production.css">{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/production.css">
+<link rel="stylesheet" href="/static/admin-tour.css">{% endblock %}
 {% block body %}
 {% call m::portal_nav("admin") %}
 
 <div class="shell">
 
 <!-- ──────── HERO + STATUS ──────── -->
-<section class="section" style="padding-top:40px;padding-bottom:48px">
+<section class="section" style="padding-top:40px;padding-bottom:48px"
+  data-tour-title="① 今日の生産を1分で把握"
+  data-tour-body="このダッシュボードのデモへようこそ。一番上の5マスが「完了/目標・仕掛中・滞留・品質・出荷ブロック」。朝この帯だけ見れば、今日が順調か・どこに介入が要るかが分かります。">
   <div class="flex jb ic mb4" style="flex-wrap:wrap;gap:16px">
     <div>
       <div class="kicker"><span class="dot dot-a"></span><span>PRODUCTION CONTROL · 生産管理</span></div>
@@ -20,6 +23,7 @@
         <button type="button">SHIFT B</button>
         <button type="button">WEEK</button>
       </div>
+      <button class="btn btn-lg tour-launch" type="button" data-tour-launch>🧭 デモツアー</button>
       <button class="btn btn-lg" type="button">CSVエクスポート</button>
     </div>
   </div>
@@ -62,7 +66,9 @@
 </section>
 
 <!-- ──────── TODAY'S DECISIONS ──────── -->
-<section class="section" style="padding-top:48px;padding-bottom:48px">
+<section class="section" style="padding-top:48px;padding-bottom:48px"
+  data-tour-title="② 今日処理すべき判断は3件だけ"
+  data-tour-body="システムが「放置すると目標を割り込む」事項だけを抽出し、時刻と担当者付きで提示します。管理者は全部を見るのではなく、ここに出た数件をさばくのが仕事になります。">
   <div class="kicker"><span>TODAY'S DECISIONS · 今日の判断ポイント</span></div>
   <h2 class="sect-h">この3件、午前中に処理。</h2>
   <p class="sect-sub">放置すれば本日の320台目標を割り込む可能性がある事項。担当者には自動通知済。完了したらチェックして閉じる。</p>
@@ -87,7 +93,9 @@
 </section>
 
 <!-- ──────── LIVE FLOOR ──────── -->
-<section class="section" style="padding-top:48px;padding-bottom:48px">
+<section class="section" style="padding-top:48px;padding-bottom:48px"
+  data-tour-title="③ 仕掛中のSNがライブで並ぶ"
+  data-tour-body="いまフロアで進行中の全SNを、滞留リスクの高い順に並べています。赤＝品質フラグ、橙＝15分以上の停滞。作業者がスマホでチェックするたび、この行がリアルタイムに動きます。">
   <div class="flex jb ie mb3" style="flex-wrap:wrap;gap:12px">
     <div>
       <div class="kicker"><span>LIVE FLOOR · 仕掛中 SN 一覧</span></div>
@@ -192,8 +200,108 @@
   </div>
 </section>
 
+<!-- ──────── WORKER PHONE VIEW + 初期オンボーディング ──────── -->
+<section class="section" style="padding-top:48px;padding-bottom:48px"
+  data-tour-title="④ 数字の出どころ＝作業者のスマホ"
+  data-tour-body="左のスマホ画面が、現場の作業者が実際に見ているもの。右の5ステップは新しく入った作業者が初日にやること。上のダッシュボードの数字は、すべてこのチェックの積み上がりです。">
+  <div class="kicker"><span>WORKER VIEW · 作業者スマホ画面</span></div>
+  <h2 class="sect-h">現場ではこう使われている。</h2>
+  <p class="sect-sub">上の数字は、作業者がスマホで進めるチェックの積み上がりです。新しく入った作業者は、下の5ステップで初日から動けます（管理者向けの導入説明用）。</p>
+
+  <div class="worker-grid" style="display:grid;grid-template-columns:340px 1fr;gap:48px;align-items:start;margin-top:24px">
+
+    <!-- phone mockup — what the worker sees -->
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="phone-status">
+          <span>09:42</span>
+          <div class="right">
+            <span>5G</span>
+            <span style="display:inline-block;width:18px;height:9px;border:1.5px solid var(--ink);border-radius:2px;position:relative">
+              <span style="position:absolute;left:1px;top:1px;bottom:1px;right:6px;background:var(--ink)"></span>
+            </span>
+          </div>
+        </div>
+
+        <div style="padding:8px 18px 12px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--rule);background:var(--paper)">
+          <span class="mono" style="font-size:9px;color:var(--mute);letter-spacing:.15em">HELP</span>
+          <span style="font-size:11px;font-weight:900;letter-spacing:.04em;flex:1">KIT-A1 組立</span>
+          <span class="dot dot-a"></span>
+          <span class="mono" style="font-size:9px;color:var(--pos);font-weight:800">LIVE</span>
+        </div>
+
+        <div style="padding:14px 18px 10px;border-bottom:1px solid var(--rule);background:var(--paper-2)">
+          <p style="font-size:9px;letter-spacing:.18em;color:var(--mute);font-weight:700;margin-bottom:4px">CURRENT SERIAL</p>
+          <div class="flex ic jb">
+            <p class="mono" style="font-size:22px;font-weight:800;color:var(--accent);letter-spacing:.04em">SN-001</p>
+            <span class="tag tag-pos" style="font-size:9px">PHASE 2/4</span>
+          </div>
+          <p style="font-size:10.5px;color:var(--mute);margin-top:4px;font-weight:600">作業者: w-0042 田中 ／ 開始 09:28</p>
+        </div>
+
+        <div style="padding:14px 18px 0">
+          <p style="font-size:9px;letter-spacing:.18em;color:var(--accent);font-weight:700;margin-bottom:6px">STEP 14 / 28</p>
+          <p style="font-size:14px;font-weight:900;line-height:1.35;margin-bottom:10px">本体をボックスに固定<br>（緩衝材 上下に挿入）</p>
+        </div>
+
+        <div style="padding:0 18px 4px;display:flex;flex-direction:column;gap:8px;flex:1;overflow-y:auto">
+          <label class="kb done"><span class="kb-box"></span><div class="kb-body"><p class="kb-t">底面緩衝材を所定位置に</p><p class="kb-d">ロゴ刻印 下向き</p></div></label>
+          <label class="kb done"><span class="kb-box"></span><div class="kb-body"><p class="kb-t">本体をボックスに固定</p><p class="kb-d">📷 撮影してSNに紐付け</p></div></label>
+          <label class="kb"><span class="kb-box"></span><div class="kb-body"><p class="kb-t">上下緩衝材の位置確認</p><p class="kb-d">動かないか目視で確認</p></div></label>
+          <label class="kb"><span class="kb-box"></span><div class="kb-body"><p class="kb-t">STEP完了をサーバへ送信</p><p class="kb-d">⚡ ライブ同期</p></div></label>
+        </div>
+
+        <div style="padding:10px 18px 18px;border-top:1px solid var(--rule);background:var(--paper-2)">
+          <div class="flex jb ic mb2">
+            <span style="font-size:10px;font-weight:700;color:var(--mute);letter-spacing:.1em">PROGRESS</span>
+            <span class="mono" style="font-size:11px;font-weight:800;color:var(--accent)">14 / 28</span>
+          </div>
+          <div class="pb" style="height:6px"><div class="pb-fill" style="width:50%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 初期オンボーディング — how a worker uses the tool -->
+    <div>
+      <p class="eyebrow" style="color:var(--accent)">初期オンボーディング · 作業者が初日にやること</p>
+      <div style="display:flex;flex-direction:column;gap:18px;margin-top:16px">
+        <div style="display:grid;grid-template-columns:42px 1fr;gap:16px">
+          <div class="mono" style="font-weight:900;color:var(--accent);font-size:18px">01</div>
+          <div><h3 class="sub-h">PIN でログイン</h3><p class="body">現場共通 PIN（Phase 1 からは個人 PIN / QR 社員証）でマニュアルを開く。</p></div>
+        </div>
+        <div style="display:grid;grid-template-columns:42px 1fr;gap:16px">
+          <div class="mono" style="font-weight:900;color:var(--accent);font-size:18px">02</div>
+          <div><h3 class="sub-h">SN をスキャン</h3><p class="body">本日割当のシリアルを読み取ると、作業者IDが自動で紐付く。以降の記録はすべてこのSNに積み上がる。</p></div>
+        </div>
+        <div style="display:grid;grid-template-columns:42px 1fr;gap:16px">
+          <div class="mono" style="font-weight:900;color:var(--accent);font-size:18px">03</div>
+          <div><h3 class="sub-h">手順を見て、チェック</h3><p class="body">写真付きの手順を1工程ずつ。📷 が必要な工程は撮影してから次へ。スマホでチェックすると、この画面の数字が即座に動く。</p></div>
+        </div>
+        <div style="display:grid;grid-template-columns:42px 1fr;gap:16px">
+          <div class="mono" style="font-weight:900;color:var(--accent);font-size:18px">04</div>
+          <div><h3 class="sub-h">滞留したら自動で気づく</h3><p class="body">15分以上手が止まると、本人が声を上げる前にリーダーへ通知。新人ほど早くフォローが届く。</p></div>
+        </div>
+        <div style="display:grid;grid-template-columns:42px 1fr;gap:16px">
+          <div class="mono" style="font-weight:900;color:var(--accent);font-size:18px">05</div>
+          <div><h3 class="sub-h">28 / 28 で「出荷OK」</h3><p class="body">全項目チェック済で初めて <code class="mono" style="color:var(--pos)">ship_ready</code>。抜け道なし。完了SNは作業実績として残る。</p></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:24px;flex-wrap:wrap">
+        <a href="/admin/worker" class="btn btn-a">作業者画面（デモ）を触ってみる →</a>
+        <a href="/onboarding" class="btn" target="_blank" rel="noopener">オンボーディングガイド →</a>
+        <a href="/m" class="btn" target="_blank" rel="noopener">マニュアル現物を見る →</a>
+      </div>
+      <p class="caption" style="font-size:12px;margin-top:14px;color:var(--mute)">
+        ※ 上のスマホ画面は代表イメージ。実機ではチェックを押すたびにこのダッシュボードへライブ同期されます（Phase 1）。
+      </p>
+    </div>
+  </div>
+</section>
+
 <!-- ──────── THROUGHPUT + KIT MIX ──────── -->
-<section class="section" style="padding-top:48px;padding-bottom:48px">
+<section class="section" style="padding-top:48px;padding-bottom:48px"
+  data-tour-title="⑤ 時間帯別の進み具合とKIT構成"
+  data-tour-body="左は1時間ごとの完了数（目標に届かない時間帯は赤）。右は本日のKIT内訳と、終業時点の部材残予測。「USB-C 残32本 ▲」のように、足りなくなる部材が先に分かります。">
   <div class="tp-grid" style="display:grid;grid-template-columns:2fr 1fr;gap:32px;align-items:start">
 
     <div class="col-card">
@@ -262,7 +370,9 @@
 </section>
 
 <!-- ──────── WORKERS ──────── -->
-<section class="section" style="padding-top:48px;padding-bottom:48px">
+<section class="section" style="padding-top:48px;padding-bottom:48px"
+  data-tour-title="⑥ 作業者の状況とチームKPI"
+  data-tour-body="稼働中の作業者一覧。新人・滞留中・QC差戻のワーカーには色が付き、早めのフォローを促します。右はチーム全体のKPI（平均サイクル・QC合格率・写真証拠完備率・滞留発生率）。">
   <div class="flex jb ie mb3" style="flex-wrap:wrap;gap:12px">
     <div>
       <div class="kicker"><span>WORKERS · 作業者の状況</span></div>
@@ -316,7 +426,9 @@
 </section>
 
 <!-- ──────── 7-DAY FORECAST ──────── -->
-<section class="section" style="padding-top:48px;padding-bottom:48px">
+<section class="section" style="padding-top:48px;padding-bottom:48px"
+  data-tour-title="⑦ 7日先の需要と能力の差分"
+  data-tour-body="受注（需要）と、このフロアの生産能力の差分。マイナスの日はワーカー追加や残業の判断が要ります。例では5/17（日）が −120台で「要召集」。当日になって慌てないための先読みです。">
   <div class="kicker"><span>7-DAY FORECAST · 来週までの計画</span></div>
   <h2 class="sect-h">需要 vs 生産能力の整合</h2>
   <p class="sect-sub">受注（販売側）と生産能力（このフロア）の差分。マイナスの日はワーカー追加 or 残業判断が必要。<strong style="color:var(--neg)">5/17（土）</strong> の +120台需要が現状能力を超える見込み。</p>
@@ -341,7 +453,9 @@
 </section>
 
 <!-- ──────── 30-DAY TREND ──────── -->
-<section class="section" style="padding-top:48px;padding-bottom:48px;border-bottom:0">
+<section class="section" style="padding-top:48px;padding-bottom:48px;border-bottom:0"
+  data-tour-title="⑧ 30日トレンドで全体像をしめる"
+  data-tour-body="日次出荷台数の30日推移と、月累計・平日平均・ピーク・最低。ツアーは以上です。「🧭 デモツアー」ボタンでいつでも見直せます。実データは Phase 1（チェックリスト稼働）から流入します。">
   <div class="kicker"><span>30-DAY TREND</span></div>
   <h2 class="sect-h">過去30日の出荷数</h2>
   <p class="sect-sub">日次出荷台数の推移。土曜は休業、平日平均 312台、ピーク 380台（5/8）。月累計 7,810台、月末予測 9,860台。</p>
@@ -374,4 +488,5 @@
 
 </div>
 {% call m::site_footer() %}
+<script src="/static/admin-tour.js" defer></script>
 {% endblock %}
