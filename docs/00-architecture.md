@@ -144,7 +144,7 @@ kitting-system/                            ── アプリ本体（このリポ
     └── phase0_view.rs
 
 
-atsume/kitting-manuals/                    ── マニュアル本文（別 GitHub リポジトリ）
+atsume-group/atsm-help-kitting-manuals/                    ── マニュアル本文（別 GitHub リポジトリ）
 └── kits/
     └── kit-a1/
         ├── manifest.toml                  # KIT 仕様 + 28 ステップ定義

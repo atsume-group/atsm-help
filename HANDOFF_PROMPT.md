@@ -95,7 +95,7 @@
 | **ポカヨケ判定** | `domain::poka_yoke::is_ship_ready(unit, all_checks)` 純関数。I/O 依存ゼロ |
 | **認証** | Phase 0 = **テナント共通 PIN**、Phase 1 = **ワーカー個別 PIN（Argon2id）+ QR ID プリフィル**（後付け可） |
 | **マルチテナント** | 全テーブルに `tenant_id` を最初から仕込む（Phase 3 想定で DDL 不変） |
-| **マニュアル本文** | **別 GitHub リポジトリ** `atsume/kitting-manuals` で管理。**起動時 git clone + Webhook で reload** |
+| **マニュアル本文** | **別 GitHub リポジトリ** `atsume-group/atsm-help-kitting-manuals` で管理。**起動時 git clone + Webhook で reload** |
 | **マニュアル改版** | **PR レビュー（2名承認）** が承認・公開ゲート。CODEOWNERS + Branch Protection で機械的に強制 |
 | **写真証拠の保管** | **Fly Volume**（DB は `sha256` と相対 path のみ） |
 | **マニュアル画像** | `kitting-manuals` リポ同梱（PR で一緒に改版） |
@@ -135,7 +135,7 @@
 - [ ] テナント共通 PIN ゲートで認証できる
 - [ ] `/m/:kit/:version` でマニュアルを閲覧できる
 - [ ] **3レイアウト切替**（Step-by-step / Article / Quick Reference）が動く
-- [ ] マニュアル本文は `atsume/kitting-manuals` リポからの起動時 git clone で取得
+- [ ] マニュアル本文は `atsume-group/atsm-help-kitting-manuals` リポからの起動時 git clone で取得
 - [ ] GitHub Webhook（HMAC-SHA256 検証）で `git pull` + reload が動く
 - [ ] `manifest.toml` を Rust でパースして表示できる（28ステップが既存ポータルと同じ内容で表示される）
 - [ ] 全画面が `bold.css` + `portal.css` の既存デザインで描画される
@@ -348,7 +348,7 @@ kitting-system/
 別途、姉妹リポジトリ：
 
 ```
-atsume/kitting-manuals/                 ★ 別 GitHub repo
+atsume-group/atsm-help-kitting-manuals/                 ★ 別 GitHub repo
 ├── kits/
 │   └── kit-a1/
 │       ├── manifest.toml               ★ 28ステップ・写真メタ

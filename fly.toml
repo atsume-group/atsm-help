@@ -7,7 +7,7 @@
 #     PIN_PEPPER="$(openssl rand -hex 32)"   \  # hex
 #     WEBHOOK_SECRET="$(openssl rand -hex 32)" \
 #     INITIAL_TENANT_PIN=...                 \
-#     MANUAL_GIT_URL=https://<token>@github.com/atsume-group/kitting-manuals.git
+#     MANUAL_GIT_URL=https://<token>@github.com/atsume-group/atsm-help-kitting-manuals.git
 #   DATABASE_URL is set automatically by `fly mpg attach`.
 # ─────────────────────────────────────────────────────────────────────────────
 

@@ -127,13 +127,33 @@
 <section id="view-article" class="view-pane"     role="tabpanel" aria-label="Article view"></section>
 <section id="view-ref"     class="view-pane"     role="tabpanel" aria-label="Quick reference"></section>
 
+<!-- ──────── SOURCE REPOS ──────── -->
+<section style="padding:28px 0 8px;border-top:1px solid var(--rule)">
+  <div class="kicker"><span>SOURCE · 参照元 GitHub リポジトリ</span></div>
+  <p class="sect-sub" style="margin-top:8px">このページのコンテンツとシステムの出どころ。両方とも公開リポジトリで全履歴を追跡できます。</p>
+  <div class="src-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px">
+    <a class="surface p5" href="https://github.com/atsume-group/atsm-help-kitting-manuals" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;display:block">
+      <p class="eyebrow" style="color:var(--accent)">MANUAL CONTENT · マニュアル本文</p>
+      <p class="mono" style="font-size:13.5px;font-weight:800;margin-top:6px">atsume-group/atsm-help-kitting-manuals</p>
+      <p class="caption" style="font-size:12.5px;margin-top:6px;line-height:1.65">このマニュアルの {{ total_steps }} ステップ・写真・版数（<span class="mono">{{ manual_ref }}</span>）の出どころ。改版は PR の2名承認 → webhook で自動配信。</p>
+      <p class="mono" style="font-size:11px;color:var(--mute);margin-top:8px">kits/{{ kit_id|lower }}/manifest.toml　→</p>
+    </a>
+    <a class="surface p5" href="https://github.com/atsume-group/atsm-help" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;display:block">
+      <p class="eyebrow" style="color:var(--accent)">APPLICATION · システム本体</p>
+      <p class="mono" style="font-size:13.5px;font-weight:800;margin-top:6px">atsume-group/atsm-help</p>
+      <p class="caption" style="font-size:12.5px;margin-top:6px;line-height:1.65">Atsume THE HELP / Kitting OS のソースコード。Rust + Axum + Askama、4層クリーンアーキテクチャ。</p>
+      <p class="mono" style="font-size:11px;color:var(--mute);margin-top:8px">github.com/atsume-group/atsm-help　→</p>
+    </a>
+  </div>
+</section>
+
 <!-- closing note -->
-<section style="padding:24px 0 64px;border-top:1px solid var(--rule)">
+<section style="padding:20px 0 64px">
   <div class="callout" style="padding:22px 26px;border-left-width:4px">
     <p class="eyebrow mb3" style="color:var(--accent)">PHASE 1 で加わる機能</p>
     <p class="body" style="max-width:64ch;font-size:14.5px">
       この閲覧マニュアルに <strong>SN単位のチェックボックス機能</strong> を被せると Phase 1。{{ total_steps }}項目すべてチェックして初めて <code class="mono" style="color:var(--pos)">ship_ready=true</code> になるポカヨケが動きます。<br>
-      改版はすべて <strong>GitHub kitting-manuals リポジトリ</strong> 経由、<strong>2名承認</strong>でマージされたら webhook で自動公開されます（現在の版：<span class="mono">{{ manual_ref }}</span>）。
+      改版はすべて上記 <strong>atsm-help-kitting-manuals リポジトリ</strong> 経由、<strong>2名承認</strong>でマージされたら webhook で自動公開されます（現在の版：<span class="mono">{{ manual_ref }}</span>）。
     </p>
   </div>
 </section>

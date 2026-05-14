@@ -4,7 +4,7 @@ Serial-traced, poka-yoke kitting workflow system for Atsume Inc.'s IoT / edge-de
 kitting line (~1,000 units/month).
 
 This is the **application repository** (`atsm-help`, GitHub org `atsume-group`).
-Manual content lives in a **separate repository**, [`kitting-manuals`](https://github.com/atsume-group/kitting-manuals),
+Manual content lives in a **separate repository**, [`kitting-manuals`](https://github.com/atsume-group/atsm-help-kitting-manuals),
 which is cloned at startup and hot-reloaded via a GitHub webhook. See
 [`docs/manual-repo-setup.md`](docs/manual-repo-setup.md).
 
@@ -72,7 +72,7 @@ sqlx migrate run                     # applies migrations/0001..0003
 # 3. Manual content
 #    MANUAL_SOURCE=local (the default) reads MANUAL_LOCAL_PATH, which points at
 #    the sibling kitting-manuals checkout (../../kitting-manuals). Clone it there:
-#      git clone https://github.com/atsume-group/kitting-manuals.git ../../kitting-manuals
+#      git clone https://github.com/atsume-group/atsm-help-kitting-manuals.git ../../kitting-manuals
 
 # 4. Run
 cargo run                            # serves on http://0.0.0.0:8080
