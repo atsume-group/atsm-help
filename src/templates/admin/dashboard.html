@@ -1,4 +1,377 @@
-{# Phase 1 skeleton template — not yet wired to a handler struct.
-   Phase 1 will render the admin floor dashboard (the Production.html design):
-   today's throughput, in-progress SNs, stall alerts, worker activity. #}
-<!-- admin/dashboard.html — Phase 1 placeholder -->
+{% extends "_layout.html" %}
+{% import "_macros.html" as m %}
+{% block title %}生産管理 — Atsume THE HELP{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/production.css">{% endblock %}
+{% block body %}
+{% call m::portal_nav("admin") %}
+
+<div class="shell">
+
+<!-- ──────── HERO + STATUS ──────── -->
+<section class="section" style="padding-top:40px;padding-bottom:48px">
+  <div class="flex jb ic mb4" style="flex-wrap:wrap;gap:16px">
+    <div>
+      <div class="kicker"><span class="dot dot-a"></span><span>PRODUCTION CONTROL · 生産管理</span></div>
+      <h1 class="hero-h" style="font-size:48px">2026.05.14 — 木曜 · Floor: Tokyo Bay</h1>
+    </div>
+    <div class="flex g3 ic">
+      <div class="shift-toggle">
+        <button class="on" type="button">SHIFT A</button>
+        <button type="button">SHIFT B</button>
+        <button type="button">WEEK</button>
+      </div>
+      <button class="btn btn-lg" type="button">CSVエクスポート</button>
+    </div>
+  </div>
+  <p class="sect-sub" style="margin-top:8px;max-width:none">
+    今日の生産は <strong style="color:var(--pos)">オントラック</strong>。残73台・予測完了 17:40。介入が必要なのは <strong style="color:var(--warn)">滞留 3件</strong> と <strong style="color:var(--neg)">品質フラグ 1件</strong>。
+  </p>
+  <p class="caption" style="font-size:12px;margin-top:6px;color:var(--mute)">
+    ※ Phase 1 完了後の管理者ダッシュボード。表示値は代表データ — SN・進捗・作業者の実データは Phase 1（チェックリスト稼働）から流入します。
+  </p>
+
+  <!-- BIG STATUS STRIP -->
+  <div class="status-strip" style="grid-template-columns:repeat(5,1fr);margin-top:24px">
+    <div class="status-cell">
+      <p class="l">完了 / 目標</p>
+      <p class="v">247 <span style="font-size:.5em;color:var(--mute);font-weight:700">/ 320</span></p>
+      <div class="pb mt3" style="height:6px"><div class="pb-fill pos" style="width:77%"></div></div>
+      <p class="s">77% · 予測完了 17:40</p>
+    </div>
+    <div class="status-cell">
+      <p class="l">仕掛中 SN</p>
+      <p class="v" style="color:var(--accent)">38</p>
+      <p class="s">14名稼働 · 2.7台/人</p>
+    </div>
+    <div class="status-cell">
+      <p class="l">滞留 ▲</p>
+      <p class="v" style="color:var(--warn)">3</p>
+      <p class="s">15分以上停滞 · 要介入</p>
+    </div>
+    <div class="status-cell">
+      <p class="l">品質フラグ</p>
+      <p class="v" style="color:var(--neg)">1</p>
+      <p class="s">SN-118 · 重量逸脱</p>
+    </div>
+    <div class="status-cell">
+      <p class="l">出荷ブロック</p>
+      <p class="v">0</p>
+      <p class="s">ポカヨケ違反 · 当月累計</p>
+    </div>
+  </div>
+</section>
+
+<!-- ──────── TODAY'S DECISIONS ──────── -->
+<section class="section" style="padding-top:48px;padding-bottom:48px">
+  <div class="kicker"><span>TODAY'S DECISIONS · 今日の判断ポイント</span></div>
+  <h2 class="sect-h">この3件、午前中に処理。</h2>
+  <p class="sect-sub">放置すれば本日の320台目標を割り込む可能性がある事項。担当者には自動通知済。完了したらチェックして閉じる。</p>
+
+  <div class="decision-card">
+    <div class="decision-row">
+      <span class="tm" style="color:var(--neg)">10:00</span>
+      <span class="ti">SN-118 重量逸脱 — Phase 3に差戻すか判断<em>規定 412g±5g に対し 420g。Phase 3のラベル誤貼または部材重複の疑い。当該SNを実機で再検査。</em></span>
+      <span class="who">OPS · 田島</span>
+    </div>
+    <div class="decision-row">
+      <span class="tm" style="color:var(--warn)">10:30</span>
+      <span class="ti">SN-005 滞留22分 — 作業者 w-0033 のサポート要否<em>新人ワーカー初日2件目。Phase 2 step 09で停止中。リーダーが現場で確認。</em></span>
+      <span class="who">FLOOR · 鈴木L</span>
+    </div>
+    <div class="decision-row">
+      <span class="tm" style="color:var(--warn)">11:00</span>
+      <span class="ti">USB-C ケーブル（A4）在庫 残り 32本 — 午後の補充発注<em>本日残73台中、KIT-A1は58台。15本のマージン。1営業日リードタイムで自動発注は走るが、責任者の承認待ち。</em></span>
+      <span class="who">調達 · 中村</span>
+    </div>
+  </div>
+</section>
+
+<!-- ──────── LIVE FLOOR ──────── -->
+<section class="section" style="padding-top:48px;padding-bottom:48px">
+  <div class="flex jb ie mb3" style="flex-wrap:wrap;gap:12px">
+    <div>
+      <div class="kicker"><span>LIVE FLOOR · 仕掛中 SN 一覧</span></div>
+      <h2 class="sect-h">いまフロアで進行中の38台</h2>
+    </div>
+    <div class="flex g3 ic">
+      <span class="mono" style="font-size:11px;color:var(--mute);letter-spacing:.14em">SORTED · STALL RISK ↓</span>
+      <span class="dot dot-a"></span>
+      <span class="mono" style="font-size:11px;color:var(--pos)">UPDATED 09:42:01</span>
+    </div>
+  </div>
+
+  <div class="surface" style="padding:8px 12px 20px;border-radius:8px">
+    <div class="prod-th">
+      <div>SERIAL</div><div>進捗</div><div>STEP</div><div>%</div><div>作業者</div><div>フェーズ</div><div class="tr">状態</div>
+    </div>
+
+    <div class="prod-row" style="background:rgba(255,77,106,.06);border-left:3px solid var(--neg);padding-left:9px">
+      <div><span class="p-sn" style="color:var(--neg)">SN-118</span><br><span class="p-kit">KIT-A1</span></div>
+      <div class="p-bar"><div style="width:100%;background:var(--neg)"></div></div>
+      <span class="p-mn">28/28</span><span class="p-mn" style="color:var(--neg)">100%</span>
+      <span>w-0021 · 山本</span>
+      <span><span class="tag tag-neg" style="font-size:10px">QC-FAIL</span></span>
+      <span class="tr"><span class="mono" style="color:var(--neg);font-weight:800;font-size:11px">重量逸脱 420g</span></span>
+    </div>
+    <div class="prod-row" style="background:rgba(255,153,68,.05);border-left:3px solid var(--warn);padding-left:9px">
+      <div><span class="p-sn" style="color:var(--warn)">SN-005</span><br><span class="p-kit">KIT-A1</span></div>
+      <div class="p-bar"><div style="width:14%;background:var(--warn)"></div></div>
+      <span class="p-mn">4/28</span><span class="p-mn" style="color:var(--warn)">14%</span>
+      <span>w-0033 · 新人</span>
+      <span><span class="tag tag-warn" style="font-size:10px">STALL ▲</span></span>
+      <span class="tr"><span class="mono" style="color:var(--warn);font-weight:800;font-size:11px">22分 停滞</span></span>
+    </div>
+    <div class="prod-row" style="border-left:3px solid var(--warn);padding-left:9px">
+      <div><span class="p-sn" style="color:var(--warn)">SN-004</span><br><span class="p-kit">KIT-A1</span></div>
+      <div class="p-bar"><div style="width:25%;background:var(--warn)"></div></div>
+      <span class="p-mn">7/28</span><span class="p-mn" style="color:var(--warn)">25%</span>
+      <span>w-0027 · 高橋</span>
+      <span><span class="tag tag-warn" style="font-size:10px">STALL ▲</span></span>
+      <span class="tr"><span class="mono" style="color:var(--warn);font-weight:800;font-size:11px">17分 停滞</span></span>
+    </div>
+    <div class="prod-row" style="border-left:3px solid var(--warn);padding-left:9px">
+      <div><span class="p-sn">SN-019</span><br><span class="p-kit">KIT-B2</span></div>
+      <div class="p-bar"><div style="width:42%;background:var(--warn)"></div></div>
+      <span class="p-mn">14/33</span><span class="p-mn">42%</span>
+      <span>w-0011 · 佐藤</span>
+      <span><span class="tag tag-warn" style="font-size:10px">STALL ▲</span></span>
+      <span class="tr"><span class="mono" style="color:var(--warn);font-weight:800;font-size:11px">15分 停滞</span></span>
+    </div>
+    <div class="prod-row" style="background:var(--accent-s);border-left:3px solid var(--accent);padding-left:9px">
+      <div><span class="p-sn" style="color:var(--accent)">SN-001</span><br><span class="p-kit">KIT-A1</span></div>
+      <div class="p-bar"><div style="width:50%"></div></div>
+      <span class="p-mn" style="color:var(--accent)">14/28</span><span class="p-mn" style="color:var(--accent)">50%</span>
+      <span>w-0042 · 田中</span>
+      <span><span class="tag" style="font-size:10px">PHASE 2</span></span>
+      <span class="tr"><span class="tag tag-a" style="font-size:10px">ON-TRACK</span></span>
+    </div>
+    <div class="prod-row">
+      <div><span class="p-sn">SN-002</span><br><span class="p-kit">KIT-A1</span></div>
+      <div class="p-bar"><div style="width:71%"></div></div>
+      <span class="p-mn">20/28</span><span class="p-mn">71%</span>
+      <span>w-0017 · 渡辺</span>
+      <span><span class="tag" style="font-size:10px">PHASE 3</span></span>
+      <span class="tr"><span class="tag tag-pos" style="font-size:10px">OK</span></span>
+    </div>
+    <div class="prod-row">
+      <div><span class="p-sn">SN-003</span><br><span class="p-kit">KIT-A1</span></div>
+      <div class="p-bar"><div style="width:39%;background:var(--info)"></div></div>
+      <span class="p-mn">11/28</span><span class="p-mn">39%</span>
+      <span>w-0008 · 木村</span>
+      <span><span class="tag tag-info" style="font-size:10px">PHASE 2</span></span>
+      <span class="tr"><span class="tag tag-pos" style="font-size:10px">OK</span></span>
+    </div>
+    <div class="prod-row">
+      <div><span class="p-sn">SN-006</span><br><span class="p-kit">KIT-A1</span></div>
+      <div class="p-bar"><div style="width:93%;background:var(--pos)"></div></div>
+      <span class="p-mn">26/28</span><span class="p-mn" style="color:var(--pos)">93%</span>
+      <span>w-0029 · 大田</span>
+      <span><span class="tag tag-pos" style="font-size:10px">PHASE 4</span></span>
+      <span class="tr"><span class="tag tag-pos" style="font-size:10px">SOON</span></span>
+    </div>
+    <div class="prod-row">
+      <div><span class="p-sn">SN-014</span><br><span class="p-kit">KIT-B2</span></div>
+      <div class="p-bar"><div style="width:64%"></div></div>
+      <span class="p-mn">21/33</span><span class="p-mn">64%</span>
+      <span>w-0019 · 林</span>
+      <span><span class="tag" style="font-size:10px">PHASE 3</span></span>
+      <span class="tr"><span class="tag tag-pos" style="font-size:10px">OK</span></span>
+    </div>
+    <div class="prod-row">
+      <div><span class="p-sn">SN-022</span><br><span class="p-kit">KIT-C1</span></div>
+      <div class="p-bar"><div style="width:31%"></div></div>
+      <span class="p-mn">6/19</span><span class="p-mn">31%</span>
+      <span>w-0036 · 加藤</span>
+      <span><span class="tag" style="font-size:10px">PHASE 2</span></span>
+      <span class="tr"><span class="tag tag-pos" style="font-size:10px">OK</span></span>
+    </div>
+
+    <div style="padding:14px 12px 4px;text-align:center">
+      <span class="btn" style="font-size:11px;color:var(--mute)">+ さらに 28件（Phase 1 で実データ表示）</span>
+    </div>
+  </div>
+</section>
+
+<!-- ──────── THROUGHPUT + KIT MIX ──────── -->
+<section class="section" style="padding-top:48px;padding-bottom:48px">
+  <div class="tp-grid" style="display:grid;grid-template-columns:2fr 1fr;gap:32px;align-items:start">
+
+    <div class="col-card">
+      <div class="col-h">
+        <div>
+          <p class="col-t">時間帯別 完了数 — Today</p>
+          <p class="caption" style="font-size:12px;margin-top:2px">目標 40台/h · 実績平均 31台/h</p>
+        </div>
+        <span class="mono" style="font-size:10px;color:var(--mute);letter-spacing:.14em">08:00 — 18:00</span>
+      </div>
+      <div class="hour-grid">
+        <div class="hour-bar" style="height:80px"><div style="height:62%"></div></div>
+        <div class="hour-bar" style="height:80px"><div style="height:78%"></div></div>
+        <div class="hour-bar" style="height:80px"><div style="height:85%"></div></div>
+        <div class="hour-bar" style="height:80px"><div style="height:90%"></div></div>
+        <div class="hour-bar miss" style="height:80px"><div style="height:48%"></div></div>
+        <div class="hour-bar" style="height:80px;opacity:.35"><div style="height:0"></div></div>
+        <div class="hour-bar" style="height:80px;opacity:.25"><div style="height:0"></div></div>
+        <div class="hour-bar" style="height:80px;opacity:.25"><div style="height:0"></div></div>
+        <div class="hour-bar" style="height:80px;opacity:.25"><div style="height:0"></div></div>
+        <div class="hour-bar" style="height:80px;opacity:.25"><div style="height:0"></div></div>
+      </div>
+      <div class="hour-x">
+        <span>08</span><span>09</span><span>10</span><span>11</span><span>12</span>
+        <span style="color:var(--accent)">13</span><span>14</span><span>15</span><span>16</span><span>17</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);margin-top:24px;border:1px solid var(--rule);border-radius:4px;overflow:hidden">
+        <div style="background:var(--bg);padding:12px 16px"><p class="eyebrow mb2" style="font-size:9.5px">PEAK HOUR</p><p class="mono" style="font-size:18px;font-weight:800">11:00</p><p class="caption" style="font-size:11px">36台 完了</p></div>
+        <div style="background:var(--bg);padding:12px 16px"><p class="eyebrow mb2" style="font-size:9.5px">SLOW HOUR</p><p class="mono" style="font-size:18px;font-weight:800;color:var(--neg)">12:00</p><p class="caption" style="font-size:11px">19台（昼休み）</p></div>
+        <div style="background:var(--bg);padding:12px 16px"><p class="eyebrow mb2" style="font-size:9.5px">AVG CYCLE</p><p class="mono" style="font-size:18px;font-weight:800">14:50</p><p class="caption" style="font-size:11px">−12% vs 標準</p></div>
+        <div style="background:var(--bg);padding:12px 16px"><p class="eyebrow mb2" style="font-size:9.5px">残時間</p><p class="mono" style="font-size:18px;font-weight:800;color:var(--accent)">7h 58m</p><p class="caption" style="font-size:11px">@31/h で 246台</p></div>
+      </div>
+    </div>
+
+    <div class="col-card">
+      <div class="col-h">
+        <p class="col-t">本日のKIT構成</p>
+        <span class="mono" style="font-size:10px;color:var(--mute);letter-spacing:.14em">320 台</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div>
+          <div class="flex jb ic mb2"><span style="font-weight:700;font-size:13px"><span class="kit-chip a">KIT-A1</span> IoT Hub Box</span><span class="mono" style="font-weight:800;font-size:13px">200 <span style="color:var(--mute);font-size:11px">/ 63%</span></span></div>
+          <div class="pb" style="height:8px"><div class="pb-fill" style="width:63%"></div></div>
+        </div>
+        <div>
+          <div class="flex jb ic mb2"><span style="font-weight:700;font-size:13px"><span class="kit-chip">KIT-B2</span> Camera Module</span><span class="mono" style="font-weight:800;font-size:13px">80 <span style="color:var(--mute);font-size:11px">/ 25%</span></span></div>
+          <div class="pb" style="height:8px"><div class="pb-fill" style="width:25%;background:var(--info)"></div></div>
+        </div>
+        <div>
+          <div class="flex jb ic mb2"><span style="font-weight:700;font-size:13px"><span class="kit-chip">KIT-C1</span> Sensor Pack</span><span class="mono" style="font-weight:800;font-size:13px">40 <span style="color:var(--mute);font-size:11px">/ 12%</span></span></div>
+          <div class="pb" style="height:8px"><div class="pb-fill" style="width:12%;background:var(--warn)"></div></div>
+        </div>
+      </div>
+      <hr class="hr mt6 mb4">
+      <p class="eyebrow mb3">部材残（本日終了時の予測）</p>
+      <table class="tbl-clean" style="font-size:13px">
+        <tbody>
+          <tr><td><span class="mono">USB-C × 1m</span></td><td class="tr mn t-warn">残 32本 ▲</td></tr>
+          <tr><td><span class="mono">PSU 5V/3A</span></td><td class="tr mn t-pos">残 412本</td></tr>
+          <tr><td><span class="mono">BOX-A1</span></td><td class="tr mn t-pos">残 188</td></tr>
+          <tr><td><span class="mono">LBL-SN-A1</span></td><td class="tr mn t-pos">残 644枚</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ──────── WORKERS ──────── -->
+<section class="section" style="padding-top:48px;padding-bottom:48px">
+  <div class="flex jb ie mb3" style="flex-wrap:wrap;gap:12px">
+    <div>
+      <div class="kicker"><span>WORKERS · 作業者の状況</span></div>
+      <h2 class="sect-h">14名稼働中</h2>
+    </div>
+    <span class="mono" style="font-size:11px;color:var(--mute);letter-spacing:.14em">外部ワーカー 8 · 社員 6</span>
+  </div>
+  <p class="sect-sub">本日稼働中のワーカー。新人と滞留中のワーカーは早めにフォロー。完了SNはそのまま作業者に紐付いて履歴化される（Phase 1）。</p>
+
+  <div class="wkr-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+    <div class="col-card">
+      <div class="wkr"><span class="av">田</span><div><div style="font-weight:800;font-size:13.5px">田中 雄一</div><div class="mono" style="font-size:10.5px;color:var(--accent);letter-spacing:.04em">w-0042 · 外部</div></div><span class="mono tr_" style="font-weight:800">7</span><span class="tag tag-a" style="font-size:9px">FOCUS</span></div>
+      <div class="wkr"><span class="av">渡</span><div><div style="font-weight:800;font-size:13.5px">渡辺 美咲</div><div class="mono" style="font-size:10.5px;color:var(--mute);letter-spacing:.04em">w-0017 · 社員</div></div><span class="mono tr_" style="font-weight:800">11</span><span class="tag tag-pos" style="font-size:9px">TOP</span></div>
+      <div class="wkr"><span class="av">大</span><div><div style="font-weight:800;font-size:13.5px">大田 翔</div><div class="mono" style="font-size:10.5px;color:var(--mute);letter-spacing:.04em">w-0029 · 外部</div></div><span class="mono tr_" style="font-weight:800">9</span><span class="tag tag-pos" style="font-size:9px">OK</span></div>
+      <div class="wkr"><span class="av info">木</span><div><div style="font-weight:800;font-size:13.5px">木村 葵</div><div class="mono" style="font-size:10.5px;color:var(--mute);letter-spacing:.04em">w-0008 · 社員</div></div><span class="mono tr_" style="font-weight:800">8</span><span class="tag tag-pos" style="font-size:9px">OK</span></div>
+      <div class="wkr" style="border-bottom:0"><span class="av">林</span><div><div style="font-weight:800;font-size:13.5px">林 哲也</div><div class="mono" style="font-size:10.5px;color:var(--mute);letter-spacing:.04em">w-0019 · 外部</div></div><span class="mono tr_" style="font-weight:800">6</span><span class="tag tag-pos" style="font-size:9px">OK</span></div>
+    </div>
+    <div class="col-card">
+      <div class="wkr"><span class="av warn">高</span><div><div style="font-weight:800;font-size:13.5px">高橋 真</div><div class="mono" style="font-size:10.5px;color:var(--warn);letter-spacing:.04em">w-0027 · 外部 · 滞留</div></div><span class="mono tr_" style="font-weight:800;color:var(--warn)">3</span><span class="tag tag-warn" style="font-size:9px">STALL</span></div>
+      <div class="wkr"><span class="av warn">新</span><div><div style="font-weight:800;font-size:13.5px">新人 健司</div><div class="mono" style="font-size:10.5px;color:var(--warn);letter-spacing:.04em">w-0033 · 外部 · 初日</div></div><span class="mono tr_" style="font-weight:800;color:var(--warn)">1</span><span class="tag tag-warn" style="font-size:9px">NEW</span></div>
+      <div class="wkr"><span class="av neg">山</span><div><div style="font-weight:800;font-size:13.5px">山本 啓介</div><div class="mono" style="font-size:10.5px;color:var(--neg);letter-spacing:.04em">w-0021 · 外部 · QC差戻</div></div><span class="mono tr_" style="font-weight:800">5</span><span class="tag tag-neg" style="font-size:9px">QC</span></div>
+      <div class="wkr"><span class="av">佐</span><div><div style="font-weight:800;font-size:13.5px">佐藤 大輔</div><div class="mono" style="font-size:10.5px;color:var(--mute);letter-spacing:.04em">w-0011 · 社員</div></div><span class="mono tr_" style="font-weight:800">7</span><span class="tag" style="font-size:9px">OK</span></div>
+      <div class="wkr" style="border-bottom:0"><span class="av">加</span><div><div style="font-weight:800;font-size:13.5px">加藤 千秋</div><div class="mono" style="font-size:10.5px;color:var(--mute);letter-spacing:.04em">w-0036 · 外部</div></div><span class="mono tr_" style="font-weight:800">6</span><span class="tag tag-pos" style="font-size:9px">OK</span></div>
+    </div>
+    <div class="col-card">
+      <p class="eyebrow mb4">レーダー · 本日のチームKPI</p>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div>
+          <div class="flex jb ic mb2"><span class="caption" style="font-size:12px">平均サイクル</span><span class="mono" style="font-weight:800">14m50s</span></div>
+          <div class="pb" style="height:6px"><div class="pb-fill pos" style="width:88%"></div></div>
+          <p class="caption" style="font-size:11px;margin-top:4px;color:var(--pos)">標準17min比 −12%</p>
+        </div>
+        <div>
+          <div class="flex jb ic mb2"><span class="caption" style="font-size:12px">QC合格率</span><span class="mono" style="font-weight:800;color:var(--pos)">98.4%</span></div>
+          <div class="pb" style="height:6px"><div class="pb-fill pos" style="width:98%"></div></div>
+          <p class="caption" style="font-size:11px;margin-top:4px;color:var(--mute)">月平均 97.8%</p>
+        </div>
+        <div>
+          <div class="flex jb ic mb2"><span class="caption" style="font-size:12px">写真証拠完備率</span><span class="mono" style="font-weight:800;color:var(--pos)">100%</span></div>
+          <div class="pb" style="height:6px"><div class="pb-fill pos" style="width:100%"></div></div>
+          <p class="caption" style="font-size:11px;margin-top:4px;color:var(--mute)">全SN完備</p>
+        </div>
+        <div>
+          <div class="flex jb ic mb2"><span class="caption" style="font-size:12px">滞留発生率</span><span class="mono" style="font-weight:800;color:var(--warn)">7.9%</span></div>
+          <div class="pb" style="height:6px"><div class="pb-fill warn" style="width:7.9%"></div></div>
+          <p class="caption" style="font-size:11px;margin-top:4px;color:var(--warn)">月平均 5.2% · 要注意</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────── 7-DAY FORECAST ──────── -->
+<section class="section" style="padding-top:48px;padding-bottom:48px">
+  <div class="kicker"><span>7-DAY FORECAST · 来週までの計画</span></div>
+  <h2 class="sect-h">需要 vs 生産能力の整合</h2>
+  <p class="sect-sub">受注（販売側）と生産能力（このフロア）の差分。マイナスの日はワーカー追加 or 残業判断が必要。<strong style="color:var(--neg)">5/17（土）</strong> の +120台需要が現状能力を超える見込み。</p>
+
+  <table class="tbl-clean">
+    <thead><tr><th style="width:130px">日付</th><th style="width:90px">曜日</th><th>需要</th><th>生産能力</th><th>差分</th><th>担当</th><th class="tr">判断</th></tr></thead>
+    <tbody>
+      <tr><td class="mn">05/14</td><td>木 <span class="tag tag-a" style="font-size:9px;margin-left:6px">今日</span></td><td class="mn">320</td><td class="mn">320</td><td class="mn t-pos">±0</td><td>14名</td><td class="tr"><span class="tag tag-pos" style="font-size:10px">ON-TRACK</span></td></tr>
+      <tr><td class="mn">05/15</td><td>金</td><td class="mn">340</td><td class="mn">320</td><td class="mn t-warn">−20</td><td>14名 + 残業1h</td><td class="tr"><span class="tag tag-warn" style="font-size:10px">残業判断</span></td></tr>
+      <tr><td class="mn">05/16</td><td>土</td><td class="mn">0</td><td class="mn">—</td><td class="mn" style="color:var(--dim)">休</td><td><span style="color:var(--dim)">休業</span></td><td class="tr"><span class="tag" style="font-size:10px">休</span></td></tr>
+      <tr style="background:rgba(255,77,106,.06)"><td class="mn">05/17</td><td>日</td><td class="mn">440</td><td class="mn">320</td><td class="mn t-neg">−120</td><td>14名 + <strong>追加4名</strong></td><td class="tr"><span class="tag tag-neg" style="font-size:10px">要召集</span></td></tr>
+      <tr><td class="mn">05/18</td><td>月</td><td class="mn">280</td><td class="mn">320</td><td class="mn t-pos">+40</td><td>14名</td><td class="tr"><span class="tag tag-pos" style="font-size:10px">余裕</span></td></tr>
+      <tr><td class="mn">05/19</td><td>火</td><td class="mn">300</td><td class="mn">320</td><td class="mn t-pos">+20</td><td>14名</td><td class="tr"><span class="tag tag-pos" style="font-size:10px">OK</span></td></tr>
+      <tr><td class="mn">05/20</td><td>水</td><td class="mn">320</td><td class="mn">320</td><td class="mn t-pos">±0</td><td>14名</td><td class="tr"><span class="tag tag-pos" style="font-size:10px">OK</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout-warn mt6" style="padding:18px 24px;border-left-width:4px">
+    <p class="eyebrow mb2" style="color:var(--warn)">ALERT · 05/17（日）</p>
+    <p class="body" style="font-size:14.5px">需要 440台 に対し現状の能力 320台。<strong>追加4名のワーカー召集</strong>と <strong>BOX-A1 を150個追加発注</strong>（リードタイム1営業日）が必要。本日中に承認をお願いします。</p>
+  </div>
+</section>
+
+<!-- ──────── 30-DAY TREND ──────── -->
+<section class="section" style="padding-top:48px;padding-bottom:48px;border-bottom:0">
+  <div class="kicker"><span>30-DAY TREND</span></div>
+  <h2 class="sect-h">過去30日の出荷数</h2>
+  <p class="sect-sub">日次出荷台数の推移。土曜は休業、平日平均 312台、ピーク 380台（5/8）。月累計 7,810台、月末予測 9,860台。</p>
+
+  <div class="col-card">
+    <div class="spark" style="height:120px">
+      <div style="height:60%"></div><div style="height:72%"></div><div style="height:68%"></div><div style="height:75%"></div><div style="height:82%"></div>
+      <div style="height:8%;background:var(--rule-2)"></div><div style="height:8%;background:var(--rule-2)"></div>
+      <div style="height:78%"></div><div style="height:83%"></div><div style="height:88%"></div><div style="height:91%"></div>
+      <div style="height:95%;background:var(--pos)"></div>
+      <div style="height:8%;background:var(--rule-2)"></div><div style="height:8%;background:var(--rule-2)"></div>
+      <div style="height:84%"></div><div style="height:80%"></div><div style="height:62%;background:var(--neg)"></div><div style="height:85%"></div><div style="height:78%"></div>
+      <div style="height:8%;background:var(--rule-2)"></div><div style="height:8%;background:var(--rule-2)"></div>
+      <div style="height:82%"></div><div style="height:85%"></div><div style="height:88%"></div><div style="height:86%"></div><div style="height:90%"></div>
+      <div style="height:8%;background:var(--rule-2)"></div><div style="height:8%;background:var(--rule-2)"></div>
+      <div style="height:84%"></div><div style="height:77%;background:var(--accent);outline:2px solid var(--accent);outline-offset:2px"></div>
+    </div>
+    <div class="flex jb ic mt4" style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--mute);letter-spacing:.14em">
+      <span>04/15</span><span>04/22</span><span>04/29</span><span>05/06</span><span style="color:var(--accent)">05/14 ← TODAY</span>
+    </div>
+    <hr class="hr mt6 mb4">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px">
+      <div><p class="eyebrow mb2">月累計</p><p class="mono" style="font-size:24px;font-weight:800">7,810</p><p class="caption" style="font-size:11px">/9,860 予測 · 79%</p></div>
+      <div><p class="eyebrow mb2">平日平均</p><p class="mono" style="font-size:24px;font-weight:800">312<span style="color:var(--mute);font-size:13px">/日</span></p><p class="caption" style="font-size:11px">先月比 +8%</p></div>
+      <div><p class="eyebrow mb2">ピーク</p><p class="mono" style="font-size:24px;font-weight:800;color:var(--pos)">380<span style="color:var(--mute);font-size:13px">/日</span></p><p class="caption" style="font-size:11px">5/8（金）</p></div>
+      <div><p class="eyebrow mb2">最低</p><p class="mono" style="font-size:24px;font-weight:800;color:var(--neg)">194<span style="color:var(--mute);font-size:13px">/日</span></p><p class="caption" style="font-size:11px">4/30（祝前）</p></div>
+    </div>
+  </div>
+</section>
+
+</div>
+{% call m::site_footer() %}
+{% endblock %}

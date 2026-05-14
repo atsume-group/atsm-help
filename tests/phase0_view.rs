@@ -220,6 +220,20 @@ async fn pin_gate_then_manual_then_three_layout_toggle() {
         html.contains("/static/manual-views.js"),
         "manual-views.js linked"
     );
+
+    // 生産管理 (admin dashboard): unauth -> /pin, authed -> the Production design.
+    let resp = app.clone().oneshot(get("/admin")).await.unwrap();
+    assert_eq!(resp.status(), StatusCode::SEE_OTHER, "admin is gated");
+    let resp = app
+        .clone()
+        .oneshot(get_with_cookie("/admin", &cookie_pair))
+        .await
+        .unwrap();
+    assert_eq!(resp.status(), StatusCode::OK);
+    let admin = body_string(resp).await;
+    assert!(admin.contains("生産管理"), "production dashboard rendered");
+    assert!(admin.contains("LIVE FLOOR"), "live floor section present");
+    assert!(admin.contains("7-DAY FORECAST"), "forecast section present");
 }
 
 #[tokio::test]
