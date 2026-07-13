@@ -54,3 +54,15 @@ manuals clone + photo evidence。手順全般は `docs/runbook.md`。
 - poka-yoke の不備例外は 2 名承認 + audit log 必須。`ship_ready` を直接いじらない。
 - `panic = "abort"` (release)。tenant/worker PIN リテラルはコミット禁止
   (過去に commit から除去済み)。
+
+<!-- atsume-log-analysis -->
+## ログ解析（サービス改善用）
+アクセスログは共通基盤 `atsume-access-log`(Cloudflare Analytics Engine / dataset `atsume_access_log` / index1=`atsm-help`) に集約。
+
+改善ループ:
+- `./analyze-logs` を実行 → ステータス分布・エラーパス(4xx/5xx)・遅延(p95)・流入元・**改善のヒント** を Markdown で取得し、それを読んで直す。
+- `./analyze-logs --since 30`(期間)、`--format json`(機械処理)。
+- 全サービス横断: `node /Users/kentarohawata/work/dev/10-product/atsume-access-log/analyze.mjs --all`。週次 digest は金曜にメール/Slack 配信。
+
+ログ0件なら ingest 未接続。`atsume-access-log/clients/` の雛形を組込み `rollout.sh` で `ACCESS_LOG_INGEST_URL/TOKEN` を配布→デプロイすると解析が機能する。
+<!-- /atsume-log-analysis -->

@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# このサービスのアクセスログ解析(自動生成: atsume-access-log/install-hook.mjs)。
+# 共通解析エンジンを app 名固定で呼ぶ薄いラッパー。改善時はこの出力を読む。
+#   ./analyze-logs              直近7日を Markdown
+#   ./analyze-logs --since 30   期間変更
+#   ./analyze-logs --format json
+exec node "/Users/kentarohawata/work/dev/10-product/atsume-access-log/analyze.mjs" --app "atsm-help" "$@"
